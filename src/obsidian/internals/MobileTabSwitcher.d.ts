@@ -3,6 +3,8 @@ import type {
   Debouncer
 } from 'obsidian';
 
+import type { MobileTabPreview } from './MobileTabPreview.d.ts';
+
 /**
  * Tab switcher component for navigating between open tabs on mobile.
  *
@@ -46,9 +48,9 @@ export interface MobileTabSwitcher {
   scrollEl: HTMLDivElement;
 
   /**
-   * Weak map caching tab preview images by leaf reference.
+   * Tab previews shown by the switcher, keyed by leaf id.
    */
-  tabPreviewLookup: WeakMap<object, unknown>;
+  tabPreviews: Map<string, MobileTabPreview>;
 
   /**
    * Close the currently selected tab.
