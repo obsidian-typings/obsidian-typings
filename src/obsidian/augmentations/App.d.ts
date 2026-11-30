@@ -38,11 +38,11 @@ declare module 'obsidian' {
     appId: string;
 
     /**
-     * Manager for the application menu bar (desktop only).
+     * Manager for the application menu bar, or `null` on mobile.
      *
      * @unofficial
      */
-    appMenuBarManager: AppMenuBarManager;
+    appMenuBarManager: AppMenuBarManager | null;
 
     /**
      * CLI handler for the app.
