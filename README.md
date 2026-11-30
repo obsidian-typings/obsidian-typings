@@ -242,7 +242,7 @@ With these scary disclaimers out of the way, hopefully these typings will help y
 | [`obsidian-extra`](https://github.com/eth-p/obsidian-extra) | Runtime helper functions over the undocumented API; version-agnostic; safe and `/unsafe` entry points; last published in 2023 for Obsidian 1.1.x | Different approach from `obsidian-extra`: types the internal members directly instead of wrapping them in functions; adds a package per Obsidian version; omits its version-agnostic wrappers |
 | [`obsidian-undocumented`](https://github.com/eth-p/obsidian-undocumented) | Type definitions for undocumented and internal APIs, used by casting to its own `App`; safe and `/unsafe` flavors; last published in 2023 for Obsidian 1.1.x | Same goal as `obsidian-undocumented`: augments the `obsidian` module instead of requiring casts; adds packages for current `public` and `catalyst` releases; omits the safe/unsafe split |
 
-Last searched for similar libraries on 2026-11-12.
+Last searched for similar libraries on 2026-11-29.
 
 ## Migration
 
