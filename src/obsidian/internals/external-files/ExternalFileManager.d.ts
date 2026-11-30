@@ -17,14 +17,14 @@ export interface ExternalFileManager {
   /** Monitors keyed by normalized absolute filesystem paths. */
   files: Map<string, ExternalFileMonitor>;
 
-  /** The desktop original-fs module. */
-  fs: typeof fs;
+  /** The desktop original-fs module, or `undefined` on mobile. */
+  fs: typeof fs | undefined;
 
   /** Periodic cleanup timer, or `null` when inactive. */
   interval: null | ReturnType<typeof setInterval>;
 
-  /** The filesystem path module. */
-  path: typeof path;
+  /** The filesystem path module, or `undefined` on mobile. */
+  path: typeof path | undefined;
 
   /** The owning vault. */
   vault: Vault;
