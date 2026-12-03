@@ -17,11 +17,11 @@ declare module 'obsidian' {
     app: App;
 
     /**
-     * The display text of the link, or `null` if none.
+     * The display value of the link, or `null` if none. Usually a {@link StringValue}, but `link()` and `asLink()` in a Bases formula accept any {@link Value}.
      *
      * @unofficial
      */
-    display: null | StringValue;
+    display: null | Value;
 
     /**
      * The cached target file, or `null` before resolution or when the link cannot be resolved.
@@ -50,14 +50,14 @@ declare module 'obsidian' {
      * To get the constructor instance, use {@link getLinkValueConstructor} from `obsidian-typings/implementations`.
      *
      * @param app - The app instance.
-     * @param value - The value.
-     * @param sourcePath - The source path.
-     * @param display - The display text.
+     * @param value - The link path, without the brackets.
+     * @param sourcePath - The path of the note the link is resolved relative to.
+     * @param display - The display value, or `null` if none. Obsidian renders it in place of the link text.
      * @returns The new instance.
      * @unofficial
      * @deprecated - Added only for typing purposes.
      */
-    constructor5__?(app: App, value: string, sourcePath: string, display?: null | string): this;
+    constructor5__?(app: App, value: string, sourcePath: string, display?: null | Value): this;
 
     /**
      * Resolves the link to its target file.
@@ -69,6 +69,17 @@ declare module 'obsidian' {
   }
 
   namespace LinkValue {
+    /**
+     * Create a new {@link obsidian#LinkValue} from a link reference in the metadata cache.
+     *
+     * @param app - The app instance.
+     * @param sourcePath - The path of the note that holds the reference.
+     * @param reference - The link reference.
+     * @returns The new {@link obsidian#LinkValue}.
+     * @unofficial
+     */
+    function fromReference(app: App, sourcePath: string, reference: Reference): LinkValue;
+
     /**
      * Create a new {@link obsidian#LinkValue} from wikilink syntax.
      *

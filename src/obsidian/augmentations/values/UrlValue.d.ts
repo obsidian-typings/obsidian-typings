@@ -10,11 +10,11 @@ declare module 'obsidian' {
    */
   interface UrlValue extends StringValue {
     /**
-     * The display text of the link, or `null` if none.
+     * The display value of the link, or `null` if none. Usually a {@link StringValue}, but `link()` in a Bases formula accepts any {@link Value}.
      *
      * @unofficial
      */
-    display: null | StringValue;
+    display: null | Value;
 
     /**
      * Constructor.
@@ -22,11 +22,11 @@ declare module 'obsidian' {
      * To get the constructor instance, use {@link getUrlValueConstructor} from `obsidian-typings/implementations`.
      *
      * @param value - The value.
-     * @param display - The display text.
+     * @param display - The display value, or `null` if none. Obsidian renders it in place of the link text.
      * @returns The new instance.
      * @unofficial
      * @deprecated - Added only for typing purposes.
      */
-    constructor5__?(value: string, display?: null | string): this;
+    constructor5__?(value: string, display?: null | Value): this;
   }
 }
