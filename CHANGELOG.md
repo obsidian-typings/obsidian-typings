@@ -1,5 +1,51 @@
 # CHANGELOG
 
+## 1.6.0
+
+**Models:** Obsidian `1.15.1` (`public` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
+
+**Branch:** [`release/obsidian-public/1.15.1`](https://github.com/obsidian-typings/obsidian-typings/tree/release/obsidian-public/1.15.1)
+
+**Commits:** [`obsidian-public-1.15.1-v1.5.0...obsidian-public-1.15.1-v1.6.0`](https://github.com/obsidian-typings/obsidian-typings/compare/obsidian-public-1.15.1-v1.5.0...obsidian-public-1.15.1-v1.6.0)
+
+### Breaking changes
+
+- fix(bases): type the LinkValue and UrlValue display as a Value, not a string ([`7320027`](https://github.com/obsidian-typings/obsidian-typings/commit/7320027e7e42777084f68d3a234ccf2fe98fbb3f))
+- fix(mobile): type the members the Android layout-ready probe found wrong ([`c34f12e`](https://github.com/obsidian-typings/obsidian-typings/commit/c34f12e73eeb013e2056a900178b9c44f651fd8b))
+
+### Other changes
+
+- chore(deps): update the tooling dependencies ([`a7dd50e`](https://github.com/obsidian-typings/obsidian-typings/commit/a7dd50e2bdafeac3eb7e1bfb2b000f7e83b51b6c))
+- feat: declare focusTime and loaded on ElectronWindow ([`1df30c8`](https://github.com/obsidian-typings/obsidian-typings/commit/1df30c81b6778a85732f3145a2e5a2fe6b014cc5))
+- fix: keep the obsidian API version at 1.14.4 ([`409ee9c`](https://github.com/obsidian-typings/obsidian-typings/commit/409ee9cc6b31f7a3337e684d9de0979a16e88c70))
+- chore: update obsidian API version to 1.16.0 ([`96ed98f`](https://github.com/obsidian-typings/obsidian-typings/commit/96ed98fab34f07d2dc3ee1e2b40886287bc23368))
+
+### Declared API changes
+
+Names only, compared with `obsidian-public-1.15.1-v1.5.0`.
+
+**Added (15):**
+
+- `ElectronWindow.focusTime`
+- `ElectronWindow.loaded`
+- `MobileTabPreview`
+- `MobileTabPreview.app`
+- `MobileTabPreview.containerEl`
+- `MobileTabPreview.leaf`
+- `MobileTabPreview.onClick`
+- `MobileTabPreview.placeholderEl`
+- `MobileTabPreview.previewImgEl`
+- `MobileTabPreview.render`
+- `MobileTabPreview.switcher`
+- `MobileTabPreview.titleEl`
+- `MobileTabPreview.togglePlaceholder`
+- `MobileTabSwitcher.tabPreviews`
+- `fromReference`
+
+**Removed (1):**
+
+- `MobileTabSwitcher.tabPreviewLookup`
+
 ## 1.5.0
 
 **Models:** Obsidian `1.15.1` (`public` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
