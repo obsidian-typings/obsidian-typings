@@ -15,17 +15,17 @@
     "typescript": "$typescript"
   },
   "devDependencies": {
-    "@mnaoumov/typescript-dev-toolkit": "^5.1.0",
-    "@mnaoumov/typescript-lib": "^1.0.0",
-    "@tsconfig/strictest": "^2.0.8",
+    "@mnaoumov/typescript-dev-toolkit": "^12.0.0",
+    "@mnaoumov/typescript-lib": "^4.1.0",
+    "@tsconfig/strictest": "^2.0.9",
     "@types/semver": "^7.8.0",
     "dedent": "^1.7.2",
-    "dprint": "^0.57.4",
-    "eslint": "^10.11.0",
+    "dprint": "^0.66.1",
+    "eslint": "^10.16.0",
     "husky": "^9.1.7",
     "jiti": "^2.7.0",
-    "semver": "^7.8.5",
-    "type-fest": "^5.10.0",
+    "semver": "^7.8.6",
+    "type-fest": "^6.0.3",
     "typescript": "6.0.3"
   }
 }

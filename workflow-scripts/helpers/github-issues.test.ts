@@ -90,7 +90,7 @@ describe('parseFirstReleaseIssueTitle', () => {
 describe('findIssueByTitle', () => {
   it('does not let a version match a longer one', () => {
     const issues = [createIssue(1, 'Publish the first release of release/obsidian-public/1.14.50')];
-    expect(findIssueByTitle(issues, 'Publish the first release of release/obsidian-public/1.14.5')).toBeUndefined();
+    expect(findIssueByTitle(issues, 'Publish the first release of release/obsidian-public/1.14.5')).toBeNull();
   });
 
   it('finds the exact title among other results', () => {
@@ -137,7 +137,7 @@ describe('closeFirstReleaseIssue', () => {
   it('searches open issues only, so a closed one is never touched', async () => {
     const { context, requests } = createFakeGitHub([]);
 
-    expect(await closeFirstReleaseIssue(context, BRANCH_SPEC, '1.1.0')).toBeUndefined();
+    expect(await closeFirstReleaseIssue(context, BRANCH_SPEC, '1.1.0')).toBeNull();
     expect(requests).toHaveLength(1);
     expect(decodeURIComponent(requests[0]?.url ?? '')).toContain('is:open');
   });
@@ -145,7 +145,7 @@ describe('closeFirstReleaseIssue', () => {
   it('leaves the issue of another branch alone', async () => {
     const { context, requests } = createFakeGitHub([createIssue(1, 'Publish the first release of release/obsidian-public/1.14.50')]);
 
-    expect(await closeFirstReleaseIssue(context, BRANCH_SPEC, '1.1.0')).toBeUndefined();
+    expect(await closeFirstReleaseIssue(context, BRANCH_SPEC, '1.1.0')).toBeNull();
     expect(requests).toHaveLength(1);
   });
 

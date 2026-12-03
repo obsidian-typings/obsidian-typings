@@ -17,11 +17,7 @@ export function assertNewBranchFollowsLatest(newBranchSpec: BranchSpec, latestBr
     return;
   }
 
-  if (newVersionChannel === latestVersionChannel) {
-    throw new Error(`New Obsidian version ${newVersion} is the same as the latest version ${latestVersion} ${latestVersionChannel}.`);
-  }
-
-  if (newVersionChannel === 'catalyst') {
+  if (newVersionChannel === latestVersionChannel || newVersionChannel === 'catalyst') {
     throw new Error(`New Obsidian version ${newVersion} is the same as the latest version ${latestVersion} ${latestVersionChannel}.`);
   }
 }
