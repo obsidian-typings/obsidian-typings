@@ -9,7 +9,10 @@
  * single red mark. The app's own release feed is what says a new version exists; this file reads it.
  */
 
-import { compare } from 'semver';
+import {
+  compare,
+  maxSatisfying
+} from 'semver';
 
 import type {
   BranchSpec,
@@ -40,6 +43,11 @@ export const CHANGELOG_FEED_URL = 'https://obsidian.md/changelog.xml';
 export const CHANGELOG_INDEX_URL = 'https://obsidian.md/changelog/';
 
 /**
+ * Every published version of the npm `obsidian` API package.
+ */
+export const OBSIDIAN_PACKAGE_URL = 'https://registry.npmjs.org/obsidian';
+
+/**
  * The newest app version on each channel.
  */
 export type LatestAppVersions = Readonly<Record<Channel, string>>;
@@ -58,6 +66,25 @@ export interface ReleaseBranchPlan {
 export interface SkippedRelease {
   readonly branchSpec: BranchSpec;
   readonly reason: string;
+}
+
+/**
+ * Reads every published version of the npm `obsidian` API package.
+ *
+ * @returns The versions.
+ */
+export async function fetchApiVersions(): Promise<readonly string[]> {
+  const response = await fetch(OBSIDIAN_PACKAGE_URL, { headers: { accept: 'application/vnd.npm.install-v1+json' } });
+  if (!response.ok) {
+    throw new Error(`${OBSIDIAN_PACKAGE_URL} returned ${String(response.status)} ${response.statusText}`);
+  }
+
+  const json: unknown = await response.json();
+  if (!isRecord(json) || !isRecord(json['versions'])) {
+    throw new Error(`Unexpected shape of ${OBSIDIAN_PACKAGE_URL}: expected versions.`);
+  }
+
+  return Object.keys(json['versions']);
 }
 
 /**
@@ -180,6 +207,22 @@ export function planReleaseBranches(latestBranchVersions: LatestAppVersions, lat
   }
 
   return { branchesToCut, skipped };
+}
+
+/**
+ * Picks the npm `obsidian` API version a release branch should depend on: the newest one that does not describe
+ * an app newer than the branch models.
+ *
+ * The npm `latest` is the wrong answer for the older channel. `obsidian` 1.16.0 was published with the catalyst
+ * 1.16.0 app while public was 1.15.1, and installing it on the public branch declared API that app does not have.
+ *
+ * @param apiVersions - Every published version of the package.
+ * @param branchVersion - The Obsidian version the branch models.
+ * @returns The version, or `null` when every stable version is newer than the branch.
+ */
+export function selectApiVersion(apiVersions: readonly string[], branchVersion: string): null | string {
+  // A range without a prerelease in it never matches a prerelease.
+  return maxSatisfying([...apiVersions], `<=${branchVersion}`);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

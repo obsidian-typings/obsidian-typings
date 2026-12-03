@@ -1,5 +1,7 @@
 import { execFromRoot } from '@mnaoumov/typescript-dev-toolkit/root';
+import process from 'node:process';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { compare } from 'semver';
 
 import type {
   BranchSpec,
@@ -27,9 +29,11 @@ import {
   getScopedPackageName
 } from './helpers/npm.ts';
 import {
+  fetchApiVersions,
   fetchChangelogUrl,
   fetchLatestAppVersions,
-  planReleaseBranches
+  planReleaseBranches,
+  selectApiVersion
 } from './helpers/obsidian-releases.ts';
 import { generateMainReadme } from './helpers/readme-generator.ts';
 import { cutReleaseBranch } from './helpers/release-branch.ts';
@@ -112,26 +116,6 @@ async function cutBranchesForNewObsidianVersions(): Promise<void> {
   }
 }
 
-async function getLatestObsidianVersion(): Promise<string> {
-  // This workflow runs hourly, so it is exposed to transient registry failures often enough that
-  // they show up as red runs -- a single `read ECONNRESET` mid-handshake failed the whole job.
-  return await withRetry('fetch the latest obsidian version', async () => {
-    const response = await fetch('https://registry.npmjs.org/obsidian/latest');
-
-    if (!response.ok) {
-      throw new Error(`npm registry returned ${String(response.status)} ${response.statusText}`);
-    }
-
-    const json: unknown = await response.json();
-
-    if (typeof json !== 'object' || json === null || Array.isArray(json) || !('version' in json) || typeof json.version !== 'string') {
-      throw new Error('Invalid response from npm registry for obsidian');
-    }
-
-    return json.version;
-  });
-}
-
 async function main(): Promise<void> {
   /*
    * This script is unattended automation, not a command: it resets the local release branch onto its remote
@@ -172,55 +156,11 @@ async function main(): Promise<void> {
   // Before the npm loop, so a branch cut here is the latest branch that loop checks out.
   await cutBranchesForNewObsidianVersions();
 
+  // Every three hours, so a transient registry failure would otherwise be a regular red run.
+  const apiVersions = await withRetry('fetch the obsidian API versions', fetchApiVersions);
+
   for (const channel of ['public', 'catalyst'] as const) {
-    const latestBranchVersion = await getLatestVersion(channel);
-    const latestBranch = generateBranchName({ channel, obsidianVersion: latestBranchVersion });
-
-    /*
-     * The branch NAME is chosen by reading the remote refs (`getLatestVersion` lists
-     * `origin/release/obsidian-<channel>/*`), so the branch CONTENT has to come from the same place. The bare
-     * `git checkout "<branch>"` this replaced took whatever the LOCAL ref happened to be, and was correct
-     * only by accident: a fresh CI clone has no local `release/...` branch, so git's DWIM (do-what-I-mean)
-     * shortcut creates one at the remote tip. `-B` states that intent instead of relying on it, and it is safe
-     * here only because `assertRunningInGitHubActions()` has ruled out the checkout where the local ref might
-     * carry unpushed work of its own. It also fixes the read below -- `readPackageJson()` decides whether an
-     * update is needed at all, and was deciding it against that possibly-stale local content.
-     *
-     * `--track` is insurance rather than a requirement, and the distinction was measured rather than assumed.
-     * `npm run release` ends in `git pull origin --rebase`, which needs `branch.<name>.merge` set or it dies
-     * with `you must specify a branch on the command line`. Git's default `branch.autoSetupMerge=true` already
-     * sets it here, because the start point is a remote-tracking ref -- so on a stock runner `--track` changes
-     * nothing. Under `branch.autoSetupMerge=false` it is the difference between that failure and a working
-     * pull. Cheap, explicit, and the same shape `publish-release.ts` uses to leave its own detached checkout.
-     *
-     * `helpers/checkout.ts`'s `checkout()` is deliberately left alone: its remaining caller is
-     * `npm run checkout`, where cutting from the local ref is exactly what you want when you have local work.
-     */
-    await execFromRoot(`git checkout -B "${latestBranch}" --track "origin/${latestBranch}"`);
-    await restoreWorkflowScripts();
-
-    const packageJson = await readPackageJson();
-    const usedObsidianVersion = packageJson.dependencies?.['obsidian'] ?? '';
-    const latestObsidianVersion = await getLatestObsidianVersion();
-
-    if (usedObsidianVersion === latestObsidianVersion) {
-      console.log(`Obsidian version matches: ${usedObsidianVersion} === ${latestObsidianVersion}`);
-      continue;
-    }
-
-    await execFromRoot(`npm install --save-exact obsidian@${latestObsidianVersion}`);
-    await execFromRoot('git add package.json package-lock.json');
-
-    const stagedFileNames = await execFromRoot('git diff --staged --name-only', { isQuiet: true });
-    const hasChanges = stagedFileNames.trim() !== '';
-    if (!hasChanges) {
-      console.log(`No file changes after npm install obsidian@${latestObsidianVersion}, skipping release.`);
-      continue;
-    }
-
-    await commit(`chore: update obsidian API version to ${latestObsidianVersion}`);
-    // `npm run release` dispatches the release workflow (publish-release.yml) on main itself.
-    await execFromRoot('npm run release');
+    await updateApiVersion(channel, apiVersions);
   }
 }
 
@@ -276,6 +216,28 @@ async function reportBranchNeedingPackage(
   );
 }
 
+async function reportFailedApiUpdate(branchName: string, apiVersion: string): Promise<void> {
+  const runUrl = `https://github.com/${process.env['GITHUB_REPOSITORY'] ?? ''}/actions/runs/${process.env['GITHUB_RUN_ID'] ?? ''}`;
+
+  await fileIssueOnce(
+    `${branchName} does not build with obsidian ${apiVersion}`,
+    [
+      `The npm \`obsidian\` package ${apiVersion} was published, but \`npm run build\` fails on \`${branchName}\` with it,`
+      + ` so \`check-obsidian-package-update\` did not move the branch onto it. [The run's log](${runUrl}) says which step failed.`,
+      '',
+      'The usual cause is a new export with no file under `src/obsidian/augmentations/`. On the branch, run:',
+      '',
+      '```bash',
+      `npm install --save-exact obsidian@${apiVersion}`,
+      'npm run build',
+      '```',
+      '',
+      'Declare what is new in `obsidian.d.ts`, commit it together with the version bump, then run `npm run release` and close this issue.',
+      'Until then the branch still builds and releases with the API version it had.'
+    ].join('\n')
+  );
+}
+
 async function reportSkippedRelease(skippedRelease: SkippedRelease): Promise<void> {
   const { channel, obsidianVersion } = skippedRelease.branchSpec;
 
@@ -291,6 +253,79 @@ async function reportSkippedRelease(skippedRelease: SkippedRelease): Promise<voi
       + ' cut from. Decide whether this version needs typings of its own; close this issue if it does not.'
     ].join('\n')
   );
+}
+
+/**
+ * Moves the latest release branch of a channel onto the newest `obsidian` API package it can use, and releases it.
+ *
+ * The bump is built before it is committed. A new API version usually adds an export, and an export with no file
+ * under `src/obsidian/augmentations/` fails the build, which a release only finds out after the bump is already on
+ * the branch. On 2026-12-03 `obsidian` 1.16.0 broke both latest branches that way, and with them the first release
+ * of the branch that had just been cut. So a bump that does not build is dropped and filed as an issue, and the
+ * branch stays releasable on the API version it had.
+ *
+ * @param channel - The channel.
+ * @param apiVersions - Every published version of the `obsidian` package.
+ */
+async function updateApiVersion(channel: Channel, apiVersions: readonly string[]): Promise<void> {
+  const latestBranchVersion = await getLatestVersion(channel);
+  const latestBranch = generateBranchName({ channel, obsidianVersion: latestBranchVersion });
+
+  /*
+   * The branch NAME is chosen by reading the remote refs (`getLatestVersion` lists
+   * `origin/release/obsidian-<channel>/*`), so the branch CONTENT has to come from the same place. The bare
+   * `git checkout "<branch>"` this replaced took whatever the LOCAL ref happened to be, and was correct
+   * only by accident: a fresh CI clone has no local `release/...` branch, so git's DWIM (do-what-I-mean)
+   * shortcut creates one at the remote tip. `-B` states that intent instead of relying on it, and it is safe
+   * here only because `assertRunningInGitHubActions()` has ruled out the checkout where the local ref might
+   * carry unpushed work of its own. It also fixes the read below -- `readPackageJson()` decides whether an
+   * update is needed at all, and was deciding it against that possibly-stale local content.
+   *
+   * `--track` is insurance rather than a requirement, and the distinction was measured rather than assumed.
+   * `npm run release` ends in `git pull origin --rebase`, which needs `branch.<name>.merge` set or it dies
+   * with `you must specify a branch on the command line`. Git's default `branch.autoSetupMerge=true` already
+   * sets it here, because the start point is a remote-tracking ref -- so on a stock runner `--track` changes
+   * nothing. Under `branch.autoSetupMerge=false` it is the difference between that failure and a working
+   * pull. Cheap, explicit, and the same shape `publish-release.ts` uses to leave its own detached checkout.
+   *
+   * `helpers/checkout.ts`'s `checkout()` is deliberately left alone: its remaining caller is
+   * `npm run checkout`, where cutting from the local ref is exactly what you want when you have local work.
+   */
+  await execFromRoot(`git checkout -B "${latestBranch}" --track "origin/${latestBranch}"`);
+  await restoreWorkflowScripts();
+
+  const packageJson = await readPackageJson();
+  const usedApiVersion = packageJson.devDependencies?.['obsidian'] ?? packageJson.dependencies?.['obsidian'] ?? '0.0.0';
+  const apiVersion = selectApiVersion(apiVersions, latestBranchVersion);
+
+  if (apiVersion === null || compare(apiVersion, usedApiVersion) <= 0) {
+    console.log(`${latestBranch} needs no newer obsidian API version: it uses ${usedApiVersion}, the newest for it is ${String(apiVersion)}.`);
+    return;
+  }
+
+  await execFromRoot(`npm install --save-exact obsidian@${apiVersion}`);
+  await execFromRoot('git add package.json package-lock.json');
+
+  const stagedFileNames = await execFromRoot('git diff --staged --name-only', { isQuiet: true });
+  const hasChanges = stagedFileNames.trim() !== '';
+  if (!hasChanges) {
+    console.log(`No file changes after npm install obsidian@${apiVersion}, skipping release.`);
+    return;
+  }
+
+  try {
+    await execFromRoot('npm run build');
+  } catch (error) {
+    console.warn(`::warning::${latestBranch} does not build with obsidian ${apiVersion}: ${String(error)}`);
+    // Nothing of the bump may reach the next channel's checkout. Safe for the same reason `-B` above is.
+    await execFromRoot('git reset --hard');
+    await reportFailedApiUpdate(latestBranch, apiVersion);
+    return;
+  }
+
+  await commit(`chore: update obsidian API version to ${apiVersion}`);
+  // `npm run release` dispatches the release workflow (publish-release.yml) on main itself.
+  await execFromRoot('npm run release');
 }
 
 async function withRetry<T>(description: string, function_: () => Promise<T>): Promise<T> {
