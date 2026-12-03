@@ -1,0 +1,9 @@
+{
+  "name": "bundle-compat-scenario-20-link-value-constructor",
+  "private": true,
+  "dependencies": {
+    "@types/node": "^25.8.0",
+    "obsidian": "file:../../../node_modules/obsidian",
+    "obsidian-typings": "file:../../.."
+  }
+}
