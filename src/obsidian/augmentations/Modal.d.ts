@@ -129,6 +129,15 @@ declare module 'obsidian' {
     win: null | Window;
 
     /**
+     * Add a hidden copy button to the header.
+     *
+     * @param callback - Copies the content.
+     * @returns The button.
+     * @unofficial
+     */
+    addHeaderCopyButton(callback: () => unknown): HTMLElement;
+
+    /**
      * Performed when animation is complete
      *
      * @returns A promise that resolves when the close animation finishes.

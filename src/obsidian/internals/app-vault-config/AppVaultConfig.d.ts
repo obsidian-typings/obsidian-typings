@@ -137,6 +137,9 @@ export interface AppVaultConfig {
    */
   livePreview?: boolean | true;
 
+  /** Appearance &gt; Native interface (mobile apps only). */
+  mobileNativeInterface?: boolean;
+
   /**
    * Mobile &gt; Configure mobile Quick Action.
    */
@@ -171,6 +174,9 @@ export interface AppVaultConfig {
    * Files & Links &gt; Default location for new notes.
    */
   newFileLocation?: 'current' | 'folder' | 'root';
+
+  /** Files & Links &gt; Template for new notes. */
+  newFileTemplate?: string;
 
   /**
    * Files & Links &gt; New link format.

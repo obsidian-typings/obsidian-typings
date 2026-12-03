@@ -1,5 +1,7 @@
 import type { getMenuConstructor } from '../implementations/constructors/augmentations/getMenuConstructor.d.ts';
+import type { MenuSheetState } from '../internals/MenuSheetState.d.ts';
 import type { MenuSubmenuConfigRecord } from '../internals/MenuSubmenuConfigRecord.d.ts';
+import type { NativeMenuHandle } from '../internals/native-chrome/NativeMenuHandle.d.ts';
 import type { SheetPresenter } from '../internals/SheetPresenter.d.ts';
 import type { Submenu } from '../internals/Submenu.d.ts';
 
@@ -10,6 +12,13 @@ declare module 'obsidian' {
    * A component for context menus.
    */
   interface Menu extends Component, HistoryHandler {
+    /**
+     * The outermost menu, whose {@link Menu.beforeAction} runs before an action.
+     *
+     * @unofficial
+     */
+    readonly actionRoot: Menu;
+
     /**
      * The currently active submenu, if any.
      *
@@ -30,6 +39,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     items: (MenuItem | MenuSeparator)[];
+
+    /**
+     * The native menu.
+     *
+     * @unofficial
+     */
+    nativeHandle: NativeMenuHandle | null;
 
     /**
      * Parent menu of the current menu.
@@ -74,11 +90,25 @@ declare module 'obsidian' {
     selected: number;
 
     /**
+     * The parent menu, while this submenu is shown in its bottom sheet.
+     *
+     * @unofficial
+     */
+    sheet: MenuSheetState | null;
+
+    /**
      * Whether to show the macOS writing-tools entries.
      *
      * @unofficial
      */
     showMacWritingTools: boolean;
+
+    /**
+     * Stops watching the parent element.
+     *
+     * @unofficial
+     */
+    stopWatchingParent: (() => void) | null;
 
     /**
      * Configurations for the submenu configs.
@@ -132,7 +162,7 @@ declare module 'obsidian' {
      * @returns The menu instance.
      * @unofficial
      */
-    addSections(items: string[]): this;
+    addSections(items: string[], after?: string): this;
 
     /**
      * Adds a separator. Only works when menu is not shown yet.
@@ -142,6 +172,21 @@ declare module 'obsidian' {
      * @since 0.15.3
      */
     addSeparator(): this;
+
+    /**
+     * Set the native menu.
+     *
+     * @param handle - The native menu.
+     * @unofficial
+     */
+    attachNativeHandle(handle: NativeMenuHandle): void;
+
+    /**
+     * Called before the action of an item.
+     *
+     * @unofficial
+     */
+    beforeAction?(): void;
 
     /**
      * Close the menu.
@@ -167,6 +212,14 @@ declare module 'obsidian' {
      * @deprecated - Added only for typing purposes.
      */
     constructor__?(): this;
+
+    /**
+     * Get the menu that the keyboard controls.
+     *
+     * @returns The menu.
+     * @unofficial
+     */
+    getKeyboardMenu(): Menu;
 
     /**
      * Hides the menu when a click occurs outside of it.
@@ -199,6 +252,17 @@ declare module 'obsidian' {
      * @unofficial
      */
     isInside(e: HTMLElement): boolean;
+
+    /**
+     * Map the items and the items of the submenus.
+     *
+     * @param mapItem - Maps an item.
+     * @param mapSeparator - Maps a separator.
+     * @param path - The indexes that lead to this menu.
+     * @returns The mapped items.
+     * @unofficial
+     */
+    mapItems<T>(mapItem: (item: MenuItem, path: number[], submenu: null | T[]) => T, mapSeparator: () => T, path?: number[]): T[];
 
     /**
      * Move selection to the next item in the menu.
@@ -308,6 +372,24 @@ declare module 'obsidian' {
     openSubmenuSoon(): void;
 
     /**
+     * Get the menu ready to be shown.
+     *
+     * @returns Whether there is something to show.
+     * @unofficial
+     */
+    prepareToShow(): boolean;
+
+    /**
+     * Run the action of an item and close the menu.
+     *
+     * @param item - The item.
+     * @param $event - The event.
+     * @param callback - The action.
+     * @unofficial
+     */
+    runItemAction(item: MenuItem, $event: KeyboardEvent | MouseEvent, callback?: ($event: KeyboardEvent | MouseEvent) => unknown): void;
+
+    /**
      * Select the item at the specified index (after either hovering or arrowing over it).
      *
      * @param index - Index of the item to select.
@@ -351,6 +433,23 @@ declare module 'obsidian' {
      * @unofficial
      */
     setSectionSubmenu(section: string, submenu: Submenu): this;
+
+    /**
+     * Set the sheet state.
+     *
+     * @param sheet - The sheet state.
+     * @unofficial
+     */
+    setSheet(sheet: MenuSheetState | null): void;
+
+    /**
+     * Set whether a phone shows the menu as a bottom sheet.
+     *
+     * @param sheetOnPhone - Whether it does.
+     * @returns The menu.
+     * @unofficial
+     */
+    setSheetOnPhone(sheetOnPhone: boolean): this;
 
     /**
      * Sets whether to show the macOS writing-tools entries.

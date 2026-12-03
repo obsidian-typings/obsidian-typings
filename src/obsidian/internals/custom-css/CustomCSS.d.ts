@@ -1,7 +1,8 @@
 import type {
   App,
   Component,
-  Debouncer
+  Debouncer,
+  Events
 } from 'obsidian';
 
 import type { getCustomCSSConstructor } from '../../implementations/constructors/internals/getCustomCSSConstructor.d.ts';
@@ -39,10 +40,19 @@ export interface CustomCSS extends Component {
    */
   enabledSnippets: Set<string>;
 
+  /** Triggers `change` when another theme or another set of snippets has been loaded. */
+  events: Events;
+
   /**
    * Contains references to Style elements containing custom CSS snippets.
    */
   extraStyleEls: HTMLStyleElement[];
+
+  /** The loaded snippets. */
+  loadedSnippets: string[];
+
+  /** The loaded theme. */
+  loadedTheme: string;
 
   /**
    * List of theme names not fully updated to post v1.0.0 theme guidelines.

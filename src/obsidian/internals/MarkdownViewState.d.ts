@@ -1,5 +1,7 @@
 import type { MarkdownViewModeType } from 'obsidian';
 
+import type { PropertiesDisplay } from './PropertiesDisplay.d.ts';
+
 /**
  * State of a markdown view, as returned by `MarkdownView.getState()`.
  *
@@ -26,6 +28,9 @@ export interface MarkdownViewState extends Record<string, unknown> {
    * Current mode of the view.
    */
   mode: MarkdownViewModeType;
+
+  /** How the view shows the properties. `null` follows the app setting. */
+  propertiesDisplay?: null | PropertiesDisplay;
 
   /**
    * Whether the editor is in source mode rather than live preview.

@@ -1,7 +1,6 @@
 import type { Tree } from '../../tree/Tree.d.ts';
 import type { TreeCollapsibleItem } from '../../tree/TreeCollapsibleItem.d.ts';
 import type { TreeNodeVChildren } from '../../tree/TreeNodeVChildren.d.ts';
-import type { TagView } from './TagView.d.ts';
 
 /**
  * A tag row in the tag sidebar.
@@ -25,14 +24,14 @@ export interface TagTreeItem extends TreeCollapsibleItem {
   /** Tag label element. */
   tagTextEl: HTMLDivElement;
 
-  /** Owning tag view. */
-  tagView: TagView;
-
   /** Owning tree. */
   tree: Tree<TagTreeItem>;
 
   /** Nested tag rows. */
   vChildren: TreeNodeVChildren<TagTreeItem, TagTreeItem>;
+
+  /** Render the name of the tag. */
+  renderTag(): void;
 
   /**
    * Update the occurrence count.

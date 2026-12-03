@@ -1,5 +1,3 @@
-import type { EditorPosition } from 'obsidian';
-
 /**
  * Information about a heading section in a note, including its text and position range.
  *
@@ -7,18 +5,14 @@ import type { EditorPosition } from 'obsidian';
  * @unofficial
  */
 export interface HeadingInfo {
-  /**
-   * End position of the heading section in the editor.
-   */
-  end: EditorPosition;
+  /** Where the section ends in the note. */
+  endOffset: number;
 
   /**
    * The heading text content.
    */
   heading: string;
 
-  /**
-   * Start position of the heading section in the editor.
-   */
-  start: EditorPosition;
+  /** Where the section starts in the note. */
+  startOffset: number;
 }

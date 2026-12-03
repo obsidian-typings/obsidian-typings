@@ -5,11 +5,14 @@
  * @unofficial
  */
 export interface RenderResult {
+  /** The type of the diagram. */
+  diagramType: string;
+
   /** The rendered SVG string. */
   svg: string;
 
   /**
-   * Bind interactive functions to the rendered element.
+   * Does nothing. Kept so that code written for Mermaid still works.
    *
    * @param element - The rendered SVG element.
    */

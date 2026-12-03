@@ -46,7 +46,7 @@ export interface BookmarksPluginInstance extends InternalPluginInstance<Bookmark
   /**
    * Lookup table mapping paths to bookmark items.
    */
-  bookmarkLookup: Record<string, BookmarkItem>;
+  bookmarkLookup: Map<string, BookmarkItem>;
 
   /**
    * Whether this plugin is enabled by default.
@@ -74,16 +74,19 @@ export interface BookmarksPluginInstance extends InternalPluginInstance<Bookmark
   plugin: BookmarksPlugin;
 
   /**
-   * Lookup table mapping URLs to bookmark items.
-   */
-  urlBookmarkLookup: Record<string, BookmarkItem>;
-
-  /**
    * Internal handler called when bookmark items change.
    *
    * @param shouldSave - Whether to persist changes to storage.
    */
   _onItemsChanged(shouldSave: boolean): void;
+
+  /**
+   * Add the menu item that bookmarks several tabs.
+   *
+   * @param menu - The menu.
+   * @param leaves - The tabs.
+   */
+  addBookmarkTabsItem(menu: Menu, leaves: WorkspaceLeaf[]): void;
 
   /**
    * Add a bookmark item, optionally to a specific parent instance.
@@ -99,6 +102,14 @@ export interface BookmarksPluginInstance extends InternalPluginInstance<Bookmark
    * @param item - The bookmark item to edit.
    */
   editItem(item: BookmarkItem): void;
+
+  /**
+   * Find the bookmark for an item.
+   *
+   * @param item - The item.
+   * @returns The bookmark, or `null`.
+   */
+  findBookmark(item: BookmarkItem): BookmarkItem | null;
 
   /**
    * Find the bookmark item associated with a given file view.
@@ -122,6 +133,14 @@ export interface BookmarksPluginInstance extends InternalPluginInstance<Bookmark
    * @returns The display title.
    */
   getItemTitle(item: BookmarkItem): string;
+
+  /**
+   * Get the bookmark of a view, or a new item for it.
+   *
+   * @param view - The view.
+   * @returns The item, or `null`.
+   */
+  getViewBookmark(view: View): BookmarkItem | null;
 
   /**
    * Initialize the bookmarks view leaf.
@@ -245,6 +264,13 @@ export interface BookmarksPluginInstance extends InternalPluginInstance<Bookmark
    * @returns A promise that resolves when the bookmark is opened in the leaf.
    */
   openBookmarkInLeaf(item: BookmarkItem, leaf: WorkspaceLeaf, newLeaf?: boolean | PaneType): Promise<void>;
+
+  /**
+   * Open the dialog that adds or edits a bookmark.
+   *
+   * @param item - The item.
+   */
+  openBookmarkModal(item: BookmarkItem): void;
 
   /**
    * Open multiple bookmark items at once.

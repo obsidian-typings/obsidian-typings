@@ -1,4 +1,5 @@
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
+import type { Popover } from '../internals/popover/Popover.d.ts';
 import type { SuggestModalChooser } from '../internals/SuggestModalChooser.d.ts';
 import type { TextDirection } from '../internals/TextDirection.d.ts';
 
@@ -24,6 +25,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     isOpen: boolean;
+
+    /**
+     * The popover that holds the suggestions.
+     *
+     * @unofficial
+     */
+    popover: Popover;
 
     /**
      * The scope for the keymaps.

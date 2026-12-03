@@ -188,6 +188,15 @@ declare module 'obsidian' {
     _preload(): Promise<void>;
 
     /**
+     * Check whether a file can contain links.
+     *
+     * @param file - The file.
+     * @returns Whether it can.
+     * @unofficial
+     */
+    canContainLinks(file: TFile): boolean;
+
+    /**
      * Execute onCleanCache callbacks if cache is clean.
      *
      * @unofficial

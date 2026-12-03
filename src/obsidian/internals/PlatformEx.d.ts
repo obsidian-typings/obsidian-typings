@@ -93,6 +93,15 @@ export interface PlatformEx {
    */
   isDesktopApp: boolean;
 
+  /** Whether the device is a foldable iPhone. */
+  isFoldable: boolean;
+
+  /** Whether the foldable device is half open. */
+  isFoldHalfOpen: boolean;
+
+  /** Whether the foldable device is open. */
+  isFoldOpen: boolean;
+
   /**
    * We're running the `iOS` app.
    */

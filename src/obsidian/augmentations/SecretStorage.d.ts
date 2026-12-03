@@ -24,6 +24,13 @@ declare module 'obsidian' {
     app: App;
 
     /**
+     * Whether the secrets have been read.
+     *
+     * @unofficial
+     */
+    loaded: boolean;
+
+    /**
      * Debounced callback that persists {@link SecretStorage.secretsMeta} to local storage.
      *
      * @unofficial
@@ -43,6 +50,21 @@ declare module 'obsidian' {
      * @unofficial
      */
     secretsMeta: Record<string, SecretMetadata>;
+
+    /**
+     * Whether a change could not be saved yet.
+     *
+     * @unofficial
+     */
+    unsaved: boolean;
+
+    /**
+     * Read or save the secrets that could not be read or saved before.
+     *
+     * @returns A promise that resolves when it is done.
+     * @unofficial
+     */
+    catchUp(): Promise<void>;
 
     /**
      * Constructor.
@@ -125,6 +147,22 @@ declare module 'obsidian' {
      * @unofficial
      */
     recordAccess(id: string): void;
+
+    /**
+     * Read the secrets if they have not been read.
+     *
+     * @returns A promise that resolves when they are read.
+     * @unofficial
+     */
+    reloadIfUnread(): Promise<void>;
+
+    /**
+     * Save the secrets.
+     *
+     * @returns A promise that resolves when they are saved.
+     * @unofficial
+     */
+    save(): Promise<void>;
 
     /**
      * Sets a secret in the storage.

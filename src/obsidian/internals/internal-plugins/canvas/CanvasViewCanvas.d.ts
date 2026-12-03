@@ -5,6 +5,9 @@ import type {
 } from 'obsidian';
 
 import type { MapOfSets } from '../../collections/MapOfSets.d.ts';
+import type { ControlButton } from '../../controls/ControlButton.d.ts';
+import type { ControlButtonGroup } from '../../controls/ControlButtonGroup.d.ts';
+import type { ControlButtonState } from '../../controls/ControlButtonState.d.ts';
 import type { CanvasViewData } from './CanvasData.d.ts';
 import type { CanvasMenu } from './CanvasMenu.d.ts';
 import type { CanvasRectEx } from './CanvasRectEx.d.ts';
@@ -57,6 +60,9 @@ export interface CanvasViewCanvas {
    * Configuration settings for the canvas view.
    */
   config: CanvasViewConfig;
+
+  /** The groups of control buttons. */
+  controlGroups: ControlButtonGroup[];
 
   /**
    * Serialized canvas data containing nodes and edges.
@@ -206,17 +212,15 @@ export interface CanvasViewCanvas {
   /**
    * Button element for opening the quick settings menu.
    */
-  quickSettingsButton: HTMLDivElement;
+  quickSettingsButton: ControlButton;
 
   /**
    * Whether the canvas is in read-only mode.
    */
   readonly: boolean;
 
-  /**
-   * Button element for the redo action.
-   */
-  redoBtnEl: HTMLDivElement;
+  /** The redo button. */
+  redoButton: ControlButton;
 
   /**
    * Debounced function to push the current state to history.
@@ -273,10 +277,11 @@ export interface CanvasViewCanvas {
    */
   tZoom: number;
 
-  /**
-   * Button element for the undo action.
-   */
-  undoBtnEl: HTMLDivElement;
+  /** The undo button. */
+  undoButton: ControlButton;
+
+  /** Unregister the groups of control buttons. */
+  unregisterControls: (() => void)[];
 
   /**
    * Reference to the parent {@link CanvasView}.
@@ -332,6 +337,15 @@ export interface CanvasViewCanvas {
    * Whether a zoom-to-fit operation is queued for the next frame.
    */
   zoomToFitQueued: boolean;
+
+  /**
+   * Add a control button.
+   *
+   * @param groupEl - The element of the group.
+   * @param state - The state of the button.
+   * @returns The button.
+   */
+  addControl(groupEl: HTMLElement, state: ControlButtonState): ControlButton;
 
   /**
    * Add an edge to the canvas.

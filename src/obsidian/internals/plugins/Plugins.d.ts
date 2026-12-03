@@ -236,6 +236,15 @@ export interface Plugins extends Events {
   onRaw(e: unknown): void;
 
   /**
+   * Parse the manifest of a plugin.
+   *
+   * @param folder - The folder of the plugin.
+   * @param content - The content of the manifest file.
+   * @returns The manifest, or `null`.
+   */
+  parseManifest(folder: string, content: null | string): null | PluginManifest;
+
+  /**
    * Read and validate the `manifest.json` in a plugin folder, without loading it.
    *
    * Sets the manifest's `dir` to the folder, and clears an `author` that is empty or `Obsidian`.

@@ -1,3 +1,5 @@
+import type { TreeCollapsibleItem } from './TreeCollapsibleItem.d.ts';
+
 /**
  * Virtual scrolling component that renders only visible items in large lists for performance.
  *
@@ -167,6 +169,15 @@ export interface InfinityScroll {
    * @param interval - The interval, in milliseconds.
    */
   setMinPassInterval(interval: number): void;
+
+  /**
+   * Show or hide the children of an item.
+   *
+   * @param item - The item.
+   * @param animate - Whether to animate.
+   * @returns A promise that resolves when it is done.
+   */
+  slideChildren(item: TreeCollapsibleItem, animate?: boolean): Promise<void>;
 
   /**
    * Update the virtual scroll state with new parameters.

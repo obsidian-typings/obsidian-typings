@@ -1,3 +1,5 @@
+import type { NativeResults } from './native-chrome/NativeResults.d.ts';
+
 /**
  * The component that manages suggestion selection, navigation and rendering for a suggestion owner.
  *
@@ -21,6 +23,12 @@ export interface SuggestModalChooser<T, TOwner> {
    * Container element the suggestion list is rendered into.
    */
   containerEl: HTMLDivElement;
+
+  /** The message shown instead of suggestions. */
+  message: DocumentFragment | null | string;
+
+  /** Mirrors the suggestions in the native interface. */
+  mirror: NativeResults | null;
 
   /**
    * Index of the currently selected suggestion.
@@ -134,6 +142,13 @@ export interface SuggestModalChooser<T, TOwner> {
    * @returns False if already at the start, void otherwise.
    */
   pageUp(evt: KeyboardEvent): false | void;
+
+  /**
+   * Pick a suggestion as if it was clicked.
+   *
+   * @param index - The index of the suggestion.
+   */
+  pickItem(index: number): void;
 
   /**
    * Empty the container and re-render one suggestion element per current value, re-applying the selection.

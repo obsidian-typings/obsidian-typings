@@ -1,15 +1,15 @@
 import type {
   Debouncer,
+  ItemView,
   PaneType,
-  Scope,
   TAbstractFile,
   TFile,
-  TFolder,
-  View
+  TFolder
 } from 'obsidian';
 
 import type { ViewType } from '../../../implementations/constants/ViewType.d.ts';
 import type { NavigationSearch } from '../../components/NavigationSearch.d.ts';
+import type { InlineRename } from '../../InlineRename.d.ts';
 import type { PromisedQueue } from '../../PromisedQueue.d.ts';
 import type { ObsidianSearchQuery } from '../../search-query/ObsidianSearchQuery.d.ts';
 import type { Tree } from '../../tree/Tree.d.ts';
@@ -26,7 +26,7 @@ import type { FolderTreeItem } from './FolderTreeItem.d.ts';
  * @public
  * @unofficial
  */
-export interface FileExplorerView extends View {
+export interface FileExplorerView extends ItemView {
   /** Whether revealing the active file is deferred until the view is shown. */
   _revealActiveFileQueued: boolean;
 
@@ -36,14 +36,8 @@ export interface FileExplorerView extends View {
   /** The active file row, or no row when the active file is absent from the tree. */
   activeDom: FileTreeItem | FolderTreeItem | null | undefined;
 
-  /** Button that toggles revealing the active file. */
-  autoRevealButtonEl: HTMLDivElement;
-
   /** Whether the active file is automatically revealed. */
   autoRevealFile: boolean;
-
-  /** Button that collapses or expands all folders. */
-  collapseOrExpandAllEl: HTMLDivElement;
 
   /** The file or folder being renamed, or `null`. */
   fileBeingRenamed: null | TAbstractFile;
@@ -52,9 +46,6 @@ export interface FileExplorerView extends View {
    * Mapping of file path to tree item.
    */
   fileItems: FileExplorerViewFileItemsRecord;
-
-  /** Keyboard scope used during inline renaming. */
-  fileRenameScope: Scope;
 
   /**
    * Mapping of tree self element to abstract file.
@@ -87,6 +78,9 @@ export interface FileExplorerView extends View {
    * Indicate ready state of the view.
    */
   ready: boolean;
+
+  /** Renames a file or folder in place. */
+  rename: InlineRename<FileTreeItem | FolderTreeItem>;
 
   /**
    * Try to sort tree items.
@@ -142,14 +136,6 @@ export interface FileExplorerView extends View {
   createAbstractFile(type: 'file' | 'folder', location: TFolder, newLeaf: boolean | PaneType): Promise<void>;
 
   /**
-   * Display an error message on a file tree item.
-   *
-   * @param message - The error message to display.
-   * @param fileItem - The file tree item to display the error on.
-   */
-  displayError(message: string, fileItem: unknown): void;
-
-  /**
    * Handle dragging files from the file explorer.
    *
    * @param $event - The drag event.
@@ -157,11 +143,6 @@ export interface FileExplorerView extends View {
    * @returns The drag result.
    */
   dragFiles($event: DragEvent, t: unknown): unknown;
-
-  /**
-   * Quits the rename.
-   */
-  exitRename(): void;
 
   /**
    * Get the unique node identifier for a tree item.
@@ -286,25 +267,6 @@ export interface FileExplorerView extends View {
   onFilePointerover($event: PointerEvent, targetEl: HTMLElement): void;
 
   /**
-   * Handle input events in the file rename text field.
-   *
-   * @param e - The input event.
-   */
-  onFileRenameInput(e: unknown): void;
-
-  /**
-   * Called when 'Enter' is pressed while rename. Accepts the rename.
-   *
-   * @param $event - The event triggered this function.
-   */
-  onKeyEnterInRename($event: KeyboardEvent): void;
-
-  /**
-   * Called when 'ESC' is pressed while rename. Denies the rename.
-   */
-  onKeyEscInRename(): void;
-
-  /**
    * Called when the rename shortcut is pressed.
    *
    * @param $event - The event triggered this function.
@@ -333,11 +295,6 @@ export interface FileExplorerView extends View {
   onSearchChanged(query: string): void;
 
   /**
-   * Save the inline rename when the title loses focus.
-   */
-  onTitleBlur(): void;
-
-  /**
    * Toggle automatic revealing and save the layout.
    */
   onToggleAutoReveal(): void;
@@ -363,25 +320,11 @@ export interface FileExplorerView extends View {
   revealInFolder(file: TAbstractFile): void;
 
   /**
-   * Save the current inline rename.
-   *
-   * @returns Whether the rename succeeded, including when no rename is active.
-   */
-  saveRename(): Promise<boolean>;
-
-  /**
    * Set whether the active file is revealed automatically.
    *
    * @param value - Whether to reveal the active file.
    */
   setAutoReveal(value: boolean): void;
-
-  /**
-   * Set whether all folders are collapsed.
-   *
-   * @param e - Whether to collapse all folders.
-   */
-  setIsAllCollapsed(e: unknown): void;
 
   /**
    * Updates the sort order and sort by it.

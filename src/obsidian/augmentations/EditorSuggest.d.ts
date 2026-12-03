@@ -1,4 +1,6 @@
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
+import type { NativeSuggestionAnchor } from '../internals/native-chrome/NativeSuggestionAnchor.d.ts';
+import type { NativeSuggestionOwner } from '../internals/native-chrome/NativeSuggestionOwner.d.ts';
 
 export {};
 
@@ -35,6 +37,20 @@ declare module 'obsidian' {
     limit: number;
 
     /**
+     * Owns the native suggestion list while it is shown.
+     *
+     * @unofficial
+     */
+    nativeOwner: NativeSuggestionOwner | null;
+
+    /**
+     * The suggestions the native list shows.
+     *
+     * @unofficial
+     */
+    nativeValues: null | T[];
+
+    /**
      * Constructor.
      *
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<EditorSuggest\>}.
@@ -45,6 +61,32 @@ declare module 'obsidian' {
      * @deprecated - Added only for typing purposes.
      */
     constructor__?(app: App): this;
+
+    /**
+     * Get where the native list is shown.
+     *
+     * @returns The place, or `null`.
+     * @unofficial
+     */
+    getAnchor(): NativeSuggestionAnchor | null;
+
+    /**
+     * Describe a suggestion for the native list. Without it the list is not shown natively.
+     *
+     * @param value - The suggestion.
+     * @param onIconDrawn - Called when the icon has been drawn.
+     * @returns The description.
+     * @unofficial
+     */
+    getNativeRow?(value: T, onIconDrawn: () => void): unknown;
+
+    /**
+     * Get the number of rows in one page of the native list.
+     *
+     * @returns The number, or `null` without a native list.
+     * @unofficial
+     */
+    getPageSize(): null | number;
 
     /**
      * Generate suggestion items based on this context. Can be async, but preferably sync.
@@ -73,6 +115,14 @@ declare module 'obsidian' {
      * @since 0.12.17
      */
     getSuggestions__?(context: EditorSuggestContext): Promise<T[]> | T[];
+
+    /**
+     * Get the rectangle of the text being completed.
+     *
+     * @returns The rectangle, or `null`.
+     * @unofficial
+     */
+    getTargetRect(): DOMRect | null;
 
     /**
      * Based on the editor line and cursor position, determine if this {@link obsidian#EditorSuggest} should be triggered at this moment.
@@ -116,6 +166,14 @@ declare module 'obsidian' {
      * @since 0.13.0
      */
     setInstructions(instructions: Instruction[]): void;
+
+    /**
+     * Show the native suggestion list.
+     *
+     * @returns Whether it is shown.
+     * @unofficial
+     */
+    showNativeList(): boolean;
 
     /**
      * Display the given values as suggestions, truncated to `limit`, or close the popover if there are none.

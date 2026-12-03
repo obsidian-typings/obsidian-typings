@@ -51,6 +51,14 @@ export interface TreeCollapsibleItem extends TreeItem {
   setCollapsible(value: boolean): void;
 
   /**
+   * Show or hide the children.
+   *
+   * @param animate - Whether to animate.
+   * @returns A promise that resolves when it is done.
+   */
+  slideChildren(animate?: boolean): Promise<void>;
+
+  /**
    * Toggle collapsed state of tree item.
    *
    * @param animate - If set to `true`, will animate on collapse.

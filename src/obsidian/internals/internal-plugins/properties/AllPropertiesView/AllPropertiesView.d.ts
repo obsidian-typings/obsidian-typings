@@ -33,6 +33,9 @@ export interface AllPropertiesView extends ItemView {
   /** Debounced property refresh. */
   requestUpdate: Debouncer<[], void>;
 
+  /** The property being revealed, so that the search does not hide it. */
+  revealedProperty: null | string;
+
   /** Root of the property tree. */
   readonly root: TreeRoot<PropertyTreeItem>;
 
@@ -114,6 +117,16 @@ export interface AllPropertiesView extends ItemView {
    * Compile the input and refresh the property list.
    */
   onSearchChanged(): void;
+
+  /** Stop revealing the property. */
+  releaseRevealedProperty(): void;
+
+  /**
+   * Scroll to a property.
+   *
+   * @param property - The property.
+   */
+  revealProperty(property: string): void;
 
   /**
    * Updates the sort order and sort by it.

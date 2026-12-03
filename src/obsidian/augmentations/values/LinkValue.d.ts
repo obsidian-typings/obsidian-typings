@@ -66,6 +66,14 @@ declare module 'obsidian' {
      * @unofficial
      */
     resolve(): null | TFile;
+
+    /**
+     * Resolve the link with its subpath.
+     *
+     * @returns The path and the lowercase subpath, or `null`.
+     * @unofficial
+     */
+    resolveTarget(): null | string;
   }
 
   namespace LinkValue {

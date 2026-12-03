@@ -326,6 +326,14 @@ declare module 'obsidian' {
     clearLayout(): Promise<void>;
 
     /**
+     * Collapse the open sidebar drawer on mobile.
+     *
+     * @returns Whether one was open.
+     * @unofficial
+     */
+    collapseOpenDrawer(): boolean;
+
+    /**
      * Constructor.
      *
      * To get the constructor instance, use {@link getWorkspaceConstructor} from `obsidian-typings/implementations`.
@@ -514,6 +522,16 @@ declare module 'obsidian' {
     getDropLocation(e: DragEvent): null | WorkspaceLeaf;
 
     /**
+     * Get the menu for a file in a result list.
+     *
+     * @param file - The file.
+     * @param canDelete - Whether to add an item that deletes the file.
+     * @returns The menu.
+     * @unofficial
+     */
+    getFileResultMenu(file: TFile, canDelete?: boolean): Menu;
+
+    /**
      * Get the workspace split for the currently focused container.
      *
      * @returns The focused workspace split.
@@ -622,6 +640,16 @@ declare module 'obsidian' {
     getLeftLeaf(split: boolean): null | WorkspaceLeaf;
 
     /**
+     * Get the menu for a link in a result list.
+     *
+     * @param linkText - The link.
+     * @param sourcePath - The path of the note with the link.
+     * @returns The menu, or `undefined`.
+     * @unofficial
+     */
+    getLinkResultMenu(linkText: string, sourcePath: string): Menu | undefined;
+
+    /**
      * Get the most recently active leaf in a given workspace root. Useful for interacting with the leaf in the root split while a sidebar leaf might be active.
      *
      * @param root - The root to get the most recently active leaf from. If a root is not provided, the {@link rootSplit} and leaves within pop-outs will be searched.
@@ -651,6 +679,14 @@ declare module 'obsidian' {
     getRightLeaf(split: boolean): null | WorkspaceLeaf;
 
     /**
+     * Get the number of leaves in the main area.
+     *
+     * @returns The number.
+     * @unofficial
+     */
+    getRootLeafCount(): number;
+
+    /**
      * Get leaf in the side ribbon/dock and split if necessary.
      *
      * @param sideRibbon {@link obsidian#Side} ribbon to get leaf from.
@@ -677,6 +713,17 @@ declare module 'obsidian' {
      * @unofficial
      */
     handleExternalLinkContextMenu(menu: Menu, linkText: string): void;
+
+    /**
+     * Add the context menu items of a file.
+     *
+     * @param menu - The menu.
+     * @param file - The file.
+     * @param leaf - The leaf the menu was opened in.
+     * @param open - Opens the file.
+     * @unofficial
+     */
+    handleFileContextMenu(menu: Menu, file: TFile, leaf?: WorkspaceLeaf, open?: (newLeaf?: boolean | PaneType) => unknown): void;
 
     /**
      * Handle the context menu for an internal link.
