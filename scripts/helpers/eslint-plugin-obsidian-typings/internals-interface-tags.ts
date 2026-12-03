@@ -16,10 +16,7 @@ import {
 
 export const internalsInterfaceTags = {
   create(context: RuleContext): RuleListener {
-    if (!isInternalsFile(context.filename)) {
-      return {};
-    }
-    if (isConstructorsFile(context.filename)) {
+    if (!isInternalsFile(context.filename) || isConstructorsFile(context.filename)) {
       return {};
     }
 
