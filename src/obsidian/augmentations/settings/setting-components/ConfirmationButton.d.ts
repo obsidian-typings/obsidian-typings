@@ -10,6 +10,13 @@ declare module 'obsidian' {
    */
   interface ConfirmationButton extends ButtonComponent {
     /**
+     * The click handler that is running.
+     *
+     * @unofficial
+     */
+    pending: null | Promise<void>;
+
+    /**
      * Creates a new instance of {@link ConfirmationButton}.
      *
      * To get the constructor instance, use {@link getConfirmationButtonConstructor} from `obsidian-typings/implementations`.
@@ -34,6 +41,14 @@ declare module 'obsidian' {
      * @since 1.13.0
      */
     onClick(handler: (evt: MouseEvent) => Promise<unknown> | unknown): this;
+
+    /**
+     * Click the button and wait for its handler.
+     *
+     * @returns A promise that resolves when the handler has finished.
+     * @unofficial
+     */
+    press(): Promise<void>;
 
     /**
      * Style the button as the dismissal action.

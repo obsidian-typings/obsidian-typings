@@ -158,6 +158,16 @@ declare module 'obsidian' {
     working: boolean;
 
     /**
+     * Add the sections of a leaf menu.
+     *
+     * @param menu - The menu.
+     * @param sections - The sections.
+     * @returns The menu.
+     * @unofficial
+     */
+    addMenuSections(menu: Menu, sections?: string[]): Menu;
+
+    /**
      * Check whether this leaf can be navigated to a different view.
      *
      * @returns Whether the leaf can be navigated.
@@ -336,6 +346,15 @@ declare module 'obsidian' {
      * @official
      */
     on(name: 'pinned-change', callback: (pinned: boolean) => unknown, ctx?: unknown): EventRef;
+
+    /**
+     * Show the "More options" menu.
+     *
+     * @param buttonEl - The button.
+     * @param rect - Where to show the menu. Defaults to the rectangle of the button.
+     * @unofficial
+     */
+    onOpenMoreOptionsMenu(buttonEl: HTMLElement, rect?: DOMRect): void;
 
     /**
      * Handle opening the context menu on this leaf's tab header.

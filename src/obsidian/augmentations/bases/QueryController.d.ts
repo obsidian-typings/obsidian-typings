@@ -425,6 +425,13 @@ declare module 'obsidian' {
     notifyView(): void;
 
     /**
+     * Update the results after the date format of the app has changed.
+     *
+     * @unofficial
+     */
+    onAppDateFormatChange(): void;
+
+    /**
      * Handles a config change.
      *
      * @param key - The config key that changed.

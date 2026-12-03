@@ -248,6 +248,13 @@ export interface Tree<T extends TreeItem> {
   selectItem(node: T): void;
 
   /**
+   * Set whether all items count as collapsed, without collapsing them.
+   *
+   * @param collapsed - Whether they do.
+   */
+  setAllCollapsed(collapsed: boolean): void;
+
+  /**
    * Set all items in the tree view to be collapsed or expanded.
    *
    * @param collapse - Whether to collapse all items.

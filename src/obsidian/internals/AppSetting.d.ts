@@ -7,7 +7,12 @@ import type {
 } from 'obsidian';
 
 import type { getAppSettingConstructor } from '../implementations/constructors/internals/getAppSettingConstructor.d.ts';
+import type { ControlButton } from './controls/ControlButton.d.ts';
+import type { ControlButtonGroup } from './controls/ControlButtonGroup.d.ts';
 import type { HotkeysSettingTab } from './HotkeysSettingTab.d.ts';
+import type { ScreenSlide } from './motion/ScreenSlide.d.ts';
+import type { SlideScreens } from './motion/SlideScreens.d.ts';
+import type { NativeSearch } from './native-chrome/NativeSearch.d.ts';
 
 /**
  * The settings modal for the application, managing core and plugin setting tabs.
@@ -21,10 +26,8 @@ export interface AppSetting extends Modal {
    */
   activeTab: null | SettingTab;
 
-  /**
-   * Back button element shown in the title bar when a sub-page is open.
-   */
-  backButtonEl: HTMLElement;
+  /** The back button. */
+  backButton: ControlButton;
 
   /**
    * Container element containing the community plugins
@@ -51,10 +54,19 @@ export interface AppSetting extends Modal {
    */
   feedbackBanner: unknown;
 
+  /** The buttons in the header. */
+  headerButtons: ControlButtonGroup;
+
+  /** The tabs that are not shown. */
+  hiddenTabs: Set<SettingTab>;
+
   /**
    * Whether the settings search is currently active.
    */
   isSearchActive: boolean;
+
+  /** Whether the settings are shown as a native sheet. */
+  isSheet: boolean;
 
   /**
    * Previously opened tab ID.
@@ -65,6 +77,9 @@ export interface AppSetting extends Modal {
    * Timestamp of the last Vim `g` keypress, used to detect `gg`.
    */
   lastVimGTimestamp: number;
+
+  /** The search field, as the native interface shows it. */
+  nativeSearch: NativeSearch;
 
   /**
    * The stack of open sub-pages.
@@ -116,6 +131,9 @@ export interface AppSetting extends Modal {
    */
   settingTabs: SettingTab[];
 
+  /** Slides between the screens. */
+  slide: ScreenSlide;
+
   /**
    * Container element containing the core settings.
    */
@@ -125,7 +143,6 @@ export interface AppSetting extends Modal {
    * Container for currently active settings tab.
    */
   tabContentContainer: HTMLElement;
-
   /**
    * The container element for the vertical tab header group.
    */
@@ -141,6 +158,12 @@ export interface AppSetting extends Modal {
    */
   tabNavItems: unknown[];
 
+  /** The screen of the active tab. */
+  tabScreenEl: HTMLDivElement;
+
+  /** The title on the screen of the active tab. */
+  tabTitleEl: HTMLDivElement;
+
   /**
    * The element displaying the current page title.
    */
@@ -151,17 +174,19 @@ export interface AppSetting extends Modal {
    */
   unloadHandler: (() => void) | null;
 
+  /** Unregisters the header buttons. */
+  unregisterHeaderButtons: (() => void) | null;
   /**
    * The title given to the popout window.
    */
   windowTitle: string;
+
   /**
    * Activates the navigable nav item matching the given element.
    *
    * @param el - The nav item element to activate.
    */
   activateNavItem(el: HTMLElement): void;
-
   /**
    * Activates the setting item for the given element (clicks it).
    *
@@ -180,7 +205,6 @@ export interface AppSetting extends Modal {
    * Closes and hides every open sub-page.
    */
   clearPageStack(): void;
-
   /**
    * Closes the currently active tab.
    */
@@ -190,7 +214,6 @@ export interface AppSetting extends Modal {
    * Closes the top-most sub-page.
    */
   closePage(): void;
-
   /**
    * Constructor.
    *
@@ -209,6 +232,7 @@ export interface AppSetting extends Modal {
    * @returns The tab, or `null` if none has that ID.
    */
   findTabById(id: string): null | SettingTab;
+
   /**
    * Focuses the given nav item.
    *
@@ -223,6 +247,7 @@ export interface AppSetting extends Modal {
    * @param navItems - The nav items to index into. Defaults to {@link AppSetting.getNavigableNavItems}.
    */
   focusNavItemAt(index: number, navItems?: unknown[]): void;
+
   /**
    * Moves focus to the nav item at the given offset from the current one.
    *
@@ -237,11 +262,11 @@ export interface AppSetting extends Modal {
    * @param direction - The offset to move by (e.g. `1` or `-1`).
    */
   focusNextSettingItem(settingEl: HTMLElement, direction: number): void;
-
   /**
    * Focuses the settings search input and selects its text.
    */
   focusSearch(): void;
+
   /**
    * Focuses the given setting item element.
    *
@@ -263,12 +288,27 @@ export interface AppSetting extends Modal {
   focusSidebar(): void;
 
   /**
+   * Get the screens of a slide that a touch can turn around.
+   *
+   * @param topEl - The upper screen.
+   * @param bottomEl - The lower screen.
+   * @returns The screens.
+   */
+  getCatchableScreens(topEl: HTMLElement, bottomEl: HTMLElement): SlideScreens;
+
+  /**
    * Gets the root element of the current page.
    *
    * @returns The current page element, or `undefined` if none.
    */
   getCurrentPageEl(): HTMLElement | undefined;
 
+  /**
+   * Get the current screen.
+   *
+   * @returns The screen, or `null` without an active tab.
+   */
+  getCurrentScreenEl(): HTMLElement | null;
   /**
    * Gets the currently navigable nav items (search results or tabs).
    *
@@ -291,11 +331,29 @@ export interface AppSetting extends Modal {
   getPopoutOptions(): unknown;
 
   /**
+   * Get the screens of a slide.
+   *
+   * @param topEl - The upper screen.
+   * @param bottomEl - The lower screen.
+   * @param onSettle - Called when the slide has ended.
+   * @returns The screens.
+   */
+  getSlideScreens(topEl: HTMLElement, bottomEl: HTMLElement, onSettle?: (back: boolean) => void): SlideScreens;
+
+  /**
+   * Get the screens for a swipe back.
+   *
+   * @returns The screens, or `null`.
+   */
+  getSwipeScreens(): null | SlideScreens;
+
+  /**
    * Gets the visible elements of the current page that take part in tab-key focus cycling.
    *
    * @returns The setting items and focusable elements in document order.
    */
   getTabSequence(): HTMLElement[];
+
   /**
    * Check whether tab is a plugin tab.
    *
@@ -305,13 +363,20 @@ export interface AppSetting extends Modal {
   isPluginSettingTab(tab: SettingTab): boolean;
 
   /**
+   * Check whether a tab is shown in the list of tabs.
+   *
+   * @param id - The id of the tab.
+   * @returns Whether it is.
+   */
+  isTabVisible(id: string): boolean;
+
+  /**
    * Detects the second `g` of a Vim-style `gg` keypress, at most 500 ms after the first.
    *
    * @param $event - The keyboard event of the `g` keypress.
    * @returns Whether this keypress completes `gg`. Otherwise it is recorded as the first `g`.
    */
   isVimGG($event: KeyboardEvent): boolean;
-
   /**
    * Opens the given tab and then each sub-page along the given path. Does nothing when that page is already open.
    *
@@ -319,6 +384,7 @@ export interface AppSetting extends Modal {
    * @param pagePath - The sub-page path within the tab.
    */
   navigateToPage(tab: SettingTab, pagePath: string[]): void;
+
   /**
    * Navigates to a search result, optionally scrolling to a specific definition.
    *
@@ -347,6 +413,7 @@ export interface AppSetting extends Modal {
    * @returns The tab, or `null` if none has that ID.
    */
   openPagePath(tabId: string, pagePath: string[]): null | SettingTab;
+
   /**
    * Open a specific tab by tab reference.
    *
@@ -370,6 +437,9 @@ export interface AppSetting extends Modal {
    */
   openTabById(id: string): SettingTab;
 
+  /** Leave the current screen. */
+  popScreen(): void;
+
   /**
    * Rebuilds the sidebar tab nav items.
    */
@@ -386,6 +456,13 @@ export interface AppSetting extends Modal {
    * Re-runs the current search.
    */
   refreshSearch(): void;
+
+  /**
+   * Show or hide a tab in the list of tabs.
+   *
+   * @param tab - The tab.
+   */
+  refreshTabVisibility(tab: SettingTab): void;
 
   /**
    * Remove a plugin tab from the settings modal.
@@ -408,6 +485,10 @@ export interface AppSetting extends Modal {
    * @returns Whether to use a popout window.
    */
   shouldUsePopout(): boolean;
+
+  /** Show the native search field on a phone. */
+  showNativeSearch(): void;
+
   /**
    * Update the title of the modal.
    *

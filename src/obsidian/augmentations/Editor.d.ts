@@ -5,6 +5,7 @@ import type { getEditorConstructor } from '../implementations/constructors/augme
 import type { ClickableToken } from '../internals/ClickableToken.d.ts';
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
 import type { CoordsLeftTop } from '../internals/CoordsLeftTop.d.ts';
+import type { EditorCallout } from '../internals/EditorCallout.d.ts';
 import type { Fold } from '../internals/Fold.d.ts';
 import type { MarkdownScrollableEditView } from '../internals/MarkdownScrollableEditView.d.ts';
 import type { SearchCursor } from '../internals/SearchCursor.d.ts';
@@ -83,6 +84,48 @@ declare module 'obsidian' {
     blur__?(): void;
 
     /**
+     * Check whether the list or quote can be indented.
+     *
+     * @param isIndenting - Whether to check for a deeper indent rather than a shallower one.
+     * @returns Whether it can.
+     * @unofficial
+     */
+    canIndentList(isIndenting: boolean): boolean;
+
+    /**
+     * Check whether a footnote can be inserted.
+     *
+     * @returns Whether it can.
+     * @unofficial
+     */
+    canInsertFootnote(): boolean;
+
+    /**
+     * Check whether the line can be moved.
+     *
+     * @param isDown - Whether to check for moving down rather than up.
+     * @returns Whether it can.
+     * @unofficial
+     */
+    canMoveLine(isDown: boolean): boolean;
+
+    /**
+     * Check whether there is something to redo.
+     *
+     * @returns Whether there is.
+     * @unofficial
+     */
+    canRedo(): boolean;
+
+    /**
+     * Check whether there is something to undo.
+     *
+     * @returns Whether there is.
+     * @unofficial
+     */
+    canUndo(): boolean;
+
+    /**
      * Constructor.
      *
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<Editor\>}.
@@ -135,6 +178,15 @@ declare module 'obsidian' {
     expandText(): void;
 
     /**
+     * Find the callout a line is in.
+     *
+     * @param line - The line.
+     * @returns The callout, or `null`.
+     * @unofficial
+     */
+    findCallout(line: number): EditorCallout | null;
+
+    /**
      * Focus the editor.
      *
      * @example
@@ -172,6 +224,14 @@ declare module 'obsidian' {
     getAllFoldableLines(): Fold[];
 
     /**
+     * Get the type of the callout at the cursor.
+     *
+     * @returns The type, or `null`.
+     * @unofficial
+     */
+    getCalloutType(): null | string;
+
+    /**
      * Get a clickable link - if it exists - at specified position.
      *
      * @param pos - The position to check.
@@ -179,6 +239,14 @@ declare module 'obsidian' {
      * @unofficial
      */
     getClickableTokenAt(pos: EditorPosition): ClickableToken | null;
+
+    /**
+     * Get the language of the code block at the cursor.
+     *
+     * @returns The language, or `null` outside a code block.
+     * @unofficial
+     */
+    getCodeBlockLanguage(): null | string;
 
     /**
      * Get the cursor position.
@@ -386,6 +454,14 @@ declare module 'obsidian' {
     isSelectionBulletList(): boolean;
 
     /**
+     * Check whether all selected lines are in a callout.
+     *
+     * @returns Whether they are.
+     * @unofficial
+     */
+    isSelectionCallout(): boolean;
+
+    /**
      * Check whether every selected non-blank line is a checked task.
      *
      * @returns Whether the whole selection is checked tasks.
@@ -440,6 +516,14 @@ declare module 'obsidian' {
      * @since 0.11.11
      */
     listSelections__?(): EditorSelection[];
+
+    /**
+     * Change the depth of the selected quotes.
+     *
+     * @param isDeeper - Whether to make them deeper.
+     * @unofficial
+     */
+    nestQuote(isDeeper: boolean): void;
 
     /**
      * Inserts a new line and continues a markdown bullet point list at the same level.
@@ -534,6 +618,14 @@ declare module 'obsidian' {
       write: (line: number, lineText: string, value: null | T) => EditorChange | void,
       ignoreEmpty?: boolean
     ): void;
+
+    /**
+     * Get the quote depth at the cursor.
+     *
+     * @returns The depth, or 0 in a list or a code block.
+     * @unofficial
+     */
+    quoteIndentDepth(): number;
 
     /**
      * Redo the last action.
@@ -635,6 +727,22 @@ declare module 'obsidian' {
      * @unofficial
      */
     searchCursor(searchString: string): SearchCursor;
+
+    /**
+     * Set the type of the callout at the cursor.
+     *
+     * @param type - The type.
+     * @unofficial
+     */
+    setCalloutType(type: string): void;
+
+    /**
+     * Set the language of the code block at the cursor.
+     *
+     * @param language - The language.
+     * @unofficial
+     */
+    setCodeBlockLanguage(language: string): void;
 
     /**
      * Set the cursor position.

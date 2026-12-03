@@ -5,9 +5,11 @@ import type { BacklinkComponent } from '../../internals/internal-plugins/backlin
 import type { LiteralStringUnion } from '../../internals/LiteralStringUnion.d.ts';
 import type { MarkdownViewEphemeralState } from '../../internals/MarkdownViewEphemeralState.d.ts';
 import type { MarkdownViewModes } from '../../internals/MarkdownViewModes.d.ts';
+import type { MarkdownViewSetViewOptions } from '../../internals/MarkdownViewSetViewOptions.d.ts';
 import type { MarkdownViewSourceMode } from '../../internals/MarkdownViewSourceMode.d.ts';
 import type { MarkdownViewState } from '../../internals/MarkdownViewState.d.ts';
 import type { MetadataEditor } from '../../internals/MetadataEditor.d.ts';
+import type { PropertiesDisplay } from '../../internals/PropertiesDisplay.d.ts';
 import type { Token } from '../../internals/Token.d.ts';
 
 export {};
@@ -95,6 +97,13 @@ declare module 'obsidian' {
     previewMode: MarkdownPreviewView;
 
     /**
+     * How this view shows the properties. `null` follows the app setting.
+     *
+     * @unofficial
+     */
+    propertiesDisplay: null | PropertiesDisplay;
+
+    /**
      * File frontmatter as a raw string.
      *
      * @unofficial
@@ -122,6 +131,33 @@ declare module 'obsidian' {
      * @unofficial
      */
     sourceMode: MarkdownViewSourceMode;
+
+    /**
+     * Check whether the view is in source mode.
+     *
+     * @returns Whether it is.
+     * @unofficial
+     */
+    _isSourceView(): boolean;
+
+    /**
+     * Switch the view.
+     *
+     * @param view - The view to switch to.
+     * @param options - The options.
+     * @returns A promise that resolves when the view has been switched.
+     * @unofficial
+     */
+    _setView(view: 'edit' | 'read' | 'source', options?: MarkdownViewSetViewOptions): Promise<void>;
+
+    /**
+     * Switch between source mode and live preview.
+     *
+     * @param options - The options.
+     * @returns A promise that resolves when the view has been switched.
+     * @unofficial
+     */
+    _toggleSourceView(options?: MarkdownViewSetViewOptions): Promise<void>;
 
     /**
      * Whether the editor can render properties according to the current mode and config.
@@ -248,6 +284,14 @@ declare module 'obsidian' {
     getMode(): MarkdownViewModeType;
 
     /**
+     * Get how the properties are shown.
+     *
+     * @returns How they are shown.
+     * @unofficial
+     */
+    getPropertiesDisplay(): PropertiesDisplay;
+
+    /**
      * Get selection of current mode.
      *
      * @returns The selected text.
@@ -357,6 +401,15 @@ declare module 'obsidian' {
      * @unofficial
      */
     onSwitchView($event: KeyboardEvent | MouseEvent): Promise<void>;
+
+    /**
+     * Add the menu items of the viewport.
+     *
+     * @param menu - The menu.
+     * @param mode - The mode of the view.
+     * @unofficial
+     */
+    onViewportMenu(menu: Menu, mode: MarkdownViewModeType): void;
 
     /**
      * The path of the file shown in the view.
@@ -502,6 +555,14 @@ declare module 'obsidian' {
     toggleMode(): void;
 
     /**
+     * Show or hide the properties in this view.
+     *
+     * @returns A promise that resolves when the view has been updated.
+     * @unofficial
+     */
+    toggleProperties(): Promise<void>;
+
+    /**
      * Execute functionality of token (open external link, open internal link in leaf, ...).
      *
      * @param token - The token to trigger.
@@ -537,6 +598,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     updateOptions(): void;
+
+    /**
+     * Apply a change of how the properties are shown.
+     *
+     * @unofficial
+     */
+    updatePropertiesDisplay(): void;
 
     /**
      * Hide/render backlinks component.

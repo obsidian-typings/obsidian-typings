@@ -8,6 +8,7 @@ import type {
 import type { EditorSearchComponent } from './components/EditorSearchComponent.d.ts';
 import type { MarkdownBaseView } from './MarkdownBaseView.d.ts';
 import type { MarkdownScrollableEditViewOwner } from './MarkdownScrollableEditViewOwner.d.ts';
+import type { PropertiesDisplay } from './PropertiesDisplay.d.ts';
 
 /**
  * Extended markdown editor view with scrolling, search, and CSS class management.
@@ -84,6 +85,13 @@ export interface MarkdownScrollableEditView extends MarkdownBaseView {
   getDynamicExtensions(): Extension[];
 
   /**
+   * Get how the properties are shown.
+   *
+   * @returns How they are shown.
+   */
+  getPropertiesDisplay(): PropertiesDisplay;
+
+  /**
    * Get the current scroll count of the editor scrollbar.
    *
    * @returns Current scroll position.
@@ -148,11 +156,4 @@ export interface MarkdownScrollableEditView extends MarkdownBaseView {
    * @param replace - Whether to show the replace input.
    */
   showSearch(replace: boolean): void;
-
-  /**
-   * Update the bottom padding of the CodeMirror contentdom.
-   *
-   * @param height - Height of the bottom padding in pixels.
-   */
-  updateBottomPadding(height: number): void;
 }

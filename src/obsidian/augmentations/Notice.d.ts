@@ -1,4 +1,6 @@
 import type { getNoticeConstructor } from '../implementations/constructors/augmentations/getNoticeConstructor.d.ts';
+import type { NativeNoticeControls } from '../internals/native-chrome/NativeNoticeControls.d.ts';
+import type { NativeNoticeHandle } from '../internals/native-chrome/NativeNoticeHandle.d.ts';
 
 export {};
 
@@ -32,6 +34,13 @@ declare module 'obsidian' {
     containerEl: HTMLElement;
 
     /**
+     * How long the notice is shown, in milliseconds.
+     *
+     * @unofficial
+     */
+    duration: number;
+
+    /**
      * Whether {@link Notice.hide} has been called.
      *
      * @unofficial
@@ -52,6 +61,13 @@ declare module 'obsidian' {
      * @since 1.8.7
      */
     messageEl: HTMLElement;
+
+    /**
+     * The native notice.
+     *
+     * @unofficial
+     */
+    nativeHandle: NativeNoticeHandle | null;
 
     /**
      * The HTML element that represents the notice.
@@ -85,6 +101,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     addButton(buttonText: string, callback: (evt: MouseEvent) => void): this;
+
+    /**
+     * Animate the notice into view.
+     *
+     * @unofficial
+     */
+    animateIn(): void;
 
     /**
      * Constructor.
@@ -128,6 +151,13 @@ declare module 'obsidian' {
     isHidden(): boolean;
 
     /**
+     * Hide the notice when its window is closed.
+     *
+     * @unofficial
+     */
+    onPageHide(): void;
+
+    /**
      * Schedules the notice to auto-hide after the given duration, clearing any existing timer.
      *
      * @param timeoutMilliseconds - The delay before hiding, in milliseconds. `0` disables auto-hide.
@@ -155,10 +185,54 @@ declare module 'obsidian' {
     setMessage(message: DocumentFragment | string): this;
 
     /**
+     * Show the notice in the page instead of natively.
+     *
+     * @unofficial
+     */
+    showInPage(): void;
+
+    /**
+     * Start the timer that hides the notice.
+     *
+     * @unofficial
+     */
+    startTimer(): void;
+
+    /**
+     * Stop the timer that hides the notice.
+     *
+     * @unofficial
+     */
+    stopTimer(): void;
+
+    /**
      * Hide the notice unless the pointer is over it. Called when the auto-hide timer fires.
      *
      * @unofficial
      */
     tryHide(): void;
+  }
+
+  namespace Notice {
+    /**
+     * Shows a notice natively, or returns `null` when it cannot be shown natively.
+     *
+     * @unofficial
+     */
+    let nativePresenter: ((notice: Notice, controls: NativeNoticeControls) => NativeNoticeHandle | null) | null;
+
+    /**
+     * Called when the order of the notices changes on mobile.
+     *
+     * @unofficial
+     */
+    let onPileChange: ((notices: Notice[]) => void) | null;
+
+    /**
+     * Put the notices in order on mobile. Only the first one runs its timer.
+     *
+     * @unofficial
+     */
+    function updatePile(): void;
   }
 }

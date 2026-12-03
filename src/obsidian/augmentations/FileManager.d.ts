@@ -1,9 +1,11 @@
 import type { getFileManagerConstructor } from '../implementations/constructors/augmentations/getFileManagerConstructor.d.ts';
-import type { HeadingSectionParts } from '../internals/HeadingSectionParts.d.ts';
 import type { LinkUpdate } from '../internals/link-update/LinkUpdate.d.ts';
 import type { LinkUpdatesHandler } from '../internals/link-update/LinkUpdatesHandler.d.ts';
+import type { NoteParts } from '../internals/NoteParts.d.ts';
 import type { PromisedQueue } from '../internals/PromisedQueue.d.ts';
 import type { SystemTrashFailure } from '../internals/SystemTrashFailure.d.ts';
+import type { TagRename } from '../internals/tag-rename/TagRename.d.ts';
+import type { TagRenameResult } from '../internals/tag-rename/TagRenameResult.d.ts';
 
 export {};
 
@@ -20,6 +22,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     app: App;
+
+    /**
+     * Keeps two files from getting the same free path.
+     *
+     * @unofficial
+     */
+    availablePathQueue: PromisedQueue;
 
     /**
      * Mapping of file extensions to functions that determine the parent folder for new files.
@@ -41,6 +50,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     systemTrashFailure: null | SystemTrashFailure;
+
+    /**
+     * Runs tag renames one after another.
+     *
+     * @unofficial
+     */
+    tagRenameQueue: PromisedQueue;
 
     /**
      * Queue for processing link update operations sequentially.
@@ -87,6 +103,16 @@ declare module 'obsidian' {
      * @unofficial
      */
     createAndOpenMarkdownFile(path: string, location: PaneType): Promise<void>;
+
+    /**
+     * Create a file, and its folder when that is missing.
+     *
+     * @param path - The path.
+     * @param contents - The content.
+     * @returns A promise with the file.
+     * @unofficial
+     */
+    createFileAtPath(path: string, contents?: string): Promise<TFile>;
 
     /**
      * Create a new file in the vault at specified location.
@@ -165,6 +191,14 @@ declare module 'obsidian' {
     downloadAttachmentsForNote(file: TFile): Promise<void>;
 
     /**
+     * Forget a new note.
+     *
+     * @param path - The path of the note.
+     * @unofficial
+     */
+    forgetNewNote(path: string): void;
+
+    /**
      * Generate a Markdown link based on the user's preferences.
      *
      * @param file - the file to link to.
@@ -208,6 +242,15 @@ declare module 'obsidian' {
     getAvailablePathForAttachment(filename: string, sourcePath?: string): Promise<string>;
 
     /**
+     * Get the notes that have a tag or one nested in it.
+     *
+     * @param tag - The tag.
+     * @returns The notes.
+     * @unofficial
+     */
+    getFilesWithTag(tag: string): TFile[];
+
+    /**
      * Gets the folder that new markdown files should be saved to, based on the current settings.
      *
      * @param path - The path of the current opened/focused file, used when the user wants new files to be created in the same folder as the current file.
@@ -235,6 +278,14 @@ declare module 'obsidian' {
     getNewFileParent(sourcePath: string, newFilePath?: string): TFolder;
 
     /**
+     * Get the paths of the last new notes.
+     *
+     * @returns The paths, the newest last.
+     * @unofficial
+     */
+    getNewNotePaths(): string[];
+
+    /**
      * Gets an existing folder by case-insensitive path, creating it (and any missing parents) if absent.
      *
      * @param path - The folder path.
@@ -256,26 +307,33 @@ declare module 'obsidian' {
      * Insert text into a file, or into one heading's section of it.
      *
      * @param file - The file to insert into.
-     * @param text - The text to insert.
+     * @param text - The text to insert, whole or split into its content and its properties. The properties are merged into those of the file, unless a heading is given.
      * @param position - Where to insert the text. Defaults to `'append'`.
      * @param heading - The heading whose section receives the text. Throws when the note has no such heading.
      * @param spacing - What separates the inserted text from the existing text: nothing, a line break, or (`'auto'`, the default) a blank line unless one is already there.
      * @returns A promise that resolves when the text is inserted.
      * @unofficial
      */
-    insertIntoFile(file: TFile, text: string, position?: 'append' | 'prepend', heading?: string, spacing?: 'auto' | 'inline' | 'newline'): Promise<void>;
+    insertIntoFile(file: TFile, text: NoteParts | string, position?: 'append' | 'prepend', heading?: string, spacing?: 'auto' | 'inline' | 'newline'): Promise<void>;
 
     /**
-     * Insert text at the start or end of a heading's section, after any leading or before any trailing blank lines.
+     * Check whether a new note has not been edited.
      *
-     * @param section - The note's text split around the section.
-     * @param text - The text to insert.
-     * @param position - Whether to insert at the start or the end of the section.
-     * @param separator - The text placed between the inserted text and the section's existing text.
-     * @returns The note's whole new text.
+     * @param path - The path of the note.
+     * @param data - The content of the note.
+     * @returns Whether it has not.
      * @unofficial
      */
-    insertIntoHeadingSection(section: HeadingSectionParts, text: string, position: 'append' | 'prepend', separator: string): string;
+    isUntouchedNewNote(path: string, data: string): boolean;
+
+    /**
+     * Load a template.
+     *
+     * @param path - The path, with or without the extension.
+     * @returns A promise with the template, or with `null` when there is none.
+     * @unofficial
+     */
+    loadTemplate(path: string): Promise<null | string>;
 
     /**
      * Shows a notice offering to undo a bulk file modification, reverting each file to its captured state.
@@ -371,6 +429,14 @@ declare module 'obsidian' {
     registerFileParentCreator(extension: string, location: TFolder): void;
 
     /**
+     * Remember a new note.
+     *
+     * @param path - The path of the note.
+     * @unofficial
+     */
+    rememberNewNote(path: string): void;
+
+    /**
      * Rename or move a file or folder safely, and update all links to it depending on the user's preferences.
      *
      * @param file - the file or folder to rename.
@@ -399,6 +465,27 @@ declare module 'obsidian' {
     renameProperty(oldKey: string, newKey: string): Promise<void>;
 
     /**
+     * Rename a tag, and the tags nested in it, in all notes.
+     *
+     * @param from - The old tag.
+     * @param to - The new tag.
+     * @param onProgress - Called after each note.
+     * @returns A promise with the result.
+     * @unofficial
+     */
+    renameTag(from: string, to: string, onProgress?: (done: number, total: number) => void): Promise<TagRenameResult>;
+
+    /**
+     * Rename a tag in one note.
+     *
+     * @param file - The note.
+     * @param rename - The rename.
+     * @returns A promise with whether the note changed.
+     * @unofficial
+     */
+    renameTagInFile(file: TFile, rename: TagRename): Promise<boolean>;
+
+    /**
      * Run async link update.
      *
      * @param linkUpdatesHandler - The link updates handler.
@@ -406,6 +493,18 @@ declare module 'obsidian' {
      * @unofficial
      */
     runAsyncLinkUpdate(linkUpdatesHandler: LinkUpdatesHandler): Promise<void>;
+
+    /**
+     * Save an attachment in the attachment folder.
+     *
+     * @param name - The name.
+     * @param extension - The extension.
+     * @param data - The content.
+     * @param sourceFile - The note the attachment belongs to.
+     * @returns A promise with the file.
+     * @unofficial
+     */
+    saveAttachment(name: string, extension: string, data: ArrayBuffer, sourceFile?: null | TFile): Promise<TFile>;
 
     /**
      * Shows a notice that a file could not be moved to the system trash, with a button to the Files and links settings.

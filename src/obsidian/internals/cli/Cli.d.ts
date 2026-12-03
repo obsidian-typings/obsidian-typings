@@ -77,6 +77,15 @@ export interface Cli {
   formatTable(headers: string[], rows: string[][], format: 'csv' | 'json' | 'tsv'): string;
 
   /**
+   * Check whether a path ends in an extension that Obsidian can open.
+   *
+   * @param path - The path.
+   * @param defaultExtension - An extension that counts too.
+   * @returns Whether it does.
+   */
+  hasKnownExtension(path: string, defaultExtension: string): boolean;
+
+  /**
    * Initialize the CLI handler, registering the global `handleCli` function.
    */
   init(): void;

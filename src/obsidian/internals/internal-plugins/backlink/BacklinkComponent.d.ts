@@ -57,19 +57,9 @@ export interface BacklinkComponent extends Component {
   collapseAll: boolean;
 
   /**
-   * Button element to toggle collapse all results.
-   */
-  collapseAllButtonEl: HTMLDivElement;
-
-  /**
    * Whether extra context lines are shown around matches.
    */
   extraContext: boolean;
-
-  /**
-   * Button element to toggle extra context display.
-   */
-  extraContextButtonEl: HTMLDivElement;
 
   /**
    * The file whose backlinks are being shown.
@@ -95,11 +85,6 @@ export interface BacklinkComponent extends Component {
    * Current search query string.
    */
   searchQuery: null;
-
-  /**
-   * Button element to toggle the search filter visibility.
-   */
-  showSearchButtonEl: HTMLDivElement;
 
   /**
    * Current sort order for results.
@@ -201,20 +186,6 @@ export interface BacklinkComponent extends Component {
    * @returns The handler result.
    */
   onResize(): unknown;
-
-  /**
-   * Handle the collapse all toggle button click.
-   *
-   * @returns The handler result.
-   */
-  onToggleCollapseClick(): unknown;
-
-  /**
-   * Handle the extra context toggle button click.
-   *
-   * @returns The handler result.
-   */
-  onToggleMoreContextClick(): unknown;
 
   /**
    * Handle the show search toggle button click.

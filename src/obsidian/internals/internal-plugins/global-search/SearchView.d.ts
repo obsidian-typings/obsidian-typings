@@ -1,9 +1,8 @@
 import type {
   Debouncer,
   DropdownComponent,
-  SearchComponent,
-  ToggleComponent,
-  View
+  ItemView,
+  SearchComponent
 } from 'obsidian';
 
 import type { ViewType } from '../../../implementations/constants/ViewType.d.ts';
@@ -17,24 +16,12 @@ import type { SearchQueueComponent } from './SearchQueueComponent/SearchQueueCom
  * @public
  * @unofficial
  */
-export interface SearchView extends View {
-  /** Control for collapsing all results. */
-  collapseResultsToggle: ToggleComponent;
-
+export interface SearchView extends ItemView {
   /** DOM tree rendering the search results, inside `div.search-result-container.mod-global-search`. */
   dom: ResultDom;
 
   /** Whether query explanations are shown. */
   explainSearch: boolean;
-
-  /** Control for showing query explanations. */
-  explainSearchToggle: ToggleComponent;
-
-  /** Control for showing extra context. */
-  extraContextToggle: ToggleComponent;
-
-  /** Button that toggles the search settings. */
-  filterSectionToggleEl: HTMLDivElement;
 
   /** Container for result count and sort controls. */
   infoEl: HTMLDivElement;
@@ -63,17 +50,11 @@ export interface SearchView extends View {
   /** Container for the query explanation. */
   searchInfoEl: HTMLDivElement;
 
-  /** Container for search settings. */
-  searchParamsContainerEl: HTMLDivElement;
-
   /**
    * The query compiled by the last {@link SearchView.startSearch} that produced a matcher, or `null` before the
    * first one.
    */
   searchQuery: null | ObsidianSearchQuery;
-
-  /** Whether search settings are visible. */
-  showParams: boolean;
 
   /** Result ordering control. */
   sortOrderDropdown: DropdownComponent;
@@ -217,9 +198,4 @@ export interface SearchView extends View {
    * Stops the search and clears the results.
    */
   stopSearch(): void;
-
-  /**
-   * Toggles the visibility of the filter section. Called if clicked on 'Search settings'.
-   */
-  toggleFilterSection(): void;
 }

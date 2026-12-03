@@ -1,7 +1,7 @@
 import type {
   App,
   MarkdownView,
-  TAbstractFile
+  TFile
 } from 'obsidian';
 
 import type { ImportedAttachment } from './ImportedAttachment.d.ts';
@@ -24,11 +24,21 @@ export interface ClipboardManager {
   info: MarkdownView;
 
   /**
-   * Get current path of editor view for determining storage location embed.
+   * Get the embed for a pasted image.
    *
-   * @returns Current editor view path.
+   * @param file - The image file.
+   * @param imageEl - The pasted image.
+   * @param sourceFile - The note.
+   * @returns The embed.
    */
-  getPath(): string;
+  getImageEmbed(file: TFile, imageEl: HTMLElement, sourceFile: null | TFile): string;
+
+  /**
+   * Get the note of the editor, or the active file.
+   *
+   * @returns The note, or `null`.
+   */
+  getSourceFile(): null | TFile;
 
   /**
    * Process incoming data (image, text, url, html).
@@ -71,31 +81,25 @@ export interface ClipboardManager {
   handlePaste($event: ClipboardEvent): boolean;
 
   /**
-   * Insert single file as embed into the editor.
-   *
-   * @param file - File to embed.
-   * @param replace - Whether to replace the current selection.
-   * @returns A promise that resolves when the embed is inserted.
-   */
-  insertAttachmentEmbed(file: TAbstractFile, replace: boolean): Promise<void>;
-
-  /**
    * Insert files from drop-event into the editor.
    *
    * @param importedAttachments - Attachments to insert.
+   * @param sourceFile - The note the files belong to. Defaults to the note of the editor.
    * @returns A promise that resolves when all files are inserted.
    */
-  insertFiles(importedAttachments: ImportedAttachment[]): Promise<void>;
+  insertFiles(importedAttachments: ImportedAttachment[], sourceFile?: null | TFile): Promise<void>;
 
   /**
-   * Save an attachment of specified name and extension to the vault.
+   * Let the user pick files to insert.
    *
-   * @param name - Attachment file name.
-   * @param extension - File extension.
-   * @param data - Binary data of the attachment.
-   * @param replace - Whether to replace the current selection.
-   * @returns A promise that resolves when the attachment is saved.
-   * @remark Invokes insertAttachmentEmbed.
+   * @param accept - The file types.
    */
-  saveAttachment(name: string, extension: string, data: ArrayBuffer, replace: boolean): Promise<void>;
+  insertFromFilePicker(accept: string): void;
+
+  /**
+   * Insert the file on the native clipboard.
+   *
+   * @returns A promise that resolves when it is inserted.
+   */
+  insertNativeClipboardFile(): Promise<void>;
 }

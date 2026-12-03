@@ -22,6 +22,9 @@ export interface SheetPresenter {
   /** Whether the current showing is a sheet, decided on each {@link SheetPresenter.show}. */
   isShownAsSheet: boolean;
 
+  /** Whether a phone shows the popup as a sheet. */
+  sheetOnPhone: boolean;
+
   /**
    * Hide the popup, animating the sheet away first when it is shown as one.
    *

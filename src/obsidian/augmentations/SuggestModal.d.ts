@@ -1,4 +1,6 @@
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
+import type { NativeResults } from '../internals/native-chrome/NativeResults.d.ts';
+import type { NativeSearch } from '../internals/native-chrome/NativeSearch.d.ts';
 import type { SuggestModalChooser } from '../internals/SuggestModalChooser.d.ts';
 
 export {};
@@ -66,6 +68,20 @@ declare module 'obsidian' {
      * @official
      */
     limit: number;
+
+    /**
+     * The results, as the native interface shows them.
+     *
+     * @unofficial
+     */
+    nativeResults: NativeResults | null;
+
+    /**
+     * The search field, as the native interface shows it.
+     *
+     * @unofficial
+     */
+    nativeSearch: NativeSearch;
 
     /**
      * The result container element.

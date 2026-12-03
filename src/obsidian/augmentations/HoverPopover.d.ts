@@ -1,4 +1,5 @@
 import type { getHoverPopoverConstructor } from '../implementations/constructors/augmentations/getHoverPopoverConstructor.d.ts';
+import type { Popover } from '../internals/popover/Popover.d.ts';
 
 export {};
 
@@ -43,6 +44,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     parent: HoverParent;
+
+    /**
+     * The popover that holds the content.
+     *
+     * @unofficial
+     */
+    popover: Popover;
 
     /**
      * The state of the hover popover.

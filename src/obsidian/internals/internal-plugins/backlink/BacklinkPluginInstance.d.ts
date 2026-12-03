@@ -3,6 +3,7 @@ import type {
   Menu,
   TAbstractFile,
   TFile,
+  View,
   WorkspaceLeaf
 } from 'obsidian';
 
@@ -42,6 +43,9 @@ export interface BacklinkPluginInstance extends InternalPluginInstance<BacklinkP
    */
   plugin: BacklinkPlugin;
 
+  /** Whether the backlinks are to be counted again. */
+  recountQueued: boolean;
+
   /**
    * Initialize the backlink view leaf.
    */
@@ -80,6 +84,9 @@ export interface BacklinkPluginInstance extends InternalPluginInstance<BacklinkP
    */
   onFileOpen(file: TAbstractFile): void;
 
+  /** Count the backlinks again after links have been resolved. */
+  onResolved(): void;
+
   /**
    * Called when the user disables the plugin.
    *
@@ -91,6 +98,14 @@ export interface BacklinkPluginInstance extends InternalPluginInstance<BacklinkP
    * Called when the user enables the plugin.
    */
   onUserEnable(): void;
+
+  /**
+   * Add the menu item that shows backlinks in the document.
+   *
+   * @param menu - The menu.
+   * @param view - The view.
+   */
+  onViewportMenu(menu: Menu, view: View): void;
 
   /**
    * Open the backlinks pane for the currently active file.

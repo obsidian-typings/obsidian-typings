@@ -25,6 +25,7 @@ import type { FrameDom } from '../../obsidian/internals/FrameDom.d.ts';
 import type { Localization } from '../../obsidian/internals/Localization.d.ts';
 import type { PdfJsTestingUtils } from '../../pdfjs-dist/internals/PdfJsTestingUtils.d.ts';
 import type { InteropPdfJsModule as PdfJsModule } from '../../pdfjs-dist/interop/InteropPdfJsModule.d.ts';
+import type { PeleModule } from '../../pele/internals/PeleModule.d.ts';
 import type { InteropPixiModule as PixiModule } from '../../pixi.js/interop/InteropPixiModule.d.ts';
 import type { PrismModule } from '../../prismjs/internals/PrismModule.d.ts';
 import type { ScryptModule } from '../../scrypt-js/internals/ScryptModule.d.ts';
@@ -230,6 +231,13 @@ declare global {
     OBS_ACT?: ObsidianProtocolHandler;
 
     /**
+     * Whether the device is a foldable iPhone.
+     *
+     * @unofficial
+     */
+    OBS_FOLDABLE?: boolean;
+
+    /**
      * Default internationalization strings bundled with Obsidian.
      *
      * @unofficial
@@ -249,6 +257,15 @@ declare global {
      * @unofficial
      */
     pdfjsTestingUtils: PdfJsTestingUtils;
+
+    /**
+     * Pele library for rendering Mermaid diagrams.
+     *
+     * Not loaded at startup: unset until {@link obsidian#loadMermaid} (or a note with a diagram) has loaded it.
+     *
+     * @unofficial
+     */
+    pele?: PeleModule;
 
     /**
      * PixiJS library for 2D rendering (used for the graph view).

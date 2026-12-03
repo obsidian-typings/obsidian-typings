@@ -29,17 +29,11 @@ export interface OutlineView extends InfoFileView {
   /** Cached rows in heading order. */
   cachedHeadingDom: OutlineTreeItem[];
 
-  /** Button that collapses or expands headings. */
-  collapseOrExpandAllEl: HTMLDivElement;
-
   /** Message displayed when there are no headings. */
   emptyEl: HTMLDivElement;
 
   /** Whether the active heading is scrolled into view. */
   followCursor: boolean;
-
-  /** Button that toggles following the cursor. */
-  followCursorButtonEl: HTMLDivElement;
 
   /** Debounced editor selection handler. */
   onSelectionChange: Debouncer<Parameters<OutlineView['handleSelectionChange']>, void>;
@@ -115,13 +109,6 @@ export interface OutlineView extends InfoFileView {
    * @returns The outline view type.
    */
   getViewType(): typeof ViewType.Outline;
-
-  /**
-   * Handle the collapse/expand all toggle action.
-   *
-   * @param e - Whether to collapse all.
-   */
-  handleCollapseAll(e: unknown): void;
 
   /**
    * Handle editor selection changes and highlight the active heading.

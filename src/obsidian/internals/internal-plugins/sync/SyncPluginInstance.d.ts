@@ -1,8 +1,10 @@
 import type {
   App,
+  Menu,
   TAbstractFile
 } from 'obsidian';
 
+import type { ControlButton } from '../../controls/ControlButton.d.ts';
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { SyncFilter } from './SyncFilter/SyncFilter.d.ts';
 import type { SyncLocalFile } from './SyncLocalFile.d.ts';
@@ -39,17 +41,31 @@ export interface SyncPluginInstance extends InternalPluginInstance<SyncPlugin> {
   /** The reason each skipped file was last skipped, keyed by vault path, so the same reason is logged once. */
   skippedFiles: Record<string, string>;
 
+  /** The status button in the mobile sidebar. */
+  statusButton: ControlButton | null;
+
   /** The Sync status icon, in the status bar on desktop or the header on mobile; `null` before it is created. */
   statusIconEl: HTMLElement | null;
 
   /** The status text shown in the status icon's tooltip, such as `Connecting to server`. */
   syncStatus: string;
 
+  /** Unregisters the status button. */
+  unregisterStatusButton: (() => void) | null;
+
   /** The id of the connected remote vault, `null` when none is connected. */
   vaultId: null | string;
 
   /** The name of the connected remote vault, `null` when none is connected. */
   vaultName: null | string;
+
+  /**
+   * Add the items of the status menu.
+   *
+   * @param menu - The menu.
+   * @returns The menu.
+   */
+  addStatusIconMenuItems(menu: Menu): Menu;
 
   /**
    * {@link SyncPluginInstance.onFileAdd} bound to the instance, registered for the vault `create` and `modify` events.

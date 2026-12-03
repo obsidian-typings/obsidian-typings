@@ -1,5 +1,7 @@
 import type { SearchComponent } from 'obsidian';
 
+import type { HeaderDom } from '../internal-plugins/backlink/HeaderDom.d.ts';
+
 /**
  * Search input and visibility controls shared by sidebar navigation headers.
  *
@@ -9,6 +11,9 @@ import type { SearchComponent } from 'obsidian';
 export interface NavigationSearch {
   /** Button that toggles search visibility. */
   buttonEl: HTMLDivElement;
+
+  /** The navigation header. */
+  headerDom: HeaderDom;
 
   /** Whether the search input is visible. */
   isShowing: boolean;

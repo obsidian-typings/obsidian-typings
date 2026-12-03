@@ -18,6 +18,24 @@ declare module 'obsidian' {
     fileBeingRenamed: null | TFile;
 
     /**
+     * Add the menu items of the file.
+     *
+     * @param menu - The menu.
+     * @param file - The file.
+     * @param source - Where the menu was opened.
+     * @unofficial
+     */
+    addFileMenuItems(menu: Menu, file: TFile, source: string): void;
+
+    /**
+     * Add the menu item that shares the file.
+     *
+     * @param menu - The menu.
+     * @unofficial
+     */
+    addShareMenuItem(menu: Menu): void;
+
+    /**
      * Constructor.
      *
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<EditableFileView\>}.
@@ -28,6 +46,22 @@ declare module 'obsidian' {
      * @deprecated - Added only for typing purposes.
      */
     constructor3__?(leaf: WorkspaceLeaf): this;
+
+    /**
+     * Save the pending edits.
+     *
+     * @returns A promise that resolves when they are saved.
+     * @unofficial
+     */
+    finishEdits(): Promise<void>;
+
+    /**
+     * Get the file that the "More options" menu shares.
+     *
+     * @returns The file, or `null` outside the mobile apps.
+     * @unofficial
+     */
+    getMoreOptionsShareFile(): null | TFile;
 
     /**
      * Is called when the titleEl looses focus.

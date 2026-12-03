@@ -14,6 +14,7 @@ import type { MetadataTypeManager } from '../internals/metadata-type-manager/Met
 import type { MobileNavbar } from '../internals/MobileNavbar.d.ts';
 import type { MobileTabSwitcher } from '../internals/MobileTabSwitcher.d.ts';
 import type { MobileToolbar } from '../internals/MobileToolbar.d.ts';
+import type { NativeChrome } from '../internals/native-chrome/NativeChrome.d.ts';
 import type { ObsidianDOM } from '../internals/ObsidianDOM.d.ts';
 import type { Plugins } from '../internals/plugins/Plugins.d.ts';
 import type { ShareReceiver } from '../internals/ShareReceiver.d.ts';
@@ -189,6 +190,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     mobileToolbar: MobileToolbar | null;
+
+    /**
+     * The native toolbars, menus and alerts. `null` outside the mobile apps.
+     *
+     * @unofficial
+     */
+    nativeChrome: NativeChrome | null;
 
     /**
      * Events to execute on the next frame
@@ -445,6 +453,22 @@ declare module 'obsidian' {
     getWebviewPartition(): string;
 
     /**
+     * Check whether the navigation floats over the content.
+     *
+     * @returns Whether it does.
+     * @unofficial
+     */
+    hasFloatingNavigation(): boolean;
+
+    /**
+     * Check whether the navigation bar is a native one.
+     *
+     * @returns Whether it is.
+     * @unofficial
+     */
+    hasNativeNavbar(): boolean;
+
+    /**
      * Import attachments into specified folder.
      *
      * @param attachmentsToImport - The attachments to import.
@@ -550,6 +574,16 @@ declare module 'obsidian' {
     openHelp(): void;
 
     /**
+     * Open a file in another mobile app.
+     *
+     * @param path - The path of the file.
+     * @param share - Whether to show the share sheet.
+     * @returns A promise that resolves when the file has been handed over.
+     * @unofficial
+     */
+    openMobileFile(path: string, share: boolean): Promise<void>;
+
+    /**
      * Open the vault picker.
      *
      * @param closeWindow - Whether to close the current vault window after opening the chooser (desktop only).
@@ -600,10 +634,11 @@ declare module 'obsidian' {
      * @param name - The attachment name.
      * @param extension - The file extension.
      * @param data - The binary content.
+     * @param sourceFile - The note the attachment belongs to. Defaults to the active file.
      * @returns A promise that resolves to the saved file.
      * @unofficial
      */
-    saveAttachment(name: string, extension: string, data: ArrayBuffer): Promise<TFile>;
+    saveAttachment(name: string, extension: string, data: ArrayBuffer, sourceFile?: null | TFile): Promise<TFile>;
 
     /**
      * Save vault-specific value to `localStorage`. If data is `null`, the entry will be cleared.
@@ -654,6 +689,15 @@ declare module 'obsidian' {
      * @unofficial
      */
     setTheme(): void;
+
+    /**
+     * Share a file on mobile, or open it with its default app on desktop.
+     *
+     * @param path - The path of the file.
+     * @returns A promise that resolves when the file has been handed over.
+     * @unofficial
+     */
+    shareOrOpenFile(path: string): Promise<void>;
 
     /**
      * Open the OS file picker at path location.
@@ -758,13 +802,5 @@ declare module 'obsidian' {
   }
 
   namespace App {
-    /**
-     * Get the override config directory for the given app ID.
-     *
-     * @param appId - The app ID.
-     * @returns The override config directory or `null`.
-     * @unofficial
-     */
-    function getOverrideConfigDir(appId: string): null | string;
   }
 }

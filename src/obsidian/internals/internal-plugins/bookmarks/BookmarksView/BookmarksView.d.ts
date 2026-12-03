@@ -10,6 +10,7 @@ import type { NavigationSearch } from '../../../components/NavigationSearch.d.ts
 import type { ObsidianSearchQuery } from '../../../search-query/ObsidianSearchQuery.d.ts';
 import type { Tree } from '../../../tree/Tree.d.ts';
 import type { TreeRoot } from '../../../tree/TreeRoot.d.ts';
+import type { HeaderDom } from '../../backlink/HeaderDom.d.ts';
 import type { BookmarkItem } from '../bookmark-items/BookmarkItem.d.ts';
 import type { BookmarksPluginInstance } from '../BookmarksPluginInstance.d.ts';
 import type { BookmarkTreeItem } from './BookmarkTreeItem.d.ts';
@@ -21,11 +22,11 @@ import type { BookmarkTreeItem } from './BookmarkTreeItem.d.ts';
  * @unofficial
  */
 export interface BookmarksView extends ItemView {
-  /** Button that collapses or expands bookmark groups. */
-  collapseOrExpandAllEl: HTMLDivElement;
-
   /** Message displayed when there are no bookmarks. */
   emptyEl: HTMLDivElement;
+
+  /** The navigation header. */
+  headerDom: HeaderDom;
 
   /** Message displayed when bookmark data is invalid. */
   invalidStateEl: HTMLDivElement;
@@ -126,13 +127,6 @@ export interface BookmarksView extends ItemView {
    * @returns The bookmarks view type.
    */
   getViewType(): typeof ViewType.Bookmarks;
-
-  /**
-   * Handle the collapse/expand all toggle action.
-   *
-   * @param e - Whether to collapse all.
-   */
-  handleCollapseAll(e: unknown): void;
 
   /**
    * Check whether the given object is a bookmark item.

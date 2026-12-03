@@ -1,6 +1,10 @@
 import type { ExtractConstructor } from '../../internals/constructors/ExtractConstructor.d.ts';
+import type { ControlButtonGroup } from '../../internals/controls/ControlButtonGroup.d.ts';
+import type { NavActions } from '../../internals/controls/NavActions.d.ts';
+import type { ViewHeaderButton } from '../../internals/controls/ViewHeaderButton.d.ts';
 import type { Draggable } from '../../internals/drag-manager/Draggable.d.ts';
 import type { DropResult } from '../../internals/drag-manager/DropResult.d.ts';
+import type { HeaderDom } from '../../internals/internal-plugins/backlink/HeaderDom.d.ts';
 
 export {};
 
@@ -11,6 +15,13 @@ declare module 'obsidian' {
    * @since 0.9.7
    */
   interface ItemView extends View {
+    /**
+     * The actions of the view. The "More options" menu shows those that have no visible button.
+     *
+     * @unofficial
+     */
+    _navActions: NavActions;
+
     /**
      * Container of actions for the view.
      *
@@ -47,6 +58,13 @@ declare module 'obsidian' {
     forwardButtonEl: HTMLButtonElement;
 
     /**
+     * The buttons in the header.
+     *
+     * @unofficial
+     */
+    headerButtons: ControlButtonGroup;
+
+    /**
      * Header bar container of view.
      *
      * @unofficial
@@ -66,6 +84,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     leftSidebarToggleEl: HTMLElement | null;
+
+    /**
+     * The "More options" button.
+     *
+     * @unofficial
+     */
+    moreButton: ViewHeaderButton;
 
     /**
      * Anchor button for revealing more view actions.
@@ -95,6 +120,25 @@ declare module 'obsidian' {
      * @unofficial
      */
     titleParentEl: HTMLElement;
+
+    /**
+     * Create a button in the header.
+     *
+     * @param icon - The icon.
+     * @param title - The title.
+     * @param callback - Called when the button is clicked.
+     * @param isMore - Whether it is the "More options" button.
+     * @returns The button.
+     * @unofficial
+     */
+    _createActionButton(icon: IconName, title: string, callback: (($event: MouseEvent) => unknown) | null, isMore?: boolean): ViewHeaderButton;
+
+    /**
+     * Redraw the actions of the view.
+     *
+     * @unofficial
+     */
+    _updateActions(): void;
 
     /**
      * Add an action to the item view.
@@ -128,6 +172,14 @@ declare module 'obsidian' {
     constructor2__?(leaf: WorkspaceLeaf): this;
 
     /**
+     * Create the navigation header of the view.
+     *
+     * @returns The navigation header.
+     * @unofficial
+     */
+    createNavHeader(): HeaderDom;
+
+    /**
      * Handle a drop event on this view.
      *
      * @param $event - The drag event.
@@ -146,20 +198,19 @@ declare module 'obsidian' {
     onGroupChange(): void;
 
     /**
-     * Handle the 'more options' button click event.
-     *
-     * @param $event - The event that triggered the action.
-     * @unofficial
-     */
-    onMoreOptions($event: Event): void;
-
-    /**
      * Handle the 'more options' context menu event.
      *
      * @param e - The context menu event.
      * @unofficial
      */
     onMoreOptionsMenu(e: unknown): void;
+
+    /**
+     * Tell the native interface that the "More options" menu changed.
+     *
+     * @unofficial
+     */
+    updateMoreOptionsVersion(): void;
 
     /**
      * Update the state of the back/forward navigation buttons.

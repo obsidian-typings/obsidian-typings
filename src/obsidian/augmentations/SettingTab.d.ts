@@ -95,6 +95,13 @@ declare module 'obsidian' {
     settingItems: SettingDefinitionItem[];
 
     /**
+     * Whether the tab is shown in the list of tabs.
+     *
+     * @unofficial
+     */
+    tabVisibility?: (() => boolean) | boolean;
+
+    /**
      * Constructor.
      *
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<SettingTab\>}.

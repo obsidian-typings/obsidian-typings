@@ -8,6 +8,13 @@ declare module 'obsidian' {
    */
   interface MenuItem {
     /**
+     * The label for screen readers, when the quick title is too short.
+     *
+     * @unofficial
+     */
+    accessibilityLabel: null | string;
+
+    /**
      * Whether the menu item is checked.
      *
      * @unofficial
@@ -48,6 +55,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     menu: Menu;
+
+    /**
+     * The short title for the row of quick actions.
+     *
+     * @unofficial
+     */
+    quickTitle: null | string;
 
     /**
      * The section the item belongs to.
@@ -185,6 +199,16 @@ declare module 'obsidian' {
      * @since 0.15.0
      */
     setIsLabel(isLabel: boolean): this;
+
+    /**
+     * Set the short title for the row of quick actions.
+     *
+     * @param title - The short title.
+     * @param accessibilityLabel - The label for screen readers.
+     * @returns The menu item.
+     * @unofficial
+     */
+    setQuickTitle(title: string, accessibilityLabel?: null | string): this;
 
     /**
      * Sets the section this menu item should belong in.

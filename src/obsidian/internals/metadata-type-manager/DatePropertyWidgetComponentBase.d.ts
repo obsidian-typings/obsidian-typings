@@ -1,5 +1,4 @@
-import type { HoverPopover } from 'obsidian';
-
+import type { DatePropertyInput } from './DatePropertyInput.d.ts';
 import type { PropertyWidgetComponentBase } from './PropertyWidgetComponentBase.d.ts';
 
 /**
@@ -9,52 +8,23 @@ import type { PropertyWidgetComponentBase } from './PropertyWidgetComponentBase.
  * @unofficial
  */
 export interface DatePropertyWidgetComponentBase extends PropertyWidgetComponentBase {
-  /**
-   * The date of the property widget.
-   */
-  date?: moment.Moment;
+  /** The input. */
+  dateInput: DatePropertyInput;
 
-  /**
-   * Whether the property widget is dirty.
-   */
-  dirty: boolean;
+  /** Whether the property has a time. */
+  includeTime: boolean;
 
-  /**
-   * The hover popup for the property widget.
-   */
-  hoverPopup: HoverPopover | null;
-
-  /**
-   * The input element for the property widget.
-   */
-  inputEl: HTMLInputElement;
+  /** The formats the value is parsed with. */
+  inputFormats: string[];
 
   /**
    * The value of the property widget.
    */
   value: string;
 
-  /**
-   * Build the input element for the property widget.
-   *
-   * @param parentEl - The parent element.
-   * @returns The input element.
-   */
-  buildInput(parentEl: HTMLElement): HTMLInputElement;
+  /** Finish editing in the popover. */
+  finishPopoverEdit(): void;
 
-  /**
-   * Format the date input.
-   *
-   * @param input - The input to format.
-   * @returns The formatted date.
-   */
-  format(input: moment.Moment): string;
-
-  /**
-   * Parse the date input.
-   *
-   * @param input - The input to parse.
-   * @returns The parsed date.
-   */
-  parse(input: moment.MomentInput): void;
+  /** Called when the date changes. */
+  onDateChange(): void;
 }

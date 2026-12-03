@@ -247,14 +247,6 @@ declare module 'obsidian' {
     show(): void;
 
     /**
-     * Update the bottom padding of the CodeMirror contentdom (based on backlinksEl).
-     *
-     * @param height - The padding height in pixels.
-     * @unofficial
-     */
-    updateBottomPadding(height: number): void;
-
-    /**
      * Update options of the editor from settings.
      *
      * @unofficial

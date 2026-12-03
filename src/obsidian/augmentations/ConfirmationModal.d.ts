@@ -1,4 +1,5 @@
 import type { getConfirmationModalConstructor } from '../implementations/constructors/augmentations/getConfirmationModalConstructor.d.ts';
+import type { NativeAlertHandle } from '../internals/native-chrome/NativeAlertHandle.d.ts';
 
 export {};
 
@@ -10,6 +11,13 @@ declare module 'obsidian' {
    * @since 1.13.0
    */
   interface ConfirmationModal extends Modal {
+    /**
+     * Whether the modal may be shown as a native alert.
+     *
+     * @unofficial
+     */
+    allowsNativeAlert: boolean;
+
     /**
      * Container for the modal's button row.
      *
@@ -24,6 +32,48 @@ declare module 'obsidian' {
      * @unofficial
      */
     buttons: ConfirmationButton[];
+
+    /**
+     * Whether {@link ConfirmationModal.addDoneButton} was called.
+     *
+     * @unofficial
+     */
+    hasDoneButton: boolean;
+
+    /**
+     * The copy button in the header, which a phone shows instead of the one in the button row.
+     *
+     * @unofficial
+     */
+    headerCopyEl: HTMLElement | null;
+
+    /**
+     * Whether the modal is shown as a native alert.
+     *
+     * @unofficial
+     */
+    isNativeAlert: boolean;
+
+    /**
+     * The native alert.
+     *
+     * @unofficial
+     */
+    nativeAlert: NativeAlertHandle | null;
+
+    /**
+     * The error the native alert shows.
+     *
+     * @unofficial
+     */
+    nativeError: null | string;
+
+    /**
+     * The input the native alert shows as its field.
+     *
+     * @unofficial
+     */
+    nativeInputEl: HTMLInputElement | null;
 
     /**
      * Add a button to the modal's button row.
@@ -67,6 +117,23 @@ declare module 'obsidian' {
     addClass(cls: string): this;
 
     /**
+     * Add a copy button.
+     *
+     * @param callback - Copies the content.
+     * @returns The confirmation modal.
+     * @unofficial
+     */
+    addCopyButton(callback: ($event?: MouseEvent) => unknown): this;
+
+    /**
+     * Add a "Done" button, which closes the modal. On a phone the header button closes it instead.
+     *
+     * @returns The confirmation modal.
+     * @unofficial
+     */
+    addDoneButton(): this;
+
+    /**
      * Creates a new instance of {@link ConfirmationModal}.
      *
      * To get the constructor instance, use {@link getConfirmationModalConstructor} from `obsidian-typings/implementations`.
@@ -78,5 +145,30 @@ declare module 'obsidian' {
      * @deprecated - Added only for typing purposes.
      */
     constructor__?(app: App): this;
+
+    /**
+     * Check whether a native alert can show the content.
+     *
+     * @returns Whether it can.
+     * @unofficial
+     */
+    fitsNativeAlert(): boolean;
+
+    /**
+     * Run the action picked in the native alert.
+     *
+     * @param button - The button, or `undefined` when the alert was dismissed.
+     * @param value - The value of the field.
+     * @returns A promise that resolves when the action has finished.
+     * @unofficial
+     */
+    pickNativeAction(button: ConfirmationButton | undefined, value: null | string): Promise<void>;
+
+    /**
+     * Show the native alert.
+     *
+     * @unofficial
+     */
+    showNativeAlert(): void;
   }
 }

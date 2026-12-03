@@ -88,6 +88,9 @@ export interface DragManager {
    */
   sourceEls: HTMLElement[] | null;
 
+  /** The window that is watched for the end of a touch. */
+  touchEndWin: null | Window;
+
   /**
    * Constructor.
    *
@@ -232,6 +235,9 @@ export interface DragManager {
    * @param rect - Rectangle defining the overlay position.
    */
   showOverlay(doc: Document, rect: DOMRect): void;
+
+  /** Stop scrolling at the edge of the window. */
+  stopEdgeScroll(): void;
 
   /**
    * Update the hover target element and its CSS class.

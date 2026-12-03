@@ -88,6 +88,14 @@ export interface DataAdapterEx extends DataAdapter, PromisedQueue {
   onFileChange(normalizedPath: null | string): void;
 
   /**
+   * Read several text files at the same time, in one step of the adapter queue.
+   *
+   * @param normalizedPaths - The paths of the files.
+   * @returns A promise with one promise per file, so that one missing file does not fail the others.
+   */
+  readConcurrent(normalizedPaths: string[]): Promise<Promise<string>[]>;
+
+  /**
    * Reconcile a deletion.
    *
    * @param normalizedPath - path to file.
