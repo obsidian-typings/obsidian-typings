@@ -34,12 +34,9 @@ interface ImportSpec {
 function doesWindowFileHaveMember(windowFilePath: string, memberName: string, kind: 'method' | 'property'): boolean {
   try {
     const content = readFileSync(windowFilePath, 'utf-8');
-    if (kind === 'method') {
-      // Match method declarations like: memberName(...) or memberName<...>(...)
-      return new RegExp(String.raw`\b${escapeRegExp(memberName)}\s*[<(]`).test(content);
-    }
-    // Match property declarations like: memberName: or memberName?: or memberName;
-    return new RegExp(String.raw`\b${escapeRegExp(memberName)}\s*[?:;]`).test(content);
+    // A method reads as memberName(...) or memberName<...>(...), a property as memberName:, memberName?: or memberName;
+    const suffixPattern = kind === 'method' ? '[<(]' : '[?:;]';
+    return new RegExp(String.raw`\b${escapeRegExp(memberName)}\s*${suffixPattern}`).test(content);
   } catch {
     return false;
   }
