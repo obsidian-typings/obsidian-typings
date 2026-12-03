@@ -16,11 +16,9 @@ import { generateMainReadme } from './helpers/readme-generator.ts';
 import { cutReleaseBranch } from './helpers/release-branch.ts';
 
 async function main(): Promise<void> {
-  const [, , newVersionArgument, newVersionChannelArgument, changelogUrlArgument] = process.argv;
+  const [, , newVersion = '', newVersionChannelArgument, changelogUrl = ''] = process.argv;
 
-  const newVersion = newVersionArgument ?? '';
   const newVersionChannel = newVersionChannelArgument as 'catalyst' | 'public' | undefined;
-  const changelogUrl = changelogUrlArgument ?? '';
   if (!newVersion || !newVersionChannel || !['catalyst', 'public'].includes(newVersionChannel) || !changelogUrl) {
     throw new Error('Usage: jiti ./workflow-scripts/create-new-release-branch.ts <newVersion> <public|catalyst> <changelogUrl>');
   }
@@ -89,7 +87,7 @@ function printBootstrapRequired(packageName: string, branchSpec: BranchSpec, npm
     '',
     `Branch created, but ${packageName} does not exist on npm yet, so the release was NOT dispatched.`,
     '',
-    ...npmUsername === null
+    ...(npmUsername === null
       ? [
         'npm does not currently accept this machine\'s credential, and claiming the name needs one. Log in first,',
         'or the step below dies with an E404 that looks like a registry-side refusal and is not one:',
@@ -97,7 +95,7 @@ function printBootstrapRequired(packageName: string, branchSpec: BranchSpec, npm
         '  npm login',
         ''
       ]
-      : [`Logged in to npm as ${npmUsername}.`, ''],
+      : [`Logged in to npm as ${npmUsername}.`, '']),
     'Claim the name and attach its trusted publisher first:',
     '',
     `  npm run bootstrap-new-package -- ${branchSpec.obsidianVersion} ${branchSpec.channel}`,

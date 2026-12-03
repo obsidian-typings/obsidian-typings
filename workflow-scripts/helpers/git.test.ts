@@ -64,8 +64,8 @@ function createFakeRepo(branch: string, shouldCheckoutFail = false): FakeRepo {
   return { commands, git, head };
 }
 
-function switchTo(repo: FakeRepo, branch: string): Promise<void> {
-  repo.head.branch = branch;
+function switchToReleaseBranch(repo: FakeRepo): Promise<void> {
+  repo.head.branch = RELEASE_BRANCH;
   return noopAsync();
 }
 
@@ -74,7 +74,7 @@ describe('withStartingBranchRestored', () => {
     vi.spyOn(console, 'log').mockReturnValue(undefined);
     const repo = createFakeRepo('main');
 
-    await withStartingBranchRestored(async () => switchTo(repo, RELEASE_BRANCH), repo.git);
+    await withStartingBranchRestored(async () => switchToReleaseBranch(repo), repo.git);
 
     expect(repo.head.branch).toBe('main');
     expect(repo.commands).toContain('git checkout "main"');
@@ -94,7 +94,7 @@ describe('withStartingBranchRestored', () => {
     const repo = createFakeRepo('main');
 
     await expect(withStartingBranchRestored(async () => {
-      await switchTo(repo, RELEASE_BRANCH);
+      await switchToReleaseBranch(repo);
       throw new Error('npm run release failed');
     }, repo.git)).rejects.toThrow('npm run release failed');
 
@@ -105,7 +105,7 @@ describe('withStartingBranchRestored', () => {
     vi.spyOn(console, 'log').mockReturnValue(undefined);
     const repo = createFakeRepo('');
 
-    await withStartingBranchRestored(async () => switchTo(repo, RELEASE_BRANCH), repo.git);
+    await withStartingBranchRestored(async () => switchToReleaseBranch(repo), repo.git);
 
     expect(repo.commands).toContain(`git checkout "${DETACHED_SHA}"`);
     expect(repo.head.branch).toBe('');
@@ -114,7 +114,7 @@ describe('withStartingBranchRestored', () => {
   it('fails with the command to finish the switch when the switch back fails', async () => {
     const repo = createFakeRepo('main', true);
 
-    await expect(withStartingBranchRestored(async () => switchTo(repo, RELEASE_BRANCH), repo.git))
+    await expect(withStartingBranchRestored(async () => switchToReleaseBranch(repo), repo.git))
       .rejects.toThrow('Run `git checkout "main"` once the tree is clean.');
   });
 
@@ -123,7 +123,7 @@ describe('withStartingBranchRestored', () => {
     const repo = createFakeRepo('main', true);
 
     await expect(withStartingBranchRestored(async () => {
-      await switchTo(repo, RELEASE_BRANCH);
+      await switchToReleaseBranch(repo);
       throw new Error('npm run release failed');
     }, repo.git)).rejects.toThrow('npm run release failed');
 

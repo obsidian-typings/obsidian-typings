@@ -103,8 +103,7 @@ async function handBackClaimedName(branchSpec: BranchSpec, packageName: string):
 }
 
 async function main(): Promise<void> {
-  const [, , obsidianVersionArgument, channelArgument] = process.argv;
-  const obsidianVersion = obsidianVersionArgument ?? '';
+  const [, , obsidianVersion = '', channelArgument] = process.argv;
   const channel = channelArgument as BranchSpec['channel'] | undefined;
 
   if (!obsidianVersion || !channel || !['catalyst', 'public'].includes(channel)) {
@@ -231,7 +230,6 @@ async function publishPlaceholder(packageName: string): Promise<null | Placehold
       description: `Placeholder claiming the name for ${packageName}. Replaced by the first real release.`,
       license: 'MIT',
       name: packageName,
-      // eslint-disable-next-line unicorn/name-replacements -- `repository` is an npm manifest field, so it has to be spelled the way npm reads it.
       repository: REPOSITORY,
       version: PLACEHOLDER_VERSION
     };

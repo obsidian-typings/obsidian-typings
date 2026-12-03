@@ -91,20 +91,20 @@ interface IssueSearchResult {
  *
  * Called only once the package is on npm, so an issue whose release failed stays open. A branch with no such
  * issue -- every branch released before the issue existed, or one whose issue a maintainer already closed --
- * is answered `undefined` and changes nothing.
+ * is answered `null` and changes nothing.
  *
  * @param context - Where to send the calls.
  * @param branchSpec - The release branch whose issue to close.
  * @param version - The version of the branch's package that is on npm.
- * @returns The issue it closed, or `undefined` when there was none.
+ * @returns The issue it closed, or `null` when there was none.
  */
-export async function closeFirstReleaseIssue(context: GitHubIssuesContext, branchSpec: BranchSpec, version: string): Promise<Issue | undefined> {
+export async function closeFirstReleaseIssue(context: GitHubIssuesContext, branchSpec: BranchSpec, version: string): Promise<Issue | null> {
   const title = getFirstReleaseIssueTitle(generateBranchName(branchSpec));
   const issue = findIssueByTitle(await searchIssues(context, `is:open in:title "${title.replaceAll('"', '')}"`), title);
 
   if (!issue) {
     console.log(`No open issue titled "${title}", so there is nothing to close.`);
-    return undefined;
+    return null;
   }
 
   await closeIssue(context, issue, composeFirstReleaseComment(context.repo, branchSpec, version));
@@ -190,10 +190,10 @@ export async function fileIssueOnce(title: string, body: string): Promise<void> 
  *
  * @param issues - The search results.
  * @param title - The exact title.
- * @returns The issue, or `undefined` when none has that title.
+ * @returns The issue, or `null` when none has that title.
  */
-export function findIssueByTitle(issues: readonly Issue[], title: string): Issue | undefined {
-  return issues.find((issue) => issue.title === title);
+export function findIssueByTitle(issues: readonly Issue[], title: string): Issue | null {
+  return issues.find((issue) => issue.title === title) ?? null;
 }
 
 /**
@@ -218,7 +218,7 @@ export function getGitHubIssuesContext(): GitHubIssuesContext | null {
   const token = process.env['GITHUB_TOKEN'];
   const repo = process.env['GITHUB_REPOSITORY'];
 
-  return !token || !repo ? null : { fetch, repo, token };
+  return token && repo ? { fetch, repo, token } : null;
 }
 
 /**
@@ -232,7 +232,7 @@ export async function listOpenFirstReleaseIssues(context: GitHubIssuesContext): 
 
   return issues.flatMap((issue) => {
     const branchSpec = parseFirstReleaseIssueTitle(issue.title);
-    return branchSpec ? [{ branchSpec, issue }] : [];
+    return branchSpec ? { branchSpec, issue } : [];
   });
 }
 

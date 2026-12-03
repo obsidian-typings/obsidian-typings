@@ -257,7 +257,7 @@ function getMemberName(member: ClassElement | TypeElement, sourceFile: SourceFil
  * Raw bytes rather than a string, because `cat-file --batch` reports each object's size in bytes and a decoded
  * string would count characters.
  */
-async function runGit(gitArguments: readonly string[], input?: string): Promise<Buffer> {
+async function runGit(gitArguments: readonly string[], input = ''): Promise<Buffer> {
   const rootFolder = getRootFolder();
 
   if (!rootFolder) {
@@ -284,7 +284,7 @@ async function runGit(gitArguments: readonly string[], input?: string): Promise<
       }
     });
 
-    child.stdin.end(input ?? '');
+    child.stdin.end(input);
   });
 }
 

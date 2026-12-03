@@ -624,7 +624,6 @@ async function updateLatestWrapper(options: LatestWrapperOptions): Promise<void>
     license: 'MIT',
     main: '',
     name: wrapperName,
-    // eslint-disable-next-line unicorn/name-replacements -- `repository` is an npm manifest field, so it has to be spelled the way npm reads it.
     repository: REPOSITORY,
     type: 'module',
     types: './types.d.cts',
@@ -701,7 +700,6 @@ async function updateLegacyWrapper(options: LegacyWrapperOptions): Promise<void>
     license: 'MIT',
     main: '',
     name: LEGACY_PACKAGE_NAME,
-    // eslint-disable-next-line unicorn/name-replacements -- `repository` is an npm manifest field, so it has to be spelled the way npm reads it.
     repository: REPOSITORY,
     type: 'module',
     types: './types.d.cts',
