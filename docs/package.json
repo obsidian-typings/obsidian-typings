@@ -16,6 +16,9 @@
   "overrides": {
     "fflate": "0.7.5",
     "katex": "0.18.2",
+    "typedoc": {
+      "minimatch": "^11.0.8"
+    },
     "typescript": "$typescript",
     "yaml": "$yaml"
   },
