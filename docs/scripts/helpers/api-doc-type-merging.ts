@@ -259,10 +259,11 @@ export function updateNamespaceIfMoreSpecific(existing: TypeInfo, namespace: str
  * Find the official overload an augmentation redeclares: one with the same overload key that no augmentation has
  * redeclared yet, preferring the same parameter names, then the same parameter count.
  */
-function findRedeclaredOverload(methods: MemberInfo[], info: MemberInfo, baseKey: string): MemberInfo | undefined {
+function findRedeclaredOverload(methods: MemberInfo[], info: MemberInfo, baseKey: string): MemberInfo | null {
   const candidates = methods.filter((m) => m.isOfficial && !redeclaredMembers.has(m) && (m.overloadKey === info.overloadKey || m.overloadKey === baseKey));
   const parameterNames = info.parameters.map((p) => p.name).join(',');
   return candidates.find((m) => m.parameters.map((p) => p.name).join(',') === parameterNames)
     ?? candidates.find((m) => m.parameters.length === info.parameters.length)
-    ?? candidates[0];
+    ?? candidates[0]
+    ?? null;
 }

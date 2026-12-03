@@ -92,10 +92,10 @@ export function getDisplayName(name: string, info: TypeInfo): string {
   return `${name}<${bareParams.join(', ')}>`;
 }
 
-export function getImportStatement(info: TypeInfo): string | undefined {
+export function getImportStatement(info: TypeInfo): null | string {
   // Globals/augmentations → global scope, no import needed
   if (info.namespace.startsWith('globals')) {
-    return undefined;
+    return null;
   }
 
   // Implementations/ → runtime code, import from TYPINGS_PACKAGE/implementations
