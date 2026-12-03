@@ -102,7 +102,7 @@ The 1.16.0 harvest reported 44 types. After the changes it reports four, all exp
 
 1. `Component.app` (derived attribution) and `WorkspaceLeaf.setDimension` (inherited from `WorkspaceItem`) are the two findings the 1.14.4 triage settled.
 2. `Notice` still reports `nativePresenter`, `onPileChange` and `updatePile`. They are statics, declared in `namespace Notice`. The crawler matches `window.Notice` with the instance type.
-3. `ElectronWindow.focusTime` and `.loaded` are in the 1.15.1 harvest too. The main process sets them on its own window object, so they are no change of 1.16.0, and were left for a pass over `ElectronWindow`.
+3. `ElectronWindow.focusTime` and `.loaded` are in the 1.15.1 harvest too. The main process sets them on its own window object, so they are no change of 1.16.0, and were left for a pass over `ElectronWindow`. That pass was made on 2026-12-03, and both are declared optional on both branches. A probe of 1.15.1 and 1.16.0 found neither on a cold start, in the main window or in a popout, and both after a page reload, because `@electron/remote` copies the members of the window once. `loaded` is set only on vault windows.
 
 ## Not declared
 
