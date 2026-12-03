@@ -20,7 +20,8 @@ import { generateBranchName } from './branch-spec.ts';
 import {
   findDesktopChangelogUrl,
   parseDesktopReleases,
-  planReleaseBranches
+  planReleaseBranches,
+  selectApiVersion
 } from './obsidian-releases.ts';
 
 describe('parseDesktopReleases', () => {
@@ -50,6 +51,31 @@ describe('findDesktopChangelogUrl', () => {
 
   it('answers null for a version the feed does not carry', () => {
     expect(findDesktopChangelogUrl(FEED, '1.16.0')).toBeNull();
+  });
+});
+
+describe('selectApiVersion', () => {
+  const API_VERSIONS = ['1.13.1', '1.16.0', '1.14.4', '1.10.2-1'];
+
+  it('picks the newest version', () => {
+    expect(selectApiVersion(API_VERSIONS, '1.16.0')).toBe('1.16.0');
+    expect(selectApiVersion(API_VERSIONS, '1.17.2')).toBe('1.16.0');
+  });
+
+  it('does not pick a version newer than the app the branch models', () => {
+    expect(selectApiVersion(API_VERSIONS, '1.15.1')).toBe('1.14.4');
+  });
+
+  it('compares versions as numbers, not as text', () => {
+    expect(selectApiVersion(['1.9.0', '1.10.0'], '1.11.0')).toBe('1.10.0');
+  });
+
+  it('skips a prerelease', () => {
+    expect(selectApiVersion(['1.10.0', '1.10.2-1'], '1.10.2')).toBe('1.10.0');
+  });
+
+  it('answers null when every version is newer', () => {
+    expect(selectApiVersion(API_VERSIONS, '1.0.0')).toBeNull();
   });
 });
 
