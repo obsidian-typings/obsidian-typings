@@ -18,6 +18,7 @@ declare global {
      * console.log([1, 2, 3].contains(4)); // false
      * ```
      * @official
+     * @deprecated - Use `includes` instead.
      */
     contains(target: T): boolean;
 

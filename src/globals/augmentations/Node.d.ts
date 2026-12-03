@@ -193,6 +193,7 @@ declare global {
      * console.log(node.instanceOf(HTMLSpanElement)); // false
      * ```
      * @official
+     * @deprecated - Since 1.16.0. Use `instanceof` instead, which also works across windows.
      */
     instanceOf<T>(type: NodeConstructor<T>): this is T;
 

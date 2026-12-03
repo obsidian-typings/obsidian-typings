@@ -131,6 +131,22 @@ declare module 'obsidian' {
     createNewMarkdownFileFromLinktext(filename: string, path: string): Promise<TFile>;
 
     /**
+     * Creates a Markdown note with the default location, name and template.
+     * A name with another file extension, such as `Board.canvas`, creates an empty file of that type.
+     * Use {@link Vault.create} to create a note with your own content.
+     *
+     * @param options - The options for the new note.
+     * @returns A promise that resolves to the newly created file.
+     * @example
+     * ```ts
+     * const file = await app.fileManager.createNewNote({ name: 'foo' });
+     * ```
+     * @official
+     * @since 1.16.0
+     */
+    createNewNote(options?: NewNoteOptions): Promise<TFile>;
+
+    /**
      * Delete a frontmatter property from every note that uses it.
      *
      * @param property - The property key to delete.
@@ -298,7 +314,7 @@ declare module 'obsidian' {
      * Prompt the user to confirm they want to delete the specified file or folder.
      *
      * @param file - the file or folder to delete.
-     * @returns A promise that resolves to `true` if the prompt was confirmed or `false` if it was canceled.
+     * @returns A promise that resolves to `true` if the file was deleted.
      * @example
      * ```ts
      * const file = app.vault.getFileByPath('foo/bar.md');
@@ -414,7 +430,7 @@ declare module 'obsidian' {
      * options (either moving the file to .trash/ or the OS trash bin).
      *
      * @param file - the file or folder to trash.
-     * @returns A promise that resolves when the file or folder is trashed.
+     * @returns A promise that resolves to `true` if the file or folder was removed.
      * @example
      * ```ts
      * const file = app.vault.getFileByPath('foo/bar.md');
@@ -423,7 +439,7 @@ declare module 'obsidian' {
      * @official
      * @since 1.6.6
      */
-    trashFile(file: TAbstractFile): Promise<void>;
+    trashFile(file: TAbstractFile): Promise<boolean>;
 
     /**
      * Unregister extension as root input directory for file type.

@@ -12,7 +12,8 @@ declare module 'obsidian' {
    * @returns A promise that resolves to the global {@link Window.PIXI} object.
    *
    * @see {@link https://pixijs.com/ Official PixiJS documentation}.
-   * @unofficial
+   * @official
+   * @since 1.15.0
    */
   export function loadPixi(): Promise<PixiModule>;
 }

@@ -42,6 +42,7 @@ declare global {
      * }
      * ```
      * @official
+     * @deprecated - Since 1.16.0. Use `instanceof` instead, which also works across windows.
      */
     instanceOf<T>(type: UIEventConstructor<T>): this is T;
   }

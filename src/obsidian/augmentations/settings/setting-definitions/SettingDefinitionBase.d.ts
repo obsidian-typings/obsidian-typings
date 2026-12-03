@@ -41,14 +41,14 @@ declare module 'obsidian' {
     disabled?: (() => boolean) | boolean;
 
     /**
-     * Unique identifier to differentiate between sibling settings that share
-     * a name, or to keep a stable reference when a setting or setting page
-     * is renamed. If not set, name is used.
+     * Identifies the setting among its siblings. Set it when siblings share a name
+     * or the name can change. Defaults to the control's `key`, then `name`.
      *
-     * @unofficial
+     * @official
      * @since 1.14.0
      */
     id?: string;
+
     /**
      * Display name — used for rendering and search.
      *

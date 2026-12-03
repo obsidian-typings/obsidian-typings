@@ -16,6 +16,7 @@ declare global {
      * console.log('foo'.contains('bar')); // false
      * ```
      * @official
+     * @deprecated - Use `includes` instead.
      */
     contains(target: string): boolean;
 

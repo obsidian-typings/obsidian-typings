@@ -383,6 +383,20 @@ declare module 'obsidian' {
     registerObsidianProtocolHandler(action: string, handler: ObsidianProtocolHandler): void;
 
     /**
+     * Assigns a property type until unload.
+     * If another plugin already registered the property, its type is used until that plugin unloads.
+     *
+     * @param name - The property name, matched case-insensitively.
+     * @param type - The ID of a registered property type, such as `text`, `number` or `date`.
+     * @example
+     * ```ts
+     * plugin.registerPropertyType('foo', 'date');
+     * ```
+     * @official
+     */
+    registerPropertyType(name: string, type: string): void;
+
+    /**
      * Register a custom view.
      *
      * @param type - The type of the view to register.

@@ -1166,6 +1166,27 @@ declare module 'obsidian' {
     on(name: 'quick-preview', callback: (file: TFile, data: string) => unknown, ctx?: unknown): EventRef;
 
     /**
+     * Triggered when the user opens a menu for one or more frontmatter properties.
+     *
+     * @param name - Should be `'property-menu'`.
+     * @param callback - The callback function. `properties` holds the property names the menu acts on:
+     *                   one name when the menu is about one property, or every selected property when the menu opens on a selection.
+     *                   `source` names the menu: `'property-editor'` for a note's properties, `'bases-table-header'` for a Bases table column header
+     *                   and `'bases-edit-property'` for a property's options in a base.
+     * @param ctx - The context passed as `this` to the `callback` function.
+     * @returns The event reference.
+     * @example
+     * ```ts
+     * app.workspace.on('property-menu', (menu, properties, source) => {
+     *     console.log(menu, properties, source);
+     * });
+     * ```
+     * @official
+     * @since 1.16.0
+     */
+    on(name: 'property-menu', callback: (menu: Menu, properties: string[], source: string) => unknown, ctx?: unknown): EventRef;
+
+    /**
      * Triggered when the app is about to quit.
      * Not guaranteed to actually run.
      * Perform some best effort cleanup here.
