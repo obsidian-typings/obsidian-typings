@@ -36,14 +36,14 @@ declare module 'obsidian' {
     heading?: string;
 
     /**
-     * Unique identifier to differentiate between sibling settings that share
-     * a name, or to keep a stable reference when a setting or setting page
-     * is renamed. If not set, name is used.
+     * Identifies the group among its siblings. Set it when sibling groups share a
+     * heading or the heading can change. Defaults to `heading`.
      *
-     * @unofficial
+     * @official
      * @since 1.14.0
      */
     id?: string;
+
     /**
      * Settings within this group.
      *

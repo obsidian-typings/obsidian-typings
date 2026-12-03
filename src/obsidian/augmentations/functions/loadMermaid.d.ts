@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Load Mermaid and return a promise to the global mermaid object.
+   * Load the Mermaid rendering engine, now using Pele, and return a Mermaid API compatible object for backwards compatibility.
    * Can also use {@link Window.mermaid} after this promise resolves to get the same reference.
    *
    * @returns A promise that resolves to the global {@link Window.mermaid} object.
@@ -15,7 +15,7 @@ declare module 'obsidian' {
    * const mermaid = await loadMermaid();
    * ```
    *
-   * @see {@link https://mermaid.js.org/ Official Mermaid documentation}.
+   * @see {@link https://pele.run/ Official Pele documentation}.
    * @official
    */
   export function loadMermaid(): Promise<unknown>;
