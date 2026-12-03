@@ -215,15 +215,15 @@ export function extractPropertySignatureInfo(prop: PropertySignature, isOfficial
 /**
 Pick the highest-numbered constructorN__ pseudo-method (matches ExtractConstructor logic)
 */
-export function getConstructorMethod(methods: MemberInfo[]): MemberInfo | undefined {
+export function getConstructorMethod(methods: MemberInfo[]): MemberInfo | null {
   const constructors = methods.filter((m) => /^constructor\d*__$/.test(m.name));
   return constructors.length === 0
-    ? undefined
+    ? null
     : constructors.sort((a, b) => {
       const numberA = parseInt(a.name.replaceAll(/\D/g, '') || '0', 10);
       const numberB = parseInt(b.name.replaceAll(/\D/g, '') || '0', 10);
       return numberB - numberA;
-    })[0];
+    })[0] ?? null;
 }
 
 /**

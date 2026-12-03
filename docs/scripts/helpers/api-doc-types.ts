@@ -35,6 +35,7 @@ export interface ParameterInfo {
 
 export interface ReturnTypeProvider {
   readonly getReturnType: () => TextProvider;
+  // eslint-disable-next-line typescript-dev-toolkit/no-undefined-return-type -- Mirrors `getReturnTypeNode()` of ts-morph.
   readonly getReturnTypeNode?: () => TextProvider | undefined;
 }
 

@@ -278,7 +278,7 @@ export async function generateOverloadHubPages(
   const keysByName = new Map<string, string[]>();
   for (const [key, overloads] of overloadGroups) {
     const methodName = overloads[0]?.name ?? key;
-    keysByName.set(methodName, [...keysByName.get(methodName) ?? [], key]);
+    keysByName.set(methodName, [...(keysByName.get(methodName) ?? []), key]);
   }
 
   for (const [methodName, keys] of keysByName) {

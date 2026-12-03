@@ -182,7 +182,7 @@ async function parsePage(filePath: string, contentDocsDirectory: string): Promis
    * test - already read the two the same way, so this changes no output and no hash.
    */
   const ogContent: OgImageContent = {
-    ...badgeText !== undefined && { badge: badgeText },
+    ...(badgeText !== undefined && { badge: badgeText }),
     description,
     title
   };

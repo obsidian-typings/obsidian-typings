@@ -135,8 +135,8 @@ export function renderTypeWithLinks(typeText: string, allTypes: Map<string, Type
 Resolve the documentation outside this site for a type name: TypeScript utility types, JS global types
 (Array, Promise, Map, etc.), then Web API / MDN types (1099 types from typedoc-plugin-mdn-links)
 */
-export function resolveExternalTypeUrl(name: string): string | undefined {
-  return resolveTsUtilityUrl(name) ?? (Object.hasOwn(TS_GLOBAL_TYPES, name) ? TS_GLOBAL_TYPES[name] : undefined) ?? resolveWebApiUrl(name);
+export function resolveExternalTypeUrl(name: string): null | string {
+  return resolveTsUtilityUrl(name) ?? (Object.hasOwn(TS_GLOBAL_TYPES, name) ? TS_GLOBAL_TYPES[name] : null) ?? resolveWebApiUrl(name);
 }
 
 /**
@@ -164,7 +164,7 @@ export function resolveLinks(text: string, allTypes: Map<string, TypeInfo>, self
       }
     }
 
-    const selfExternalUrl = target === selfTypeName ? resolveExternalTypeUrl(target) : undefined;
+    const selfExternalUrl = target === selfTypeName ? resolveExternalTypeUrl(target) : null;
     if (selfExternalUrl) {
       return `[${display}](${selfExternalUrl})`;
     }
@@ -182,7 +182,7 @@ export function resolveLinks(text: string, allTypes: Map<string, TypeInfo>, self
   });
 }
 
-export function resolveTsUtilityUrl(name: string): string | undefined {
+export function resolveTsUtilityUrl(name: string): null | string {
   const hash = TS_UTILITY_TYPES.get(name);
   if (hash) {
     if (['Iterable'].includes(name)) {
@@ -193,12 +193,12 @@ export function resolveTsUtilityUrl(name: string): string | undefined {
       ? `https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html#${hash}`
       : `https://www.typescriptlang.org/docs/handbook/utility-types.html#${hash}`;
   }
-  return undefined;
+  return null;
 }
 
-export function resolveWebApiUrl(name: string): string | undefined {
+export function resolveWebApiUrl(name: string): null | string {
   if (!Object.hasOwn(webApiTypes, name)) {
-    return undefined;
+    return null;
   }
   const entry = webApiTypes[name];
   if (typeof entry === 'string') {
@@ -208,7 +208,7 @@ export function resolveWebApiUrl(name: string): string | undefined {
     const typedEntry = entry as WebApiEntry;
     return typedEntry.url;
   }
-  return undefined;
+  return null;
 }
 
 /**
