@@ -18,9 +18,9 @@
 
 import type { ExecResult } from '@mnaoumov/typescript-dev-toolkit/exec';
 
+import { exec } from '@mnaoumov/typescript-dev-toolkit/exec';
 import { execFromRoot } from '@mnaoumov/typescript-dev-toolkit/root';
 import dedent from 'dedent';
-import { execFileSync } from 'node:child_process';
 import process from 'node:process';
 
 import type { BranchSpec } from './branch-spec.ts';
@@ -303,7 +303,7 @@ export async function attachTrustedPublisher(packageName: string): Promise<Trust
   ]);
 
   if (oneTimePassword === null) {
-    return attachTrustedPublisherInteractively(packageName);
+    return await attachTrustedPublisherInteractively(packageName);
   }
 
   const retryResult = await runTrustAttach(packageName, oneTimePassword);
@@ -906,7 +906,7 @@ async function askOneTimePassword(preamble: readonly string[]): Promise<null | s
  * which is the honest answer when the whole point of this path is that npm owns the conversation. Reporting
  * `alreadyConfigured` off a stream nothing captured would be inventing a state.
  */
-function attachTrustedPublisherInteractively(packageName: string): TrustedPublisherAttachResult {
+async function attachTrustedPublisherInteractively(packageName: string): Promise<TrustedPublisherAttachResult> {
   if (!process.stdin.isTTY || !process.stdout.isTTY) {
     return { npmOutput: '', outcome: 'challenged' };
   }
@@ -914,15 +914,13 @@ function attachTrustedPublisherInteractively(packageName: string): TrustedPublis
   console.log('\nHanding the challenge back to npm, which will ask for it in its own way -- a browser, or a');
   console.log('code typed at its prompt. What it prints below is its own; this script cannot read it back.');
 
-  try {
-    execFileSync('npm', getTrustedPublisherArguments(packageName), {
-      shell: true,
-      stdio: 'inherit'
-    });
-    return { npmOutput: '', outcome: 'attached' };
-  } catch {
-    return { npmOutput: '', outcome: 'challenged' };
-  }
+  const { exitCode } = await exec(['npm', ...getTrustedPublisherArguments(packageName)], {
+    isInteractive: true,
+    shouldIgnoreExitCode: true,
+    shouldIncludeDetails: true
+  });
+
+  return { npmOutput: '', outcome: exitCode === 0 ? 'attached' : 'challenged' };
 }
 
 /**
