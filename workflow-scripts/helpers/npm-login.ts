@@ -14,7 +14,7 @@
  * every effect it makes -- a registry call, a prompt, an interactive login -- is one a unit test cannot make.
  */
 
-import { spawn } from 'node:child_process';
+import { exec } from '@mnaoumov/typescript-dev-toolkit/exec';
 import process from 'node:process';
 
 import { getNpmUsername } from './npm.ts';
@@ -94,15 +94,12 @@ export async function ensureNpmLogin(reason: string, dependencies: EnsureNpmLogi
  * Runs `npm login` with the terminal's own streams, so its browser link and one-time-password prompt reach the
  * operator, and resolves to its exit code.
  */
-function runNpmLogin(): Promise<null | number> {
-  return new Promise((resolve, reject) => {
-    const child = spawn('npm', ['login'], {
-      cwd: process.cwd(),
-      shell: true,
-      stdio: 'inherit'
-    });
-
-    child.on('error', reject);
-    child.on('close', resolve);
+async function runNpmLogin(): Promise<null | number> {
+  const { exitCode } = await exec(['npm', 'login'], {
+    cwd: process.cwd(),
+    isInteractive: true,
+    shouldIgnoreExitCode: true,
+    shouldIncludeDetails: true
   });
+  return exitCode;
 }
