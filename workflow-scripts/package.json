@@ -15,7 +15,7 @@
     "typescript": "$typescript"
   },
   "devDependencies": {
-    "@mnaoumov/typescript-dev-toolkit": "^12.0.0",
+    "@mnaoumov/typescript-dev-toolkit": "^13.2.0",
     "@mnaoumov/typescript-lib": "^4.1.0",
     "@tsconfig/strictest": "^2.0.9",
     "@types/semver": "^7.8.0",

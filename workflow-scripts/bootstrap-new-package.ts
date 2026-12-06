@@ -49,7 +49,7 @@
  */
 
 import { wrapCliTask } from '@mnaoumov/typescript-dev-toolkit/cli-utils';
-import { spawn } from 'node:child_process';
+import { exec } from '@mnaoumov/typescript-dev-toolkit/exec';
 import {
   mkdir,
   rm,
@@ -273,39 +273,19 @@ async function publishPlaceholder(packageName: string): Promise<null | Placehold
 /**
  * Runs npm with the terminal's stdin and stdout, and with stderr both shown to the operator and collected.
  *
- * Not the toolkit's `exec`, which has no such mode: its `isInteractive` hands all three streams to the
- * terminal, so the refusal in stderr could not be read, and its captured mode pipes stdin and stdout, so npm's
- * 2FA prompt would never reach the operator.
- *
- * The command goes to the shell as one string rather than as `'npm'` plus an argument array, which Node
- * deprecates under `shell: true` (DEP0190) because it joins the arguments unescaped. The shell is still
- * needed, since `npm` is a `.cmd` shim on Windows. Every token here is a literal, so joining them with spaces
- * is exact, and the check below keeps it so.
+ * That is the toolkit `exec`'s interactive mode with `shouldCaptureStderr`: stdin and stdout are inherited, so
+ * npm's 2FA prompt (`otplease` asks only when both are a TTY) reaches the operator, and stderr is piped,
+ * printed and returned, so the refusal in it can be read. `exec` quotes the argument array itself.
  */
-function runPublishWithTeedStderr(npmArguments: readonly string[], cwd: string): Promise<TeedRunResult> {
-  const unsafeArgument = npmArguments.find((argument) => !/^[\w@./=:-]+$/.test(argument));
-
-  if (unsafeArgument !== undefined) {
-    return Promise.reject(new Error(`npm argument ${JSON.stringify(unsafeArgument)} would need shell quoting.`));
-  }
-
-  return new Promise((resolve, reject) => {
-    const child = spawn(['npm', ...npmArguments].join(' '), {
-      cwd,
-      shell: true,
-      stdio: ['inherit', 'inherit', 'pipe']
-    });
-    const chunks: Buffer[] = [];
-
-    child.stderr.on('data', (chunk: Buffer) => {
-      chunks.push(chunk);
-      process.stderr.write(chunk);
-    });
-    child.on('error', reject);
-    child.on('close', (exitCode) => {
-      resolve({ exitCode, stderr: Buffer.concat(chunks).toString('utf-8') });
-    });
+async function runPublishWithTeedStderr(npmArguments: readonly string[], cwd: string): Promise<TeedRunResult> {
+  const { exitCode, stderr } = await exec(['npm', ...npmArguments], {
+    cwd,
+    isInteractive: true,
+    shouldCaptureStderr: true,
+    shouldIgnoreExitCode: true,
+    shouldIncludeDetails: true
   });
+  return { exitCode, stderr };
 }
 
 // The release hand-back switches onto the release branch, since `npm run release` exists only there. This
