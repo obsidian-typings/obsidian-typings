@@ -32,6 +32,14 @@ declare module 'obsidian' {
     items: (MenuItem | MenuSeparator)[];
 
     /**
+     * The element {@link Menu.setParentElement} anchored the menu to; it carries the `has-active-menu` class while the
+     * menu is shown. `undefined` until it is set, and `null` again once the menu is hidden.
+     *
+     * @unofficial
+     */
+    parentEl?: HTMLElement | null;
+
+    /**
      * Parent menu of the current menu.
      *
      * @unofficial
