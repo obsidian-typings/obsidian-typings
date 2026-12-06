@@ -77,6 +77,17 @@ declare module 'obsidian' {
     onChange: FileSystemWatchHandler;
 
     /**
+     * Debounced reload of the vault config (500 ms, resetting on every call).
+     * Reads the modification times of `app.json` and `appearance.json` and returns early unless either changed
+     * after `configTs` or is missing; otherwise sets `configTs` to now, reads both files, merges them into `config`
+     * (`app` over `appearance`) and triggers `config-changed` for every key added, changed or removed.
+     * Use `reloadConfig.run()` to reload at once and await it.
+     *
+     * @unofficial
+     */
+    reloadConfig: Debouncer<[], Promise<void>>;
+
+    /**
      * Debounced function for saving config.
      *
      * @unofficial
@@ -693,13 +704,6 @@ declare module 'obsidian' {
      * @unofficial
      */
     readRaw(path: string): Promise<string>;
-
-    /**
-     * Reload all config files
-     *
-     * @unofficial
-     */
-    reloadConfig(): void;
 
     /**
      * Remove file as child/parent from respective folders.
