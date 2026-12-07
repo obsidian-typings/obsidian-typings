@@ -24,8 +24,27 @@ import {
 
 import {
   getPlaceholderPublishRefusal,
+  getRegistryStateOfVersions,
   getTrustedPublisherStateAfterAttach
 } from './npm.ts';
+
+describe('getRegistryStateOfVersions', () => {
+  it('reads the placeholder alone as placeholderOnly', () => {
+    expect(getRegistryStateOfVersions(['0.0.0'])).toBe('placeholderOnly');
+  });
+
+  it('reads a staged prerelease of the placeholder as no release', () => {
+    expect(getRegistryStateOfVersions(['0.0.0-stage', '0.0.0'])).toBe('placeholderOnly');
+  });
+
+  it('reads a version above the placeholder as released', () => {
+    expect(getRegistryStateOfVersions(['0.0.0-stage', '0.0.0', '1.1.0'])).toBe('released');
+  });
+
+  it('reads an empty packument as placeholderOnly', () => {
+    expect(getRegistryStateOfVersions([])).toBe('placeholderOnly');
+  });
+});
 
 describe('getPlaceholderPublishRefusal', () => {
   it('reads a previously staged placeholder as claimed', () => {
