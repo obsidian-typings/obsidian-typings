@@ -1,5 +1,68 @@
 # CHANGELOG
 
+## 1.2.0
+
+**Models:** Obsidian `1.16.0` (`catalyst` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
+
+**Branch:** [`release/obsidian-catalyst/1.16.0`](https://github.com/obsidian-typings/obsidian-typings/tree/release/obsidian-catalyst/1.16.0)
+
+**Commits:** [`obsidian-catalyst-1.16.0-v1.1.0...obsidian-catalyst-1.16.0-v1.2.0`](https://github.com/obsidian-typings/obsidian-typings/compare/obsidian-catalyst-1.16.0-v1.1.0...obsidian-catalyst-1.16.0-v1.2.0)
+
+- chore(deps): float dependencies, typescript-dev-toolkit to 14 ([`f6f3cb6`](https://github.com/obsidian-typings/obsidian-typings/commit/f6f3cb624e97008bf5675e2821ca75a97d79fb1a))
+- feat(types): declare MobileNavbar.containerEl and the navigation bar members ([`ed88b2a`](https://github.com/obsidian-typings/obsidian-typings/commit/ed88b2a4d7553e0db0fd9df950c42a43887fcd10))
+- feat(types): type the mobile App plugin's printToPdf ([`e3c79af`](https://github.com/obsidian-typings/obsidian-typings/commit/e3c79af14a747dc01b1e21fdfed0b0caf9dd459a))
+
+### Declared API changes
+
+Names only, compared with `obsidian-catalyst-1.16.0-v1.1.0`.
+
+**Added (44):**
+
+- `CapacitorAppPlugin`
+- `CapacitorAppPlugin.printToPdf`
+- `CapacitorAppPrintToPdfOptions`
+- `CapacitorAppPrintToPdfOptions.baseUrl`
+- `CapacitorAppPrintToPdfOptions.html`
+- `CapacitorAppPrintToPdfOptions.landscape`
+- `CapacitorAppPrintToPdfOptions.marginsType`
+- `CapacitorAppPrintToPdfOptions.pageSize`
+- `CapacitorAppPrintToPdfOptions.title`
+- `MobileNavbar.app`
+- `MobileNavbar.containerEl`
+- `MobileNavbar.createNewMenu`
+- `MobileNavbar.createRibbonMenu`
+- `MobileNavbar.fitNavigationToKeyboard`
+- `MobileNavbar.getHistoryLeaf`
+- `MobileNavbar.getQuickRibbonItem`
+- `MobileNavbar.hiddenForKeyboard`
+- `MobileNavbar.hide`
+- `MobileNavbar.hideNavigation`
+- `MobileNavbar.holdNavigation`
+- `MobileNavbar.isHeld`
+- `MobileNavbar.isVisible`
+- `MobileNavbar.lastVerticalBar`
+- `MobileNavbar.onLeafChange`
+- `MobileNavbar.onRibbonMenuClick`
+- `MobileNavbar.onScroll`
+- `MobileNavbar.openNewTab`
+- `MobileNavbar.openQuickSwitcher`
+- `MobileNavbar.restoreNavigation`
+- `MobileNavbar.ribbonMenuFlairEl`
+- `MobileNavbar.ribbonMenuItemEl`
+- `MobileNavbar.runAction`
+- `MobileNavbar.scrollTops`
+- `MobileNavbar.show`
+- `MobileNavbar.showRibbonMenu`
+- `MobileNavbar.tabButtonEl`
+- `MobileNavbar.updateHistoryButtons`
+- `MobileNavbar.updateRibbonMenuItem`
+- `MobileNavbar.updateVerticalBar`
+- `MobileNavbar.verticalBarMenus`
+- `MobileNavbar.watchLeaf`
+- `MobileNavbar.watchedLeaf`
+- `MobileNavbar.watchedRefs`
+- `PluginRegistry.App`
+
 ## 1.1.0
 
 **Models:** Obsidian `1.16.0` (`catalyst` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
