@@ -32,6 +32,7 @@
   "type": "module",
   "scripts": {
     "bootstrap-new-package": "jiti workflow-scripts/bootstrap-new-package.ts",
+    "check:dependencies": "jiti scripts/check-dependencies.ts",
     "checkout": "jiti workflow-scripts/checkout.ts",
     "commit": "jiti scripts/commit.ts",
     "create-new-release-branch": "jiti workflow-scripts/create-new-release-branch.ts",
@@ -60,7 +61,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.2",
     "@commitlint/types": "^21.2.0",
-    "@mnaoumov/typescript-dev-toolkit": "^13.0.0",
+    "@mnaoumov/typescript-dev-toolkit": "^13.2.0",
     "@mnaoumov/typescript-lib": "^1.0.0",
     "@tsconfig/strictest": "^2.0.8",
     "@types/markdown-it": "^14.2.0",
@@ -80,5 +81,9 @@
     "type-fest": "^5.10.0",
     "typescript": "6.0.3",
     "vitest": "^5.0.1"
+  },
+  "allowScripts": {
+    "dprint": false,
+    "esbuild": false
   }
 }

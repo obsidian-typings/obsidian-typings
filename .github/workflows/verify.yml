@@ -93,6 +93,14 @@ jobs:
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: npm test
 
+      # `npm audit` and the warnings `npm ci --dry-run` prints, in all three packages (the root,
+      # `workflow-scripts/` and `docs/`), against `dependency-check-exceptions.json` when one exists.
+      # It is the toolkit's `assertCleanDependencies`: an advisory of any severity, a blocked install
+      # script not decided in `allowScripts`, or an unreachable audit endpoint fails it.
+      - name: Check dependencies
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: npm run check:dependencies
+
       # A separate npm package with its own tsconfig and its own dependency tree. The root
       # `typecheck` does `include` these files, but resolves them against the root's deps, `lib` and
       # `target`, so it is a near-miss rather than a substitute. Its `lint` needs no second
