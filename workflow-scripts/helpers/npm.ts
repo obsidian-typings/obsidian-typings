@@ -22,6 +22,7 @@ import { exec } from '@mnaoumov/typescript-dev-toolkit/exec';
 import { execFromRoot } from '@mnaoumov/typescript-dev-toolkit/root';
 import dedent from 'dedent';
 import process from 'node:process';
+import { gt } from 'semver';
 
 import type { BranchSpec } from './branch-spec.ts';
 
@@ -487,9 +488,7 @@ export async function getPackageRegistryState(packageName: string): Promise<Pack
   }
 
   const packument = await response.json() as Packument;
-  const versions = Object.keys(packument.versions ?? {});
-
-  return versions.every((version) => version === PLACEHOLDER_VERSION) ? 'placeholderOnly' : 'released';
+  return getRegistryStateOfVersions(Object.keys(packument.versions ?? {}));
 }
 
 /**
@@ -506,6 +505,22 @@ export function getPlaceholderPublishRefusal(npmOutput: string): null | Placehol
   }
 
   return PREVIOUSLY_PUBLISHED_PATTERN.test(npmOutput) ? 'previouslyPublished' : null;
+}
+
+/**
+ * Reads a claimed name's published versions as {@link getPackageRegistryState} reports them.
+ *
+ * A name counts as `released` only once it carries a version above the placeholder. Comparing for equality
+ * with the placeholder instead read `@obsidian-typings/obsidian-catalyst-1.16.0` as released on 2026-12-04,
+ * because its packument also lists `0.0.0-stage`, which a refused re-run of the bootstrap left staged. So
+ * `check-obsidian-package-update` closed the first-release issue three days before the first release, naming
+ * `0.0.0` as the release. A prerelease of the placeholder sorts below it, so it is no release either.
+ *
+ * @param versions - The keys of the packument's `versions` record.
+ * @returns `released` when one version is above the placeholder, otherwise `placeholderOnly`.
+ */
+export function getRegistryStateOfVersions(versions: readonly string[]): Exclude<PackageRegistryState, 'missing'> {
+  return versions.some((version) => gt(version, PLACEHOLDER_VERSION, { loose: true })) ? 'released' : 'placeholderOnly';
 }
 
 /**
