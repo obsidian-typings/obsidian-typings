@@ -1,5 +1,60 @@
 # CHANGELOG
 
+## 1.7.0
+
+**Models:** Obsidian `1.15.1` (`public` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
+
+**Branch:** [`release/obsidian-public/1.15.1`](https://github.com/obsidian-typings/obsidian-typings/tree/release/obsidian-public/1.15.1)
+
+**Commits:** [`obsidian-public-1.15.1-v1.6.0...obsidian-public-1.15.1-v1.7.0`](https://github.com/obsidian-typings/obsidian-typings/compare/obsidian-public-1.15.1-v1.6.0...obsidian-public-1.15.1-v1.7.0)
+
+### Breaking changes
+
+- fix(vault): type reloadConfig as the Debouncer it is ([`da34c55`](https://github.com/obsidian-typings/obsidian-typings/commit/da34c55cd0b5dfe24cef323772cdfd415bcdb4e3))
+
+### Other changes
+
+- chore(deps): float dependencies, typescript-dev-toolkit to 14 ([`5994f9f`](https://github.com/obsidian-typings/obsidian-typings/commit/5994f9f65df0e2e3dc7575f4e293a2239cc18611))
+- feat(types): declare MobileNavbar.containerEl and the navigation bar members ([`f52ac9c`](https://github.com/obsidian-typings/obsidian-typings/commit/f52ac9cefcb43ce3a527a760e8c2ed9864efcaae))
+- feat(types): type the mobile App plugin's printToPdf ([`114b639`](https://github.com/obsidian-typings/obsidian-typings/commit/114b639e950995d5d05d211d604a64d7f1eab875))
+- feat(menu): declare Menu.parentEl ([`2c5ac87`](https://github.com/obsidian-typings/obsidian-typings/commit/2c5ac876d24aa8f8622b9de0990d86dc0e71286b))
+
+### Declared API changes
+
+Names only, compared with `obsidian-public-1.15.1-v1.6.0`.
+
+**Added (29):**
+
+- `CapacitorAppPlugin`
+- `CapacitorAppPlugin.printToPdf`
+- `CapacitorAppPrintToPdfOptions`
+- `CapacitorAppPrintToPdfOptions.baseUrl`
+- `CapacitorAppPrintToPdfOptions.html`
+- `CapacitorAppPrintToPdfOptions.landscape`
+- `CapacitorAppPrintToPdfOptions.marginsType`
+- `CapacitorAppPrintToPdfOptions.pageSize`
+- `CapacitorAppPrintToPdfOptions.title`
+- `Menu.parentEl`
+- `MobileNavbar.app`
+- `MobileNavbar.backButtonEl`
+- `MobileNavbar.containerEl`
+- `MobileNavbar.forwardButtonEl`
+- `MobileNavbar.hide`
+- `MobileNavbar.hideNavigation`
+- `MobileNavbar.isVisible`
+- `MobileNavbar.onLeafChange`
+- `MobileNavbar.onRibbonMenuClick`
+- `MobileNavbar.onScroll`
+- `MobileNavbar.restoreNavigation`
+- `MobileNavbar.ribbonMenuFlairEl`
+- `MobileNavbar.ribbonMenuItemEl`
+- `MobileNavbar.scrollTops`
+- `MobileNavbar.show`
+- `MobileNavbar.showRibbonMenu`
+- `MobileNavbar.tabButtonEl`
+- `MobileNavbar.updateRibbonMenuItem`
+- `PluginRegistry.App`
+
 ## 1.6.0
 
 **Models:** Obsidian `1.15.1` (`public` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
