@@ -103,16 +103,15 @@ jobs:
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 1
-  deploy:
+  # Assembling and deploying are separate jobs. Right after upload-pages-artifact finalizes,
+  # deploy-pages in the same job could find no artifact named github-pages
+  # (actions/deploy-pages#451), and a re-run then found two. The job boundary gives the artifact
+  # listing time to catch up.
+  assemble:
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@v6
@@ -141,6 +140,16 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./site
+  deploy:
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
