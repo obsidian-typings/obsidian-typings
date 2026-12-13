@@ -12,6 +12,13 @@
     "pinned-versions.json does not cover it and the sweep runs here separately."
   ],
   "pins": {
+    "css-what": {
+      "section": "overrides",
+      "why": "Clears GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff (css-what >=3.0.0 <8.1.0), fixed in 8.1.0. It reaches this site through astro > svgo > css-select, and svgo 4.1.0 and css-select 6.0.0 declare ^7.0.0, which excludes the fix, so no caret sweep can move it. Caret because it is an advisory floor inside a major. The same override is carried across the fleet (T9355-P21).",
+      "check": "node -e \"process.stdout.write(JSON.parse(require('node:fs').readFileSync('node_modules/svgo/package.json','utf8')).dependencies['css-what'])\"",
+      "expect": "^7.0.0",
+      "manualCheck": "Remove the override once svgo and css-select admit css-what 8.1.0 or later, then reinstall and rerun npm run check:dependencies and npm run typecheck."
+    },
     "fflate": {
       "section": "overrides",
       "why": "Clears GHSA-px8p-9vwx-vf98 (fflate unzipSync infinite loop on malformed ZIP64 archives, 0.7.0-0.7.4), fixed in 0.7.5. No direct bump reaches it: satori exact-pins fflate at the vulnerable 0.7.3 and is itself already latest, so nothing the caret sweep floats can move that copy. The forced version is not a hopeful one: this tree already carried 0.7.5 under satori's own @shuding/opentype.js, which declares ^0.7.5, so the override collapses the two copies into one rather than introducing anything. EXACT rather than the caret the repo-root smol-toml override uses, and the difference is deliberate: fflate is 0.x, where a caret pins the minor but ncu rewrites the range anyway, so a caret floor would let the next sweep carry satori from 0.7.x to 0.8.x - a jump ncu itself labels \"Major version zero - anything may change\" - against a parent that pins one exact patch. An exact pin is invisible to the sweep, which is what this entry is for. NEVER take the `npm audit fix --force` remedy: it downgrades satori to 0.32.0, and a downgrade is never an acceptable way to clear an advisory.",
