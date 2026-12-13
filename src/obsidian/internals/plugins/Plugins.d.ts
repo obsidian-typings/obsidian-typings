@@ -1,6 +1,7 @@
 import type {
   App,
   Debouncer,
+  EventRef,
   Events,
   Plugin,
   PluginManifest
@@ -227,6 +228,18 @@ export interface Plugins extends Events {
    * @returns The loaded plugin instance.
    */
   loadPlugin(id: string, isUserEnabled?: boolean): Promise<Plugin>;
+
+  /**
+   * Called when the set of loaded community plugins changes: a plugin was enabled, disabled, installed or uninstalled.
+   *
+   * Fired through the debounced {@link Plugins.didChange}, so several changes in one tick fire it once.
+   *
+   * @param name - The event name.
+   * @param callback - The callback to invoke.
+   * @param ctx - The `this` context for the callback.
+   * @returns The event reference.
+   */
+  on(name: 'changed', callback: () => unknown, ctx?: unknown): EventRef;
 
   /**
    * Handle raw file system change events for plugin config files.

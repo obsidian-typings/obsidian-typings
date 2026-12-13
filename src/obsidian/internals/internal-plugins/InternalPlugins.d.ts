@@ -1,6 +1,7 @@
 import type {
   App,
   Debouncer,
+  EventRef,
   Events
 } from 'obsidian';
 
@@ -89,6 +90,16 @@ export interface InternalPlugins extends Events {
    * @returns The loaded plugin instance.
    */
   loadPlugin<Instance extends InternalPluginInstance<unknown>>(internalPluginInstance: Instance): Instance;
+
+  /**
+   * Called when an internal plugin is enabled or disabled.
+   *
+   * @param name - The event name.
+   * @param callback - The callback to invoke with the internal plugin that was enabled or disabled.
+   * @param ctx - The `this` context for the callback.
+   * @returns The event reference.
+   */
+  on(name: 'change', callback: (plugin: InternalPlugin<unknown>) => unknown, ctx?: unknown): EventRef;
 
   /**
    * Handle raw file change events for the config path.
