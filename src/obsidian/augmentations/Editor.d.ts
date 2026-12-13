@@ -6,6 +6,7 @@ import type { ClickableToken } from '../internals/ClickableToken.d.ts';
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
 import type { CoordsLeftTop } from '../internals/CoordsLeftTop.d.ts';
 import type { EditorCallout } from '../internals/EditorCallout.d.ts';
+import type { EditorCodeFence } from '../internals/EditorCodeFence.d.ts';
 import type { Fold } from '../internals/Fold.d.ts';
 import type { MarkdownScrollableEditView } from '../internals/MarkdownScrollableEditView.d.ts';
 import type { SearchCursor } from '../internals/SearchCursor.d.ts';
@@ -187,6 +188,36 @@ declare module 'obsidian' {
     findCallout(line: number): EditorCallout | null;
 
     /**
+     * Find the callout that starts a quote at a given depth around a line.
+     *
+     * @param line - The line.
+     * @param depth - The quote depth.
+     * @returns The callout, or `null` if the quote at that depth is not a callout.
+     * @unofficial
+     */
+    findCalloutAt(line: number, depth: number): EditorCallout | null;
+
+    /**
+     * Find the last line of the quote at a given depth around a line.
+     *
+     * @param line - The line.
+     * @param depth - The quote depth.
+     * @returns The last line of the quote.
+     * @unofficial
+     */
+    findQuoteEnd(line: number, depth: number): number;
+
+    /**
+     * Find the first line of the quote at a given depth around a line.
+     *
+     * @param line - The line.
+     * @param depth - The quote depth.
+     * @returns The first line of the quote.
+     * @unofficial
+     */
+    findQuoteStart(line: number, depth: number): number;
+
+    /**
      * Focus the editor.
      *
      * @example
@@ -224,6 +255,14 @@ declare module 'obsidian' {
     getAllFoldableLines(): Fold[];
 
     /**
+     * Get the callout at the cursor.
+     *
+     * @returns The callout, or `null`.
+     * @unofficial
+     */
+    getCallout(): EditorCallout | null;
+
+    /**
      * Get the type of the callout at the cursor.
      *
      * @returns The type, or `null`.
@@ -247,6 +286,14 @@ declare module 'obsidian' {
      * @unofficial
      */
     getCodeBlockLanguage(): null | string;
+
+    /**
+     * Get the opening fence of the code block at the cursor.
+     *
+     * @returns The fence, or `null` outside a code block. Always `null` in an editor that is not a Markdown editor.
+     * @unofficial
+     */
+    getCodeFence(): EditorCodeFence | null;
 
     /**
      * Get the cursor position.
@@ -438,6 +485,15 @@ declare module 'obsidian' {
     get inTableCell(): boolean;
 
     /**
+     * Check whether a line is styled as a callout header. Always `true` in an editor that is not a Markdown editor.
+     *
+     * @param line - The line.
+     * @returns Whether it is.
+     * @unofficial
+     */
+    isCalloutHeader(line: number): boolean;
+
+    /**
      * Check whether every selected line is in a blockquote, blank lines included.
      *
      * @returns Whether the whole selection is a blockquote.
@@ -468,6 +524,22 @@ declare module 'obsidian' {
      * @unofficial
      */
     isSelectionCheckedTask(): boolean;
+
+    /**
+     * Check whether the cursor is in a code block.
+     *
+     * @returns Whether it is.
+     * @unofficial
+     */
+    isSelectionCodeBlock(): boolean;
+
+    /**
+     * Check whether the cursor is in a math block. Always `false` in an editor that is not a Markdown editor.
+     *
+     * @returns Whether it is.
+     * @unofficial
+     */
+    isSelectionMathBlock(): boolean;
 
     /**
      * Check whether every selected non-blank line is a numbered list item.
@@ -618,6 +690,16 @@ declare module 'obsidian' {
       write: (line: number, lineText: string, value: null | T) => EditorChange | void,
       ignoreEmpty?: boolean
     ): void;
+
+    /**
+     * Push the changes that turn a callout back into plain text.
+     *
+     * @param line - The line of the callout header.
+     * @param changes - The changes to push to.
+     * @returns The last line of the callout.
+     * @unofficial
+     */
+    pushCalloutRemoval(line: number, changes: EditorChange[]): number;
 
     /**
      * Get the quote depth at the cursor.

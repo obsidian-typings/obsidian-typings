@@ -173,9 +173,6 @@ export interface AppSetting extends Modal {
    * The `beforeunload` handler registered while popped out, or `null`.
    */
   unloadHandler: (() => void) | null;
-
-  /** Unregisters the header buttons. */
-  unregisterHeaderButtons: (() => void) | null;
   /**
    * The title given to the popout window.
    */
@@ -478,6 +475,13 @@ export interface AppSetting extends Modal {
    * @param definition - The definition to scroll to.
    */
   scrollToDefinition(tab: SettingTab, definition: unknown): void;
+
+  /**
+   * Scroll a setting item into view, focus it when there is a keyboard, and highlight it.
+   *
+   * @param settingEl - The element of the setting item.
+   */
+  scrollToSettingItem(settingEl: HTMLElement): void;
 
   /**
    * Whether the settings open in a popout window, from the vault's `settingsPopoutWindow` setting.

@@ -177,6 +177,13 @@ declare module 'obsidian' {
     hide(): void;
 
     /**
+     * Measure the rendered sections.
+     *
+     * @unofficial
+     */
+    measure(): void;
+
+    /**
      * Handles an app config change relevant to the preview, dispatching to the matching update method.
      *
      * @param configKey - The config key that changed.

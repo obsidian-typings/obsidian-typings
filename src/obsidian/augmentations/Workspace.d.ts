@@ -12,9 +12,11 @@ import type { BookmarkItem } from '../internals/internal-plugins/bookmarks/bookm
 import type { CanvasView } from '../internals/internal-plugins/canvas/CanvasView.d.ts';
 import type { SearchView } from '../internals/internal-plugins/global-search/SearchView.d.ts';
 import type { LeafEntry } from '../internals/LeafEntry.d.ts';
+import type { LinkTarget } from '../internals/LinkTarget.d.ts';
 import type { LiteralStringUnion } from '../internals/LiteralStringUnion.d.ts';
 import type { MarkdownScrollableEditView } from '../internals/MarkdownScrollableEditView.d.ts';
 import type { ObsidianTouchEvent } from '../internals/ObsidianTouchEvent.d.ts';
+import type { PageSnapshots } from '../internals/page-snapshots/PageSnapshots.d.ts';
 import type { RecentFileTracker } from '../internals/RecentFileTracker.d.ts';
 import type { StateHistory } from '../internals/StateHistory.d.ts';
 import type { TypedWorkspaceLeaf } from '../internals/TypedWorkspaceLeaf.d.ts';
@@ -217,6 +219,13 @@ declare module 'obsidian' {
     operatorFuncConfigs: Record<string, unknown>;
 
     /**
+     * The snapshots of the tabs and of the history of the leaves. Taken on mobile only.
+     *
+     * @unofficial
+     */
+    pageSnapshots: PageSnapshots;
+
+    /**
      * Protocol handlers registered on the workspace.
      *
      * @unofficial
@@ -299,12 +308,34 @@ declare module 'obsidian' {
     addMobileFileInfo(file: unknown): void;
 
     /**
+     * Add the items that open a file: in a new tab, to the right and in a new window, and on phones a title and an open item.
+     *
+     * @param menu - The menu.
+     * @param file - The file.
+     * @param openTitle - The title of the open item shown on phones, or `null` for none.
+     * @param openState - The state the file is opened with.
+     * @unofficial
+     */
+    addOpenItems(menu: Menu, file: TFile, openTitle: null | string, openState?: OpenViewState): void;
+
+    /**
      * Add a file to the recent files list.
      *
      * @param file - The file to add to recent files.
      * @unofficial
      */
     addRecentFile(file: TFile): void;
+
+    /**
+     * Add the standard items of the `file-menu` event: open, rename, move and delete.
+     *
+     * @param menu - The menu.
+     * @param file - The file or folder.
+     * @param source - The source of the menu, such as `'file-explorer-context-menu'`, `'link-context-menu'` or `'more-options'`.
+     * @param leaf - The leaf the menu was opened in.
+     * @unofficial
+     */
+    addStandardFileItems(menu: Menu, file: TAbstractFile, source: string, leaf?: WorkspaceLeaf): void;
 
     /**
      * Change the layout of the workspace.
@@ -522,16 +553,6 @@ declare module 'obsidian' {
     getDropLocation(e: DragEvent): null | WorkspaceLeaf;
 
     /**
-     * Get the menu for a file in a result list.
-     *
-     * @param file - The file.
-     * @param canDelete - Whether to add an item that deletes the file.
-     * @returns The menu.
-     * @unofficial
-     */
-    getFileResultMenu(file: TFile, canDelete?: boolean): Menu;
-
-    /**
      * Get the workspace split for the currently focused container.
      *
      * @returns The focused workspace split.
@@ -640,16 +661,6 @@ declare module 'obsidian' {
     getLeftLeaf(split: boolean): null | WorkspaceLeaf;
 
     /**
-     * Get the menu for a link in a result list.
-     *
-     * @param linkText - The link.
-     * @param sourcePath - The path of the note with the link.
-     * @returns The menu, or `undefined`.
-     * @unofficial
-     */
-    getLinkResultMenu(linkText: string, sourcePath: string): Menu | undefined;
-
-    /**
      * Get the most recently active leaf in a given workspace root. Useful for interacting with the leaf in the root split while a sidebar leaf might be active.
      *
      * @param root - The root to get the most recently active leaf from. If a root is not provided, the {@link rootSplit} and leaves within pop-outs will be searched.
@@ -697,6 +708,15 @@ declare module 'obsidian' {
     getSideLeaf(sideRibbon: WorkspaceMobileDrawer | WorkspaceSidedock, split: boolean): WorkspaceLeaf;
 
     /**
+     * Get the leaf of the main area that contains an element, or whose shown tab header contains it.
+     *
+     * @param el - The element a swipe started on.
+     * @returns The leaf, or `null`.
+     * @unofficial
+     */
+    getSwipedLeaf(el: Node): null | WorkspaceLeaf;
+
+    /**
      * Get the unpinned leaf.
      *
      * @returns The unpinned leaf.
@@ -715,27 +735,30 @@ declare module 'obsidian' {
     handleExternalLinkContextMenu(menu: Menu, linkText: string): void;
 
     /**
-     * Add the context menu items of a file.
-     *
-     * @param menu - The menu.
-     * @param file - The file.
-     * @param leaf - The leaf the menu was opened in.
-     * @param open - Opens the file.
-     * @unofficial
-     */
-    handleFileContextMenu(menu: Menu, file: TFile, leaf?: WorkspaceLeaf, open?: (newLeaf?: boolean | PaneType) => unknown): void;
-
-    /**
      * Handle the context menu for an internal link.
      *
      * @param menu - The context menu.
      * @param linkText - The internal link text.
      * @param sourcePath - The source path of the link.
      * @param leaf - The leaf to add context actions for.
+     * @param source - The source passed on to the `file-menu` event, such as `'preview'`, `'pdf'` or `'plugin'`. Defaults to `'plugin'`.
+     * @returns Whether menu items were added.
      * @unofficial
      * @since 0.12.10
      */
-    handleLinkContextMenu(menu: Menu, linkText: string, sourcePath: string, leaf?: WorkspaceLeaf): void;
+    handleLinkContextMenu(menu: Menu, linkText: string, sourcePath: string, leaf?: WorkspaceLeaf, source?: string): boolean;
+
+    /**
+     * Add the context menu items of a link target: open or create, copy the link, then trigger the `file-menu` and `link-menu` events.
+     *
+     * @param menu - The context menu.
+     * @param target - The target of the link.
+     * @param sourcePath - The path of the note with the link.
+     * @param source - The source passed on to the `file-menu` event, such as `'canvas'`.
+     * @param leaf - The leaf the menu was opened in.
+     * @unofficial
+     */
+    handleLinkTargetContextMenu(menu: Menu, target: LinkTarget, sourcePath: string, source: string, leaf?: WorkspaceLeaf): void;
 
     /**
      * Check if there is any undo history available.

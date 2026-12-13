@@ -112,6 +112,14 @@ declare module 'obsidian' {
     handleEvent(e: KeyboardEvent | MouseEvent): void;
 
     /**
+     * Whether the item has a callback.
+     *
+     * @returns Whether it has.
+     * @unofficial
+     */
+    get hasAction(): boolean;
+
+    /**
      * Set the callback function to be called when the menu item is clicked.
      *
      * @param callback - The callback function.

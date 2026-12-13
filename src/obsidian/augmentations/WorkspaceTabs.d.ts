@@ -36,6 +36,13 @@ declare module 'obsidian' {
     parent: WorkspaceSplit;
 
     /**
+     * Watches the size of the tab container, to update the sliding tabs. Observes only while the tabs have a parent.
+     *
+     * @unofficial
+     */
+    resizeObserver: ResizeObserver;
+
+    /**
      * The container element for the tab headers.
      *
      * @unofficial

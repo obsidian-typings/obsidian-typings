@@ -192,11 +192,9 @@ export interface BookmarksPluginInstance extends InternalPluginInstance<Bookmark
    * Add bookmark-related items to a file context menu.
    *
    * @param menu - The context menu to extend.
-   * @param files - The files for the context menu.
-   * @param source - The source of the context menu event.
-   * @param leaf - Optional workspace leaf context.
+   * @param file - The file or folder.
    */
-  onFileMenu(menu: Menu, files: TAbstractFile[], source: string, leaf?: WorkspaceLeaf): void;
+  onFileMenu(menu: Menu, file: TAbstractFile): void;
 
   /**
    * Handle a file rename and update affected bookmarks.

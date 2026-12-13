@@ -43,6 +43,14 @@ export interface Commands extends Events {
   addCommand(command: Command): void;
 
   /**
+   * Check whether a command can run, by its `checkCallback`.
+   *
+   * @param command - The command.
+   * @returns Whether it can. `false` when the check throws.
+   */
+  canExecute(command: Command): boolean;
+
+  /**
    * Constructor.
    *
    * To get the constructor instance, use {@link getCommandsConstructor} from `obsidian-typings/implementations`.

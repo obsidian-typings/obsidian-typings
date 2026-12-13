@@ -1,4 +1,8 @@
-import type { App } from 'obsidian';
+import type {
+  App,
+  Menu,
+  WorkspaceLeaf
+} from 'obsidian';
 
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { OutlinePlugin } from './OutlinePlugin.d.ts';
@@ -24,4 +28,12 @@ export interface OutlinePluginInstance extends InternalPluginInstance<OutlinePlu
    * Reference to the outline plugin registration.
    */
   plugin: OutlinePlugin;
+
+  /**
+   * Add the item that opens the outline for the file of a leaf to the `leaf-menu` event.
+   *
+   * @param menu - The context menu to extend.
+   * @param leaf - The leaf.
+   */
+  onLeafMenu(menu: Menu, leaf: WorkspaceLeaf): void;
 }

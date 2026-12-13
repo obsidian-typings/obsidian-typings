@@ -68,21 +68,19 @@ export interface BacklinkPluginInstance extends InternalPluginInstance<BacklinkP
   onExternalSettingsChange(): Promise<void>;
 
   /**
-   * Add backlink-related items to a file context menu.
-   *
-   * @param menu - The context menu to extend.
-   * @param file - The target file or folder.
-   * @param source - The source of the context menu event.
-   * @param leaf - Optional workspace leaf context.
-   */
-  onFileMenu(menu: Menu, file: TAbstractFile, source: string, leaf?: WorkspaceLeaf): void;
-
-  /**
    * Handle a file being opened and update backlink tracking.
    *
    * @param file - The opened file.
    */
   onFileOpen(file: TAbstractFile): void;
+
+  /**
+   * Add the item that opens the backlinks for the file of a leaf to the `leaf-menu` event.
+   *
+   * @param menu - The context menu to extend.
+   * @param leaf - The leaf.
+   */
+  onLeafMenu(menu: Menu, leaf: WorkspaceLeaf): void;
 
   /** Count the backlinks again after links have been resolved. */
   onResolved(): void;

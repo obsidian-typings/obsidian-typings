@@ -5,9 +5,6 @@
  * @unofficial
  */
 export interface EditorCallout {
-  /** The quote depth of the callout. */
-  depth: number;
-
   /** Where the type starts in the line. */
   from: number;
 

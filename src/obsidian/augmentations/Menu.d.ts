@@ -1,4 +1,5 @@
 import type { getMenuConstructor } from '../implementations/constructors/augmentations/getMenuConstructor.d.ts';
+import type { MenuAction } from '../internals/MenuAction.d.ts';
 import type { MenuSheetState } from '../internals/MenuSheetState.d.ts';
 import type { MenuSubmenuConfigRecord } from '../internals/MenuSubmenuConfigRecord.d.ts';
 import type { NativeMenuHandle } from '../internals/native-chrome/NativeMenuHandle.d.ts';
@@ -39,6 +40,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     items: (MenuItem | MenuSeparator)[];
+
+    /**
+     * The scope pushed while the menu is shown, or `null`. A scope of its own when the menu is drawn natively.
+     *
+     * @unofficial
+     */
+    keyScope: null | Scope;
 
     /**
      * The native menu.
@@ -220,6 +228,14 @@ declare module 'obsidian' {
      * @deprecated - Added only for typing purposes.
      */
     constructor__?(): this;
+
+    /**
+     * List the actions of the menu and of its submenus, without labels and disabled items.
+     *
+     * @returns The actions.
+     * @unofficial
+     */
+    getActions(): MenuAction[];
 
     /**
      * Get the menu that the keyboard controls.

@@ -107,6 +107,14 @@ export interface Motion {
   setTargets(targets: MotionTarget[]): void;
 
   /**
+   * Animate to a value, or jump to it when nothing is running and it is already there.
+   *
+   * @param value - The value.
+   * @param options - The options.
+   */
+  settle(value: number, options?: MotionAnimateOptions): void;
+
+  /**
    * Stop the animation.
    *
    * @returns The state it was stopped in.
