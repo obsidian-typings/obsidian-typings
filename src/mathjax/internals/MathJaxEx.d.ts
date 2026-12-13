@@ -1,4 +1,5 @@
 import type { ExtendedMetrics } from './ExtendedMetrics.d.ts';
+import type { MathJaxOptionList } from './MathJaxOptionList.d.ts';
 
 /**
  * MathJax library interface for rendering LaTeX math expressions.
@@ -50,7 +51,7 @@ export interface MathJaxEx {
    * @param options - Optional rendering options.
    * @returns The rendered HTML element.
    */
-  tex2chtml(this: void, math: string, options?: Record<string, unknown>): HTMLElement;
+  tex2chtml(this: void, math: string, options?: MathJaxOptionList): HTMLElement;
 
   /**
    * Convert a TeX string to a CHTML (HTML) element asynchronously.
@@ -59,7 +60,7 @@ export interface MathJaxEx {
    * @param options - Optional rendering options.
    * @returns The rendered HTML element.
    */
-  tex2chtmlPromise(this: void, math: string, options?: Record<string, unknown>): Promise<HTMLElement>;
+  tex2chtmlPromise(this: void, math: string, options?: MathJaxOptionList): Promise<HTMLElement>;
 
   /**
    * Convert a TeX string to MathML markup synchronously.
@@ -68,7 +69,7 @@ export interface MathJaxEx {
    * @param options - Optional rendering options.
    * @returns The MathML markup string.
    */
-  tex2mml(this: void, math: string, options?: Record<string, unknown>): string;
+  tex2mml(this: void, math: string, options?: MathJaxOptionList): string;
 
   /**
    * Convert a TeX string to MathML markup asynchronously.
@@ -77,7 +78,7 @@ export interface MathJaxEx {
    * @param options - Optional rendering options.
    * @returns The MathML markup string.
    */
-  tex2mmlPromise(this: void, math: string, options?: Record<string, unknown>): Promise<string>;
+  tex2mmlPromise(this: void, math: string, options?: MathJaxOptionList): Promise<string>;
 
   /**
    * Reset the TeX input jax, clearing equation numbering and labels.
