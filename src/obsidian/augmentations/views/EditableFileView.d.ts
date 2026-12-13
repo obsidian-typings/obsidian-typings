@@ -18,16 +18,6 @@ declare module 'obsidian' {
     fileBeingRenamed: null | TFile;
 
     /**
-     * Add the menu items of the file.
-     *
-     * @param menu - The menu.
-     * @param file - The file.
-     * @param source - Where the menu was opened.
-     * @unofficial
-     */
-    addFileMenuItems(menu: Menu, file: TFile, source: string): void;
-
-    /**
      * Add the menu item that shares the file.
      *
      * @param menu - The menu.

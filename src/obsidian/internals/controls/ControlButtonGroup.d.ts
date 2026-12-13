@@ -19,9 +19,6 @@ export interface ControlButtonGroup {
   /** The key that tells apart groups in one slot. */
   key: string | undefined;
 
-  /** Whether the group is as wide as its buttons. */
-  sizedToButtons: boolean;
-
   /** The place of the group, such as `'header'`, `'sheet'`, `'sidebar'` or `'canvas'`. */
   slot: string;
 
@@ -63,12 +60,4 @@ export interface ControlButtonGroup {
    * @returns The group.
    */
   setHidden(hidden: boolean): this;
-
-  /**
-   * Set whether the group is as wide as its buttons.
-   *
-   * @param sizedToButtons - Whether it is.
-   * @returns The group.
-   */
-  setSizedToButtons(sizedToButtons: boolean): this;
 }

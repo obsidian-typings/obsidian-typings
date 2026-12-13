@@ -2,6 +2,7 @@ import type { App } from 'obsidian';
 
 import type { FileSuggestModal } from '../../FileSuggestModal/FileSuggestModal.d.ts';
 import type { FileSuggestModalSuggestion } from '../../FileSuggestModal/FileSuggestModalSuggestion.d.ts';
+import type { QuickSwitcherState } from './QuickSwitcherState.d.ts';
 import type { SwitcherPluginOptions } from './SwitcherPluginOptions.d.ts';
 
 /**
@@ -35,4 +36,19 @@ export interface QuickSwitcherModal extends FileSuggestModal {
    * @param evt - The event that chose it.
    */
   onChooseSuggestion(item: FileSuggestModalSuggestion | null, evt: KeyboardEvent | MouseEvent): void;
+
+  /**
+   * Restore the query, the scroll position and the selected item.
+   *
+   * @param state - The state.
+   */
+  restore(state: QuickSwitcherState): void;
+
+  /**
+   * Search the actions of the menu of the file of a suggestion.
+   *
+   * @param item - The suggestion.
+   * @returns Whether a modal was opened. Only a file or an alias suggestion has a menu.
+   */
+  searchFileMenu(item: FileSuggestModalSuggestion | null | undefined): boolean;
 }

@@ -1,6 +1,7 @@
 import type {
   App,
-  Menu
+  Menu,
+  WorkspaceLeaf
 } from 'obsidian';
 
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
@@ -27,6 +28,14 @@ export interface PropertiesPluginInstance extends InternalPluginInstance<Propert
    * Reference to the properties plugin registration.
    */
   plugin: PropertiesPlugin;
+
+  /**
+   * Add the item that opens the file properties for the file of a leaf to the `leaf-menu` event.
+   *
+   * @param menu - The context menu to extend.
+   * @param leaf - The leaf.
+   */
+  onLeafMenu(menu: Menu, leaf: WorkspaceLeaf): void;
 
   /**
    * Add the menu item that reveals a property.

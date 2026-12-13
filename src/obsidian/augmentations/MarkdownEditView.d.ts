@@ -179,6 +179,13 @@ declare module 'obsidian' {
     ): void;
 
     /**
+     * Measure the editor.
+     *
+     * @unofficial
+     */
+    measure(): void;
+
+    /**
      * Execute functionality on CM editor state update.
      *
      * @param update - The CodeMirror view update.

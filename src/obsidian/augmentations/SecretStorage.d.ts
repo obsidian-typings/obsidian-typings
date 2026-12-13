@@ -52,14 +52,7 @@ declare module 'obsidian' {
     secretsMeta: Record<string, SecretMetadata>;
 
     /**
-     * Whether a change could not be saved yet.
-     *
-     * @unofficial
-     */
-    unsaved: boolean;
-
-    /**
-     * Read or save the secrets that could not be read or saved before.
+     * Save the secrets if they could not be read before, which reads them first.
      *
      * @returns A promise that resolves when it is done.
      * @unofficial

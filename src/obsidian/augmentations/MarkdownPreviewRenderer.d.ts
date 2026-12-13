@@ -210,6 +210,13 @@ declare module 'obsidian' {
     highlightEl(el: HTMLElement): void;
 
     /**
+     * Measure the sections attached to the sizer, and the space above them.
+     *
+     * @unofficial
+     */
+    measureAttachedSections(): void;
+
+    /**
      * Measures the rendered height of a section.
      *
      * @param section - The section to measure.
@@ -306,6 +313,18 @@ declare module 'obsidian' {
     parseSync(): void;
 
     /**
+     * Scroll to a line, one attempt of {@link applyScroll}.
+     *
+     * @param scroll - The line to scroll to, with a fraction.
+     * @param scrollTop - The scroll position before the first attempt.
+     * @param retry - Whether to give up with `null` when the sections move while scrolling, so that the scroll is tried again.
+     * @param options - The scroll options.
+     * @returns `true` when done, `false` when a section is not computed yet, or `null` to try again.
+     * @unofficial
+     */
+    placeScroll(scroll: number, scrollTop: number, retry: boolean, options?: MarkdownPreviewScrollOptions): boolean | null;
+
+    /**
      * Queues a render of the preview.
      *
      * @unofficial
@@ -342,6 +361,17 @@ declare module 'obsidian' {
      * @unofficial
      */
     rerender(full?: boolean): void;
+
+    /**
+     * Set the scroll position inside a section, and update the virtual display.
+     *
+     * @param section - The section.
+     * @param scrollTop - The new scroll position.
+     * @param previousScrollTop - The scroll position before.
+     * @returns Whether the section kept its top and its height.
+     * @unofficial
+     */
+    scrollInSection(section: unknown, scrollTop: number, previousScrollTop: number): boolean;
 
     /**
      * Selects a range within the preview, scrolling its section into view.

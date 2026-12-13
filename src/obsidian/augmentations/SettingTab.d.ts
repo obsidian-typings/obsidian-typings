@@ -179,6 +179,13 @@ declare module 'obsidian' {
     hide(): void;
 
     /**
+     * Load the setting items from the setting definitions.
+     *
+     * @unofficial
+     */
+    loadSettingItems(): void;
+
+    /**
      * Re-evaluate every `visible` and `disabled` predicate against the
      * current state and apply the result to the rendered DOM. Call this
      * from a `render` callback's `onChange` (or any other imperative path)

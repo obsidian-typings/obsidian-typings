@@ -51,6 +51,13 @@ declare module 'obsidian' {
     nativeValues: null | T[];
 
     /**
+     * Close the native list of the suggestions, if they are shown in it.
+     *
+     * @unofficial
+     */
+    closeNativeList(): void;
+
+    /**
      * Constructor.
      *
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<EditorSuggest\>}.
@@ -174,6 +181,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     showNativeList(): boolean;
+
+    /**
+     * Show the suggestions in the popover, closing the native list first.
+     *
+     * @unofficial
+     */
+    showPopover(): void;
 
     /**
      * Display the given values as suggestions, truncated to `limit`, or close the popover if there are none.

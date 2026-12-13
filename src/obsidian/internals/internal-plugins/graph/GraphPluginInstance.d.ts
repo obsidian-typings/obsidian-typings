@@ -1,7 +1,6 @@
 import type {
   App,
   Menu,
-  TAbstractFile,
   WorkspaceLeaf
 } from 'obsidian';
 
@@ -44,14 +43,12 @@ export interface GraphPluginInstance extends InternalPluginInstance<GraphPlugin>
   onExternalSettingsChange(): Promise<void>;
 
   /**
-   * Add graph-related items to the file context menu.
+   * Add the item that opens the local graph for the file of a leaf to the `leaf-menu` event.
    *
-   * @param menu - The context menu to add items to.
-   * @param file - The file associated with the menu.
-   * @param source - The source of the menu event.
-   * @param leaf - The workspace leaf, if available.
+   * @param menu - The context menu to extend.
+   * @param leaf - The leaf.
    */
-  onFileMenu(menu: Menu, file: TAbstractFile, source: string, leaf?: WorkspaceLeaf): void;
+  onLeafMenu(menu: Menu, leaf: WorkspaceLeaf): void;
 
   /**
    * Open the global graph view.

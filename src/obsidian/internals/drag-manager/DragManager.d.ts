@@ -33,6 +33,9 @@ export interface DragManager {
    */
   draggable: Draggable | null;
 
+  /** The id of the last drag, set in its data transfer. */
+  dragId: string;
+
   /**
    * Information about the initial drag start event.
    */
@@ -42,6 +45,9 @@ export interface DragManager {
    * The automatic scroll running while a drag hovers near the edge of a scrollable element, or `null` when none is.
    */
   edgeScroll: DragManagerEdgeScroll | null;
+
+  /** The draggable of the drag that ended, kept for a drop that arrives after the end, or `null`. */
+  endedDraggable: Draggable | null;
 
   /**
    * Ghost element shown while dragging.
@@ -90,6 +96,13 @@ export interface DragManager {
 
   /** The window that is watched for the end of a touch. */
   touchEndWin: null | Window;
+
+  /**
+   * Let a drop happen on mobile, by setting the drop effect of a drag over event.
+   *
+   * @param $event - The drag over event.
+   */
+  allowMobileDrop($event: DragEvent): void;
 
   /**
    * Constructor.
@@ -143,6 +156,14 @@ export interface DragManager {
    * @returns The created draggable item.
    */
   dragLink($event: DragEvent, linkText: string, sourcePath: string, title?: string, source?: unknown): Draggable;
+
+  /**
+   * Get the draggable of a drag event: the current one, or the one that ended if the event carries its id.
+   *
+   * @param $event - The drag event.
+   * @returns The draggable, or `null`.
+   */
+  getDraggable($event: DragEvent): Draggable | null;
 
   /**
    * Register an element as a drag source with a callback to produce a draggable.

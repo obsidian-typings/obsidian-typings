@@ -165,10 +165,27 @@ declare module 'obsidian' {
     pickNativeAction(button: ConfirmationButton | undefined, value: null | string): Promise<void>;
 
     /**
+     * Show an error for the input, in the native alert or under the input.
+     *
+     * @param error - The error.
+     * @param classes - The classes of the error. Defaults to `['mod-error']`.
+     * @unofficial
+     */
+    showInputError(error: string, classes?: string[]): void;
+
+    /**
      * Show the native alert.
      *
      * @unofficial
      */
     showNativeAlert(): void;
+
+    /**
+     * Show a progress text in the native alert, if it is used and not shown yet.
+     *
+     * @param text - The text.
+     * @unofficial
+     */
+    showNativeProgress(text: string): void;
   }
 }

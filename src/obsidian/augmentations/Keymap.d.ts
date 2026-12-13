@@ -41,6 +41,14 @@ declare module 'obsidian' {
     constructor__?(): this;
 
     /**
+     * Get the scope on top of the stack of the active window.
+     *
+     * @returns The scope.
+     * @unofficial
+     */
+    getActiveScope(): Scope;
+
+    /**
      * Gets the root scope.
      *
      * @returns The root scope.

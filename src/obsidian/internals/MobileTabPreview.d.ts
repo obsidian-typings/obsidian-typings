@@ -34,11 +34,6 @@ export interface MobileTabPreview extends Component {
   placeholderEl: HTMLDivElement;
 
   /**
-   * Image element showing the cached preview image.
-   */
-  previewImgEl: HTMLImageElement;
-
-  /**
    * The tab switcher that owns the preview.
    */
   switcher: MobileTabSwitcher;

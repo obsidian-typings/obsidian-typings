@@ -217,6 +217,16 @@ declare module 'obsidian' {
     generateMarkdownLink(file: TFile, sourcePath: string, subpath?: string, alias?: string): string;
 
     /**
+     * Generate a link to a file that does not exist, in the link format of the vault.
+     *
+     * @param path - The path of the link.
+     * @param subpath - The subpath, such as `#heading`, or an empty string.
+     * @returns The link.
+     * @unofficial
+     */
+    generateUnresolvedLink(path: string, subpath: string): string;
+
+    /**
      * Always returns an empty array.
      *
      * @returns An empty array.

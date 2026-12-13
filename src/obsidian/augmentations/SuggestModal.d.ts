@@ -2,6 +2,8 @@ import type { ExtractConstructor } from '../internals/constructors/ExtractConstr
 import type { NativeResults } from '../internals/native-chrome/NativeResults.d.ts';
 import type { NativeSearch } from '../internals/native-chrome/NativeSearch.d.ts';
 import type { SuggestModalChooser } from '../internals/SuggestModalChooser.d.ts';
+import type { SuggestModalHeader } from '../internals/SuggestModalHeader.d.ts';
+import type { SuggestModalHeaderBackButton } from '../internals/SuggestModalHeaderBackButton.d.ts';
 
 export {};
 
@@ -40,6 +42,20 @@ declare module 'obsidian' {
      * @since 0.9.20
      */
     emptyStateText: string;
+
+    /**
+     * The label of the header, read by the native results, or `null` without a header.
+     *
+     * @unofficial
+     */
+    headerText: null | string;
+
+    /**
+     * The element that holds the input, its call to action and its clear button.
+     *
+     * @unofficial
+     */
+    inputContainerEl: HTMLDivElement;
 
     /**
      * The input element.
@@ -92,6 +108,22 @@ declare module 'obsidian' {
     resultContainerEl: HTMLElement;
 
     /**
+     * The renderer of the rows the modal shares with the native results, or `null` if the modal renders its own.
+     *
+     * @unofficial
+     */
+    sharedRenderer: ((value: T, el: HTMLElement) => void) | null;
+
+    /**
+     * Add a header above the input.
+     *
+     * @param header - The header.
+     * @param backButton - The back button shown in place of the icon.
+     * @unofficial
+     */
+    addHeader(header: SuggestModalHeader, backButton?: SuggestModalHeaderBackButton): void;
+
+    /**
      * Constructor.
      *
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<SuggestModal\>}.
@@ -102,6 +134,14 @@ declare module 'obsidian' {
      * @deprecated - Added only for typing purposes.
      */
     constructor__?(app: App): this;
+
+    /**
+     * Check whether the modal renders its rows with the renderer it shares with the native results.
+     *
+     * @returns Whether it does.
+     * @unofficial
+     */
+    drawsSharedRows(): boolean;
 
     /**
      * Get the suggestions.

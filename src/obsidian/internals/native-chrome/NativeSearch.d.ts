@@ -2,6 +2,7 @@ import type { App } from 'obsidian';
 
 import type { NativeResults } from './NativeResults.d.ts';
 import type { NativeSearchButton } from './NativeSearchButton.d.ts';
+import type { NativeSearchFind } from './NativeSearchFind.d.ts';
 
 /**
  * A search field that the native mobile interface can show instead of the page.
@@ -24,6 +25,12 @@ export interface NativeSearch {
 
   /** The element that holds the main action. */
   ctaEl: HTMLElement | null;
+
+  /** Whether the native field has the focus. */
+  fieldFocused: boolean;
+
+  /** The find-in-page owner of the search, or `null` for a plain search. */
+  find: NativeSearchFind | null;
 
   /** Whether the field is focused when it opens. */
   focusOnOpen: boolean;
@@ -48,6 +55,9 @@ export interface NativeSearch {
    * @returns Whether the focus moved.
    */
   applyEvent(type: string, $event: unknown): boolean;
+
+  /** Blur the native field. */
+  blur(): void;
 
   /** Close the native field. */
   close(): void;
@@ -85,12 +95,36 @@ export interface NativeSearch {
   getOverlayEls(): HTMLElement[];
 
   /**
+   * Whether the native field has the focus and the search is on top.
+   *
+   * @returns Whether it has.
+   */
+  get hasFocus(): boolean;
+
+  /**
    * Check whether something covers the field.
    *
    * @param exceptEl - An overlay to leave out.
    * @returns Whether something does.
    */
   isCovered(exceptEl?: HTMLElement | null): boolean;
+
+  /**
+   * Whether the search finds in a page.
+   *
+   * @returns Whether it does.
+   */
+  get isFind(): boolean;
+
+  /**
+   * Whether the search is on top of the native search field.
+   *
+   * @returns Whether it is.
+   */
+  get isShown(): boolean;
+
+  /** Leave the find in page, when the active leaf no longer holds the search. */
+  leave(): void;
 
   /**
    * Listen to the changes in the page.
@@ -108,4 +142,14 @@ export interface NativeSearch {
    * @returns Whether it was opened.
    */
   open(modalEl: HTMLElement, inputEl: HTMLInputElement, buttons?: NativeSearchButton[]): boolean;
+
+  /** Stop listening to the input and the buttons of the page. */
+  stopListeningToPage(): void;
+
+  /**
+   * Post the state of the search to the native field, if the search is on top.
+   *
+   * @param withValue - Whether to post the value of the input too. Defaults to `false`.
+   */
+  update(withValue?: boolean): void;
 }

@@ -221,6 +221,14 @@ declare module 'obsidian' {
     getEphemeralState(): unknown;
 
     /**
+     * Get the file that linked views, such as the backlinks or the outline, follow for this leaf.
+     *
+     * @returns The file of the view, or `null` when the leaf is in a sidebar, its view is not a file view, or the platform cannot split.
+     * @unofficial
+     */
+    getFileForLinkedViews(): null | TFile;
+
+    /**
      * Get the current navigation history state of this leaf.
      *
      * @returns The current history state.

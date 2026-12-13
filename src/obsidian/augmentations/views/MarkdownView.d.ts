@@ -325,6 +325,13 @@ declare module 'obsidian' {
     getViewType(): LiteralStringUnion<typeof ViewType.Markdown>;
 
     /**
+     * Keep the scroll position of the current mode when the width of the view changes.
+     *
+     * @unofficial
+     */
+    keepScrollAsWidthChanges(): void;
+
+    /**
      * Validate correctness of frontmatter and update metadata editor.
      *
      * @param data - The file data containing frontmatter.
