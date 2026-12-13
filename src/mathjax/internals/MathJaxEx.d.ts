@@ -32,7 +32,7 @@ export interface MathJaxEx {
    *
    * @returns The stylesheet element.
    */
-  chtmlStylesheet(): HTMLStyleElement;
+  chtmlStylesheet(this: void): HTMLStyleElement;
 
   /**
    * Get font metrics for a given DOM node, used for scaling math output.
@@ -41,7 +41,7 @@ export interface MathJaxEx {
    * @param display - Whether display mode is enabled.
    * @returns Font metrics for the node.
    */
-  getMetricsFor(node: HTMLElement, display?: boolean): ExtendedMetrics;
+  getMetricsFor(this: void, node: HTMLElement, display?: boolean): ExtendedMetrics;
 
   /**
    * Convert a TeX string to a CHTML (HTML) element synchronously.
@@ -50,7 +50,7 @@ export interface MathJaxEx {
    * @param options - Optional rendering options.
    * @returns The rendered HTML element.
    */
-  tex2chtml(math: string, options?: Record<string, unknown>): HTMLElement;
+  tex2chtml(this: void, math: string, options?: Record<string, unknown>): HTMLElement;
 
   /**
    * Convert a TeX string to a CHTML (HTML) element asynchronously.
@@ -59,7 +59,7 @@ export interface MathJaxEx {
    * @param options - Optional rendering options.
    * @returns The rendered HTML element.
    */
-  tex2chtmlPromise(math: string, options?: Record<string, unknown>): Promise<HTMLElement>;
+  tex2chtmlPromise(this: void, math: string, options?: Record<string, unknown>): Promise<HTMLElement>;
 
   /**
    * Convert a TeX string to MathML markup synchronously.
@@ -68,7 +68,7 @@ export interface MathJaxEx {
    * @param options - Optional rendering options.
    * @returns The MathML markup string.
    */
-  tex2mml(math: string, options?: Record<string, unknown>): string;
+  tex2mml(this: void, math: string, options?: Record<string, unknown>): string;
 
   /**
    * Convert a TeX string to MathML markup asynchronously.
@@ -77,26 +77,26 @@ export interface MathJaxEx {
    * @param options - Optional rendering options.
    * @returns The MathML markup string.
    */
-  tex2mmlPromise(math: string, options?: Record<string, unknown>): Promise<string>;
+  tex2mmlPromise(this: void, math: string, options?: Record<string, unknown>): Promise<string>;
 
   /**
    * Reset the TeX input jax, clearing equation numbering and labels.
    */
-  texReset(): void;
+  texReset(this: void): void;
 
   /**
    * Typeset math expressions in the given elements synchronously.
    *
    * @param elements - The elements to typeset.
    */
-  typeset(elements?: null | unknown[]): void;
+  typeset(this: void, elements?: null | unknown[]): void;
 
   /**
    * Clear typeset math from the given elements.
    *
    * @param elements - The elements to clear.
    */
-  typesetClear(elements?: null | unknown[]): void;
+  typesetClear(this: void, elements?: null | unknown[]): void;
 
   /**
    * Typeset math expressions in the given elements asynchronously.
@@ -104,5 +104,5 @@ export interface MathJaxEx {
    * @param elements - The elements to typeset.
    * @returns A promise that resolves when typesetting is complete.
    */
-  typesetPromise(elements?: null | unknown[]): Promise<void>;
+  typesetPromise(this: void, elements?: null | unknown[]): Promise<void>;
 }
