@@ -177,9 +177,9 @@ export interface Plugins extends Events {
    * @param repo - Repository identifier.
    * @param version - Version to install.
    * @param manifest - {@link obsidian#Plugin} manifest data.
-   * @returns A promise that resolves when the plugin is installed.
+   * @returns A promise that resolves to `true` once the plugin files are written and its manifest is reloaded, or `false` when the install was refused or failed: an invalid plugin ID, a version that is not permitted (requested or downloaded), a downloaded manifest whose ID does not match, or a download or write error. Each `false` case is reported to the user in a notice.
    */
-  installPlugin(repo: string, version: string, manifest: PluginManifest): Promise<void>;
+  installPlugin(repo: string, version: string, manifest: PluginManifest): Promise<boolean>;
 
   /**
    * Check whether a plugin is deprecated.
