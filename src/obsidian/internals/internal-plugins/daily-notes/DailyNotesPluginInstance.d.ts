@@ -1,6 +1,5 @@
 import type {
   App,
-  moment as momentInstance,
   TFile
 } from 'obsidian';
 
@@ -45,10 +44,10 @@ export interface DailyNotesPluginInstance extends InternalPluginInstance<DailyNo
   /**
    * Get or create the daily note for the given date.
    *
-   * @param date - The moment date to get the daily note for.
+   * @param date - The date to get the daily note for. Defaults to now.
    * @returns The daily note file, or `null`/`undefined`.
    */
-  getDailyNote(date: typeof momentInstance): Promise<null | TFile | undefined>;
+  getDailyNote(date?: moment.Moment): Promise<null | TFile | undefined>;
 
   /**
    * Get the configured date format string for daily note filenames.
