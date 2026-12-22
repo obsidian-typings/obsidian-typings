@@ -37,6 +37,7 @@
     "discoverability",
     "Docable",
     "dompurify",
+    "domutils",
     "dprint",
     "dragevent",
     "DWIM",
@@ -206,6 +207,9 @@
     "YRMXC",
     "zoomin",
     "zoomout"
+  ],
+  "ignoreRegExpList": [
+    "/GHSA(-[0-9a-z]{4}){3}/g"
   ],
   "ignoreWords": [],
   "import": [],
