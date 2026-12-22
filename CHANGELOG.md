@@ -1,5 +1,40 @@
 # CHANGELOG
 
+## 1.8.0
+
+**Models:** Obsidian `1.15.1` (`public` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
+
+**Branch:** [`release/obsidian-public/1.15.1`](https://github.com/obsidian-typings/obsidian-typings/tree/release/obsidian-public/1.15.1)
+
+**Commits:** [`obsidian-public-1.15.1-v1.7.0...obsidian-public-1.15.1-v1.8.0`](https://github.com/obsidian-typings/obsidian-typings/compare/obsidian-public-1.15.1-v1.7.0...obsidian-public-1.15.1-v1.8.0)
+
+### Breaking changes
+
+- fix(daily-notes): type getDailyNote's date as an optional Moment ([`d38be49`](https://github.com/obsidian-typings/obsidian-typings/commit/d38be49a821873410d3f98afb8fb92c385af1e2e))
+- fix(plugins): type Plugins.installPlugin as resolving a boolean ([`8447bea`](https://github.com/obsidian-typings/obsidian-typings/commit/8447bea7d7c5071143eea49d6536d39aa1730143))
+- feat(mathjax): type the render options and mark detachable methods this: void (#154) ([`06cfd00`](https://github.com/obsidian-typings/obsidian-typings/commit/06cfd004e272683e8439360e4710d9ab9579f717))
+- feat(plugins): declare the Plugins 'changed' and InternalPlugins 'change' events ([`7596b98`](https://github.com/obsidian-typings/obsidian-typings/commit/7596b98b2f59e1b054383ec4e9e01a55e39fa1bd))
+
+### Other changes
+
+- chore(deps): update the tooling dependencies and clear the semver advisory ([`b86c826`](https://github.com/obsidian-typings/obsidian-typings/commit/b86c826f2f890411f3304b049813a7b7dad1e612))
+
+### Declared API changes
+
+Names only, compared with `obsidian-public-1.15.1-v1.7.0`.
+
+**Added (9):**
+
+- `InternalPlugins.on`
+- `MathJaxOptionList`
+- `MathJaxOptionList.containerWidth`
+- `MathJaxOptionList.display`
+- `MathJaxOptionList.em`
+- `MathJaxOptionList.ex`
+- `MathJaxOptionList.family`
+- `MathJaxOptionList.scale`
+- `Plugins.on`
+
 ## 1.7.0
 
 **Models:** Obsidian `1.15.1` (`public` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
