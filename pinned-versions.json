@@ -1,12 +1,5 @@
 {
   "pins": {
-    "@microsoft/api-extractor": {
-      "section": "overrides",
-      "why": "A nested override, `{ \"minimatch\": \"^11.0.5\" }`, clearing GHSA-g3hv-75wg-m249 (minimatch <11.0.1) for api-extractor alone. api-extractor 7.60.1 (latest) pins minimatch at the exact 10.2.3, and its only call is `minimatch(dependencyName, pattern)` in `Collector.js`, which minimatch 11 keeps. Scoped rather than global because minimatch 11 drops `makeRe`, `matchOne` and the default export, which other consumers may still use.",
-      "check": "node -e \"process.stdout.write(JSON.parse(require('node:fs').readFileSync('node_modules/@microsoft/api-extractor/package.json','utf8')).dependencies.minimatch)\"",
-      "expect": "10.2.3",
-      "manualCheck": "Remove the override when api-extractor admits minimatch >=11.0.1, then reinstall and rerun npm audit and `npm run build`, which runs build:extract-api."
-    },
     "eslint-plugin-tsdoc": {
       "section": "overrides",
       "why": "A nested override, `{ \"minimatch\": \"^11.0.5\" }`, clearing GHSA-g3hv-75wg-m249 for the copy under eslint-plugin-tsdoc alone. eslint-plugin-tsdoc 0.5.4 pins `@typescript-eslint/utils ~8.56.0`, whose typescript-estree 8.56.1 keeps minimatch 10 and calls only `minimatch(filePath, pattern, { dot: true })`, which minimatch 11 keeps.",
@@ -33,6 +26,13 @@
       "why": "The release stream targets Obsidian 1.14.4. Keep the official API dependency exact so reconciliation and bundle checks use that version.",
       "check": null,
       "manualCheck": "Change this pin only when creating or reconciling a release stream for a different Obsidian version."
+    },
+    "semver": {
+      "section": "overrides",
+      "why": "Clears GHSA-rfgr-cjwv-66j6 (semver 7.0.0 - 7.8.5, denial of service in range parsing, fixed in 7.8.6). @microsoft/api-extractor 7.61.2 (latest) and @rushstack/node-core-library both declare semver ~7.7.4, which excludes the fix. Every other copy in the tree is already on the root's 7.8.6, so `$semver` only moves those two onto it. They call `gt`, `major`, `minor`, `minVersion`, `valid` and `Range`, all unchanged inside 7.x.",
+      "check": "node -e \"process.stdout.write(JSON.parse(require('node:fs').readFileSync('node_modules/@microsoft/api-extractor/package.json','utf8')).dependencies.semver)\"",
+      "expect": "~7.7.4",
+      "manualCheck": "Remove the override when api-extractor and @rushstack/node-core-library admit semver >=7.8.6, then reinstall and rerun npm audit and `npm run build`, which runs build:extract-api."
     },
     "typescript": {
       "section": "devDependencies",
