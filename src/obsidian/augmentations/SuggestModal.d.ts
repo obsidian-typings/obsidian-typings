@@ -277,4 +277,13 @@ declare module 'obsidian' {
      */
     updateSuggestions(): void;
   }
+
+  namespace SuggestModal {
+    /**
+     * The suggest modal playing its close animation, so the next one to open does not animate its opening.
+     *
+     * @unofficial
+     */
+    let closing: null | SuggestModal<unknown>;
+  }
 }

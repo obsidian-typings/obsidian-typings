@@ -1,4 +1,5 @@
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
+import type { Runnable } from '../internals/Runnable.d.ts';
 
 export {};
 
@@ -26,6 +27,13 @@ declare module 'obsidian' {
      * @since 1.4.10
      */
     limit: number;
+
+    /**
+     * The last suggestion request, or `null` before the first one. The next input cancels it.
+     *
+     * @unofficial
+     */
+    runnable: null | Runnable;
 
     /**
      * The text input element this suggest is attached to.

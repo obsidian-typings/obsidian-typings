@@ -54,6 +54,20 @@ declare module 'obsidian' {
     listEl: HTMLElement;
 
     /**
+     * The element holding the search fields of the setting group.
+     *
+     * @unofficial
+     */
+    searchContainerEl: HTMLDivElement;
+
+    /**
+     * The settings added to the setting group.
+     *
+     * @unofficial
+     */
+    settings: Setting[];
+
+    /**
      * Add CSS classes to the setting group.
      *
      * @param classes - The CSS classes to add.

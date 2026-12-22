@@ -25,6 +25,13 @@ declare module 'obsidian' {
     isFocused: boolean;
 
     /**
+     * Observer that repositions the popover when a watched element changes its size.
+     *
+     * @unofficial
+     */
+    observer?: null | ResizeObserver;
+
+    /**
      * Whether the pointer is currently over the popover.
      *
      * @unofficial

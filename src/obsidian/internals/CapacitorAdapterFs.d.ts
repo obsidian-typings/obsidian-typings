@@ -30,6 +30,15 @@ export interface CapacitorAdapterFs {
   append(realPath: string, data: string): Promise<void>;
 
   /**
+   * Append binary data to a file.
+   *
+   * @param realPath - Real file system path.
+   * @param data - Binary data to append.
+   * @returns A promise that resolves when the data is appended.
+   */
+  appendBinary(realPath: string, data: ArrayBuffer): Promise<void>;
+
+  /**
    * Constructor.
    *
    * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<CapacitorAdapterFs\>}.

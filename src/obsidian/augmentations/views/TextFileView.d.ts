@@ -13,6 +13,13 @@ declare module 'obsidian' {
    */
   interface TextFileView extends EditableFileView {
     /**
+     * Debounced {@link TextFileView.save}, which {@link TextFileView.requestSave} runs.
+     *
+     * @unofficial
+     */
+    _pendingSave: Debouncer<[clear?: boolean], Promise<void>>;
+
+    /**
      * In-memory data.
      *
      * @official

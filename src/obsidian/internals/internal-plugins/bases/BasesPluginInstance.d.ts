@@ -3,6 +3,7 @@ import type {
   BasesViewFactory,
   BasesViewRegistration,
   Editor,
+  IconName,
   Menu,
   TAbstractFile,
   TFile,
@@ -92,6 +93,14 @@ export interface BasesPluginInstance extends InternalPluginInstance<BasesPlugin>
    * @returns The view factory, or `null` if no view of that type is registered.
    */
   getViewFactory(type: string): BasesViewFactory | null;
+
+  /**
+   * Gets the icon of a view type.
+   *
+   * @param type - The view type.
+   * @returns The icon of its registration, or `lucide-table` when it has none.
+   */
+  getViewIcon(type: string): IconName;
 
   /**
    * Adds the "new base" item to the editor context menu.

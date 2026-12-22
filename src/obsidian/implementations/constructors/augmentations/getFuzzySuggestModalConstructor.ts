@@ -11,5 +11,5 @@ import type { ExtractConstructor } from '../../../internals/constructors/Extract
  * @unofficial
  */
 export function getFuzzySuggestModalConstructor(): ExtractConstructor<FuzzySuggestModal<unknown>> {
-  return FuzzySuggestModal as ExtractConstructor<FuzzySuggestModal<unknown>>;
+  return FuzzySuggestModal as unknown as ExtractConstructor<FuzzySuggestModal<unknown>>;
 }

@@ -1,3 +1,4 @@
+import type { EditorSelection as CodeMirrorSelection } from '@codemirror/state';
 import type { EditorView } from '@codemirror/view';
 import type {
   EditorPosition,
@@ -5,6 +6,7 @@ import type {
 } from 'obsidian';
 
 import type { InteropSearchQuery } from '../../@codemirror__search/interop/InteropSearchQuery.d.ts';
+import type { LivePreviewImageController } from '../../obsidian/internals/LivePreviewImageController.d.ts';
 import type { AddOverlayOptions } from './AddOverlayOptions.d.ts';
 import type { Bookmark } from './Bookmark.d.ts';
 import type { Bracket } from './Bracket.d.ts';
@@ -32,6 +34,9 @@ import type { VimState } from './vim/VimState.d.ts';
  * @unofficial
  */
 export interface CodeMirrorEditor {
+  /** The listeners registered on this adapter, by event name. */
+  _handlers: Record<string, ((...args: never[]) => void)[]>;
+
   /**
    * Document offset the last change ended at.
    */
@@ -52,10 +57,16 @@ export interface CodeMirrorEditor {
    */
   cm6: EditorView;
 
+  /** The search query of the last {@link CodeMirrorEditor.addOverlay} call. */
+  cm6Query?: InteropSearchQuery;
+
   /**
    * The batch of work currently in progress, or `null` or `undefined` when none is.
    */
   curOp: CodeMirrorEditorOperation | null | undefined;
+
+  /** Controller of the images of the editor, or `null` in source mode. */
+  readonly livePreview: LivePreviewImageController | null;
 
   /**
    * The bookmarks set in this editor, keyed by their name.
@@ -71,6 +82,9 @@ export interface CodeMirrorEditor {
    * The state bag other layers hang their per-editor data off, which is where Vim mode keeps its own.
    */
   state: VimState;
+
+  /** The selection {@link CodeMirrorEditor.forEachSelection} walks through, or `null` when it is not running. */
+  virtualSelection: CodeMirrorSelection | null;
 
   /**
    * Add a search overlay to highlight matches in the editor.
@@ -544,10 +558,10 @@ export interface CodeMirrorEditor {
   /**
    * Resize the image the selection is on.
    *
-   * @param delta - How much to change its width by.
-   * @param step - The multiplier applied to `delta`. Defaults to `1`.
+   * @param direction - Whether to grow or shrink the image.
+   * @param stepCount - The number of steps to change its width by. Defaults to `1`.
    */
-  resizeImage(delta: number, step?: number): void;
+  resizeImage(direction: 'grow' | 'shrink', stepCount?: number): void;
 
   /**
    * Scan for a bracket from the given position in the specified direction.

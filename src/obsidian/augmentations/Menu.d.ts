@@ -545,6 +545,20 @@ declare module 'obsidian' {
 
   namespace Menu {
     /**
+     * Shows a menu natively, or returns `null` when it cannot be shown natively. Set by the native chrome of the mobile app.
+     *
+     * @unofficial
+     */
+    let nativePresenter: ((menu: Menu, position: MenuPositionDef, doc: Document) => NativeMenuHandle | null) | null;
+
+    /**
+     * The value a new menu starts its `useNativeMenu` field with.
+     *
+     * @unofficial
+     */
+    let useNativeMenu: boolean;
+
+    /**
      * Get or create a menu from a mouse event.
      *
      * @param evt - The mouse event.

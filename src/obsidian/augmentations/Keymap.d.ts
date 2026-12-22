@@ -156,6 +156,73 @@ declare module 'obsidian' {
 
   namespace Keymap {
     /**
+     * The keymap of the app, created by {@link init}.
+     *
+     * @unofficial
+     */
+    let global: Keymap | undefined;
+
+    /**
+     * Compiles modifiers into the sorted, comma-joined string the keymap compares, resolving `Mod` to `Meta` on macOS and to `Ctrl` elsewhere.
+     *
+     * @param modifiers - The modifiers.
+     * @returns The compiled modifiers, such as `'Ctrl,Shift'`.
+     *
+     * @unofficial
+     */
+    function compileModifiers(modifiers: Modifier[]): string;
+
+    /**
+     * Splits a compiled modifier string back into modifiers, turning `Meta` on macOS and `Ctrl` elsewhere back into `Mod`.
+     *
+     * @param modifiers - The compiled modifiers, such as `'Ctrl,Shift'`.
+     * @returns The modifiers.
+     *
+     * @unofficial
+     */
+    function decompileModifiers(modifiers: string): Modifier[];
+
+    /**
+     * Gets the compiled modifiers pressed during an event.
+     *
+     * @param evt - The event.
+     * @returns The compiled modifiers, such as `'Ctrl,Shift'`.
+     *
+     * @unofficial
+     */
+    function getModifiers(evt: KeyboardEvent | MouseEvent | TouchEvent): string;
+
+    /**
+     * Checks whether Shift is pressed during an event. Shift+Enter with the software keyboard shown on iOS does not count.
+     *
+     * @param evt - The event.
+     * @returns Whether Shift is pressed.
+     *
+     * @unofficial
+     */
+    function hasShift(evt: KeyboardEvent | MouseEvent | TouchEvent): boolean;
+
+    /**
+     * Creates the keymap of the app on the first call and returns it.
+     *
+     * @returns The keymap of the app.
+     *
+     * @unofficial
+     */
+    function init(): Keymap;
+
+    /**
+     * Checks whether a key press matches a hotkey.
+     *
+     * @param info - The hotkey; a `null` modifiers or key matches any.
+     * @param context - The key press.
+     * @returns Whether the key press matches.
+     *
+     * @unofficial
+     */
+    function isMatch(info: KeymapInfo, context: KeymapContext): boolean;
+
+    /**
      * Translates an event into the type of pane that should open.
      *
      * @param evt - The event to check.
@@ -195,5 +262,15 @@ declare module 'obsidian' {
      * @since 0.12.17
      */
     function isModifier__(evt: KeyboardEvent | MouseEvent | TouchEvent, modifier: Modifier): boolean;
+
+    /**
+     * Checks whether a key is a modifier key: `Control`, `Alt`, `Shift`, `OS` or `Meta`.
+     *
+     * @param key - The `key` of a keyboard event.
+     * @returns Whether the key is a modifier key.
+     *
+     * @unofficial
+     */
+    function isModifierKey(key: string): boolean;
   }
 }
