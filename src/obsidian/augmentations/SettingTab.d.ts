@@ -108,12 +108,12 @@ declare module 'obsidian' {
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<SettingTab\>}.
      *
      * @param app - The app instance.
-     * @param setting - The setting.
+     * @param setting - The settings modal that holds the tab.
      * @returns The new instance.
      * @unofficial
      * @deprecated - Added only for typing purposes.
      */
-    constructor2__?(app: App, setting: Setting): this;
+    constructor2__?(app: App, setting: AppSetting): this;
 
     /**
      * Builds a two-way binding (current value plus an onChange persister) for a control key.
