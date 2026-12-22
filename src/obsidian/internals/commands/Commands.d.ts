@@ -43,6 +43,13 @@ export interface Commands extends Events {
   addCommand(command: Command): void;
 
   /**
+   * Add a command to the command registry. {@link Commands.addCommand} calls it.
+   *
+   * @param command - Command to add.
+   */
+  addPluginCommand(command: Command): void;
+
+  /**
    * Check whether a command can run, by its `checkCallback`.
    *
    * @param command - The command.

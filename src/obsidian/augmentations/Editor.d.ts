@@ -1,3 +1,7 @@
+import type {
+  SelectionRange,
+  TransactionSpec
+} from '@codemirror/state';
 import type { EditorView } from '@codemirror/view';
 
 import type { Coords } from '../../@codemirror__view/internals/Coords.d.ts';
@@ -5,6 +9,11 @@ import type { getEditorConstructor } from '../implementations/constructors/augme
 import type { ClickableToken } from '../internals/ClickableToken.d.ts';
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
 import type { CoordsLeftTop } from '../internals/CoordsLeftTop.d.ts';
+import type { EditorFormattingInfo } from '../internals/editor-formatting/EditorFormattingInfo.d.ts';
+import type { EditorFormattingType } from '../internals/editor-formatting/EditorFormattingType.d.ts';
+import type { EditorPendingFormat } from '../internals/editor-formatting/EditorPendingFormat.d.ts';
+import type { EditorPendingFormatting } from '../internals/editor-formatting/EditorPendingFormatting.d.ts';
+import type { ToggleMarkdownFormattingOptions } from '../internals/editor-formatting/ToggleMarkdownFormattingOptions.d.ts';
 import type { EditorCallout } from '../internals/EditorCallout.d.ts';
 import type { EditorCodeFence } from '../internals/EditorCodeFence.d.ts';
 import type { Fold } from '../internals/Fold.d.ts';
@@ -146,6 +155,17 @@ declare module 'obsidian' {
      * @unofficial
      */
     coordsAtPos(pos: EditorPosition, relativeToEditor: boolean): Coords;
+
+    /**
+     * Dispatch a transaction, and turn a format on or off at the empty cursors.
+     *
+     * @param spec - The transaction.
+     * @param format - The format.
+     * @param isAdded - Whether to turn the format on.
+     * @param positions - The offsets of the cursors. The format is left alone when empty.
+     * @unofficial
+     */
+    dispatchWithPendingToggle(spec: TransactionSpec, format: EditorPendingFormat, isAdded: boolean, positions: number[]): void;
 
     /**
      * Check whether every selected line satisfies a predicate.
@@ -329,6 +349,24 @@ declare module 'obsidian' {
     getFoldOffsets(): Set<number>;
 
     /**
+     * Get the formatting of the given ranges, with the formats turned on at an empty cursor.
+     *
+     * @param ranges - The ranges. When empty, the main selection is used for the heading level and the highlight color, and no format is on.
+     * @returns The formatting.
+     * @unofficial
+     */
+    getFormattingInfo(ranges: readonly SelectionRange[]): EditorFormattingInfo;
+
+    /**
+     * Get which inline formats cover all the given ranges.
+     *
+     * @param ranges - The ranges.
+     * @returns Whether each format covers them.
+     * @unofficial
+     */
+    getInlineFormatting(ranges: readonly SelectionRange[]): Record<EditorFormattingType, boolean>;
+
+    /**
      * Get the text at line index (0-based).
      *
      * @param line - The line index.
@@ -342,6 +380,33 @@ declare module 'obsidian' {
      * @since 0.11.11
      */
     getLine__?(line: number): string;
+
+    /**
+     * Get the formats turned on at an empty cursor.
+     *
+     * @param position - The offset of the cursor.
+     * @returns The formats.
+     * @unofficial
+     */
+    getPendingFormats(position: number): EditorPendingFormat[];
+
+    /**
+     * Get the state of the formats turned on at an empty cursor.
+     *
+     * @param position - The offset of the cursor.
+     * @returns The state, or `null` if there are none.
+     * @unofficial
+     */
+    getPendingFormatting(position: number): EditorPendingFormatting | null;
+
+    /**
+     * Get the highlight turned on at an empty cursor.
+     *
+     * @param position - The offset of the cursor.
+     * @returns The highlight, or `undefined` if there is none.
+     * @unofficial
+     */
+    getPendingHighlight(position: number): EditorPendingFormat | undefined;
 
     /**
      * Get the range between two positions.
@@ -440,6 +505,14 @@ declare module 'obsidian' {
     insertCallout(): void;
 
     /**
+     * Check whether the insert callout command would remove the callout instead of inserting one: every selected line is in a callout, but the whole callout is not selected.
+     *
+     * @returns Whether it would.
+     * @unofficial
+     */
+    insertCalloutRemoves(): boolean;
+
+    /**
      * Insert a template code block at the current cursor position.
      *
      * @unofficial
@@ -492,6 +565,15 @@ declare module 'obsidian' {
      * @unofficial
      */
     isCalloutHeader(line: number): boolean;
+
+    /**
+     * Check whether an input method composes text at a cursor with formats turned on.
+     *
+     * @param position - The offset of the cursor.
+     * @returns Whether it does.
+     * @unofficial
+     */
+    isComposingUnderPendingFormats(position: number): boolean;
 
     /**
      * Check whether every selected line is in a blockquote, blank lines included.
@@ -548,6 +630,14 @@ declare module 'obsidian' {
      * @unofficial
      */
     isSelectionNumberList(): boolean;
+
+    /**
+     * Check whether the selection covers a whole callout, from its first line to its last.
+     *
+     * @returns Whether it does.
+     * @unofficial
+     */
+    isWholeCalloutSelected(): boolean;
 
     /**
      * Iterate the line numbers covered by the given selections, each line once.
@@ -944,11 +1034,10 @@ declare module 'obsidian' {
      * Applies specified markdown syntax to selected text or word under cursor.
      *
      * @param syntax - The markdown syntax to apply.
+     * @param options - The options.
      * @unofficial
      */
-    toggleMarkdownFormatting(
-      syntax: 'bold' | 'code' | 'comment' | 'highlight' | 'italic' | 'math' | 'strikethrough'
-    ): void;
+    toggleMarkdownFormatting(syntax: EditorFormattingType, options?: ToggleMarkdownFormattingOptions): void;
 
     /**
      * Toggle numbered list syntax on paragraph under cursor.

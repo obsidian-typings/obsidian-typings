@@ -1,3 +1,4 @@
+import type { ChangeDesc } from '@codemirror/state';
 import type { EditorRange } from 'obsidian';
 
 /**
@@ -34,6 +35,20 @@ export interface SearchCursor {
    * @returns The previous search position range.
    */
   findPrevious(): EditorRange;
+
+  /**
+   * Get the position of the current match among all the matches.
+   *
+   * @returns The number of the current match, or `0`, and the number of matches, up to `9999`.
+   */
+  getIndexAndCount(): [index: number, count: number];
+
+  /**
+   * Move the current match with a change of the document. Drops it when its text no longer matches.
+   *
+   * @param changes - The change.
+   */
+  mapChanges(changes: ChangeDesc): void;
 
   /**
    * Replace current search result with specified text.

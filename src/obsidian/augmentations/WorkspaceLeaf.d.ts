@@ -73,6 +73,13 @@ declare module 'obsidian' {
     pinned: boolean;
 
     /**
+     * The state of the view that {@link WorkspaceLeaf.setViewState} is replacing, or `null` when it is replacing none.
+     *
+     * @unofficial
+     */
+    replacedState: null | ViewState;
+
+    /**
      * Observer that tracks size changes of this leaf.
      *
      * @unofficial

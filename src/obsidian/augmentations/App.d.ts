@@ -621,6 +621,14 @@ declare module 'obsidian' {
     relaunch(): void;
 
     /**
+     * Replace the iframes in an element with webviews. Does nothing outside the desktop app.
+     *
+     * @param el - The element.
+     * @unofficial
+     */
+    replaceFramesWithWebviews(el: HTMLElement): void;
+
+    /**
      * Run the vault opening behavior.
      *
      * @param behavior - The opening behavior to run.

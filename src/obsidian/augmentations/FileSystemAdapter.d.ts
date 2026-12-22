@@ -185,6 +185,15 @@ declare module 'obsidian' {
     exportTextFile(text: string, filename: string): Promise<void>;
 
     /**
+     * Find the first part of a path that is a symbolic link.
+     *
+     * @param normalizedPath - The path, relative to the vault.
+     * @returns A promise that resolves to the path of the link, or to `null` if there is none or the path does not exist.
+     * @unofficial
+     */
+    findLink(normalizedPath: string): Promise<null | string>;
+
+    /**
      * Get the absolute path to the vault.
      *
      * @returns The absolute path to the vault.

@@ -27,8 +27,8 @@ export interface NativeChromeMenus {
    * Show an alert.
    *
    * @param alert - The description of the alert.
-   * @param onPick - Called with the picked action and the value of the field.
+   * @param onPick - Called with the picked action and the values of the fields.
    * @returns The alert, or `null` when it cannot be shown natively.
    */
-  showAlert(alert: unknown, onPick: (index: number, value: null | string) => void): NativeAlertHandle | null;
+  showAlert(alert: unknown, onPick: (index: number, values: string[]) => void): NativeAlertHandle | null;
 }

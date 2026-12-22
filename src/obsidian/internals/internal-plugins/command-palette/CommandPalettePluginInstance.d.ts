@@ -1,6 +1,7 @@
 import type {
   App,
-  Command
+  Command,
+  SettingTab
 } from 'obsidian';
 
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
@@ -45,12 +46,23 @@ export interface CommandPalettePluginInstance extends InternalPluginInstance<Com
    */
   recentCommands: string[];
 
+  /** The settings tab of the plugin, or `null` while it is disabled. */
+  settingTab: null | SettingTab;
+
   /**
    * Get the list of available commands for the palette.
    *
    * @returns The available commands.
    */
   getCommands(): Command[];
+
+  /**
+   * Check whether a command is pinned.
+   *
+   * @param commandId - The id of the command.
+   * @returns Whether it is.
+   */
+  isPinned(commandId: string): boolean;
 
   /**
    * Handle external settings file changes and reload configuration.
@@ -79,4 +91,18 @@ export interface CommandPalettePluginInstance extends InternalPluginInstance<Com
    * @param plugin - The command palette plugin to save settings for.
    */
   saveSettings(plugin: CommandPalettePlugin): void;
+
+  /**
+   * Set the pinned commands, and save the settings.
+   *
+   * @param commandIds - The ids of the commands, in order.
+   */
+  setPinned(commandIds: string[]): void;
+
+  /**
+   * Pin or unpin a command, and save the settings.
+   *
+   * @param commandId - The id of the command.
+   */
+  togglePinned(commandId: string): void;
 }

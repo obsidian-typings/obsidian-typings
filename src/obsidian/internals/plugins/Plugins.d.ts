@@ -9,6 +9,8 @@ import type {
 
 import type { getPluginsConstructor } from '../../implementations/constructors/internals/getPluginsConstructor.d.ts';
 import type { PluginUpdateManifest } from '../PluginUpdateManifest.d.ts';
+import type { PromisedQueue } from '../PromisedQueue.d.ts';
+import type { ManagedPlugins } from './ManagedPlugins.d.ts';
 import type { PluginReleaseFiles } from './PluginReleaseFiles.d.ts';
 import type { PluginsManifestsRecord } from './PluginsManifestsRecord.d.ts';
 import type { PluginsPluginsRecord } from './PluginsPluginsRecord.d.ts';
@@ -35,12 +37,24 @@ export interface Plugins extends Events {
    */
   didChange: Debouncer<[], void>;
 
+  /** The queue that runs the downloads of managed plugins one at a time. */
+  downloadQueue: PromisedQueue;
+
+  /** Whether the list of enabled plugins could not be read. It is not saved then, so that the file is not overwritten. */
+  enabledListUnreadable: boolean;
+
   /**
    * Set of enabled plugin IDs.
    *
    * @remark The plugin ids aren't guaranteed to be either active (in `app.plugins.plugins`) or installed (in `app.plugins.manifests`).
    */
   enabledPlugins: Set<string>;
+
+  /** The plugins that threw while loading, but are in {@link Plugins.plugins}. */
+  failedLoads: Set<string>;
+
+  /** When the last download of managed plugins started, in milliseconds. */
+  lastDownloadAt: number;
 
   /**
    * Timestamp of the last update check.
@@ -51,6 +65,15 @@ export interface Plugins extends Events {
    * {@link obsidian#Plugin} ID that is currently being enabled.
    */
   loadingPluginId: null | string;
+
+  /** The plugins that are loading, by id. */
+  loadingPlugins: Map<string, Promise<null | Plugin>>;
+
+  /** The plugins that a policy installs and enables. */
+  managed: ManagedPlugins;
+
+  /** The queue that runs the changes of {@link Plugins.manifests} one at a time. */
+  manifestQueue: PromisedQueue;
 
   /**
    * Manifests of all the plugins that are installed.
@@ -67,7 +90,7 @@ export interface Plugins extends Events {
   /**
    * Debounced function to save the plugin configuration.
    */
-  requestSaveConfig: Debouncer<[], Promise<void>>;
+  requestSaveConfig: Debouncer<[], Promise<boolean>>;
 
   /**
    * Mapping of plugin ID to available updates.
@@ -125,6 +148,21 @@ export interface Plugins extends Events {
   disablePluginAndSave(id: string): Promise<void>;
 
   /**
+   * Download the managed plugins that are missing, and enable them.
+   *
+   * @returns A promise that resolves when it is done.
+   */
+  downloadManagedPlugins(): Promise<void>;
+
+  /**
+   * Enable a plugin while the app starts, and offer to disable it when it takes more than 3 seconds.
+   *
+   * @param id - {@link obsidian#Plugin} ID.
+   * @returns A promise that resolves when it is done.
+   */
+  enableAtStartup(id: string): Promise<void>;
+
+  /**
    * Enable a plugin by ID.
    *
    * @param id - {@link obsidian#Plugin} ID.
@@ -140,6 +178,14 @@ export interface Plugins extends Events {
    * @returns A promise that resolves to `true` if the plugin was enabled and the config saved, or `false` if {@link Plugins.enablePlugin} refused it, in which case nothing is saved.
    */
   enablePluginAndSave(id: string): Promise<boolean>;
+
+  /**
+   * Find a symbolic link among the folder of a plugin and its files. Only looks on desktop, while community plugins are off.
+   *
+   * @param id - {@link obsidian#Plugin} ID.
+   * @returns A promise that resolves to the path of the link, or to `null`.
+   */
+  findPluginLink(id: string): Promise<null | string>;
 
   /**
    * Get a plugin by ID.
@@ -182,28 +228,11 @@ export interface Plugins extends Events {
   installPlugin(repo: string, version: string, manifest: PluginManifest): Promise<boolean>;
 
   /**
-   * Check whether a plugin is deprecated.
-   *
-   * @param id - {@link obsidian#Plugin} ID.
-   * @returns Whether the plugin is deprecated.
-   */
-  isDeprecated(id: string): boolean;
-
-  /**
    * Check whether community plugins are enabled.
    *
    * @returns Whether community plugins are enabled.
    */
   isEnabled(): boolean;
-
-  /**
-   * Check whether a plugin is installed: its manifest is loaded, or the given folder holds a manifest with its ID.
-   *
-   * @param id - {@link obsidian#Plugin} ID.
-   * @param dir - The plugin folder to check when no manifest is loaded for the ID.
-   * @returns A promise that resolves to whether the plugin is installed.
-   */
-  isInstalled(id: string, dir: string): Promise<boolean>;
 
   /**
    * Load a specific plugin's manifest by its folder path.
@@ -225,9 +254,18 @@ export interface Plugins extends Events {
    *
    * @param id - {@link obsidian#Plugin} ID.
    * @param isUserEnabled - Whether the plugin was enabled by the user.
-   * @returns The loaded plugin instance.
+   * @returns A promise that resolves to the loaded plugin instance, to `null` when it is not installed, or to `undefined` when it may not run while community plugins are off.
    */
-  loadPlugin(id: string, isUserEnabled?: boolean): Promise<Plugin>;
+  loadPlugin(id: string, isUserEnabled?: boolean): Promise<null | Plugin | undefined>;
+
+  /**
+   * Run {@link Plugins.loadPlugin} without joining a load in progress.
+   *
+   * @param id - {@link obsidian#Plugin} ID.
+   * @param isUserEnabled - Whether the plugin was enabled by the user.
+   * @returns A promise that resolves to the loaded plugin instance, or to `null` when it is not installed.
+   */
+  loadPluginOnce(id: string, isUserEnabled: boolean): Promise<null | Plugin>;
 
   /**
    * Called when the set of loaded community plugins changes: a plugin was enabled, disabled, installed or uninstalled.
@@ -255,7 +293,7 @@ export interface Plugins extends Events {
    * @param content - The content of the manifest file.
    * @returns The manifest, or `null`.
    */
-  parseManifest(folder: string, content: null | string): null | PluginManifest;
+  parseManifest(folder: string, content: ArrayBuffer | null | string): null | PluginManifest;
 
   /**
    * Read and validate the `manifest.json` in a plugin folder, without loading it.
@@ -268,11 +306,28 @@ export interface Plugins extends Events {
   readManifest(dir: string): Promise<null | PluginManifest>;
 
   /**
+   * Read the manifests of the installed plugins, without setting {@link Plugins.manifests}.
+   *
+   * @returns A promise that resolves to the manifests.
+   */
+  readManifests(): Promise<PluginsManifestsRecord>;
+
+  /**
+   * Read the manifests again, and enable the enabled managed plugins that are not running.
+   *
+   * @returns A promise that resolves when it is done.
+   */
+  reloadPlugins(): Promise<void>;
+
+  /** Download the missing managed plugins again, unless the last download started less than 10 minutes ago. */
+  retryDownloads(): void;
+
+  /**
    * Save current plugin configs.
    *
-   * @returns A promise that resolves when the config is saved.
+   * @returns A promise that resolves to whether the config was saved. It is not while {@link Plugins.enabledListUnreadable} is `true`.
    */
-  saveConfig(): Promise<void>;
+  saveConfig(): Promise<boolean>;
 
   /**
    * Set whether automatic update checking is enabled.
@@ -286,6 +341,14 @@ export interface Plugins extends Events {
    * @returns A promise that resolves when the setting is applied.
    */
   setEnable(enabled: boolean): Promise<void>;
+
+  /**
+   * Check whether a version of a plugin is on the deprecation list, and so is to be disabled.
+   *
+   * @param manifest - The manifest of the plugin.
+   * @returns Whether it is. A forced plugin never is.
+   */
+  shouldDisableAsDeprecated(manifest: null | PluginManifest): boolean;
 
   /**
    * Uninstall a plugin by ID.

@@ -15,14 +15,17 @@ export interface MarkdownViewState extends Record<string, unknown> {
   backlinkOpts?: unknown;
 
   /**
-   * Whether the embedded backlinks are shown.
+   * Whether the embedded backlinks are shown. `null` follows the setting of the backlinks plugin.
    */
-  backlinks: boolean;
+  backlinks: boolean | null;
 
   /**
    * Path of the file in the view, absent when no file is open.
    */
   file?: string;
+
+  /** Whether the inline title is shown. `null` follows the app setting. */
+  inlineTitle: boolean | null;
 
   /**
    * Current mode of the view.

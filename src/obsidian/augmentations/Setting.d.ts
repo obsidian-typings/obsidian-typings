@@ -1,4 +1,5 @@
 import type { getSettingConstructor } from '../implementations/constructors/augmentations/getSettingConstructor.d.ts';
+import type { StepperComponent } from '../internals/components/StepperComponent.d.ts';
 
 export {};
 
@@ -251,6 +252,15 @@ declare module 'obsidian' {
     addSlider(cb: (component: SliderComponent) => unknown): this;
 
     /**
+     * Add a stepper component to the setting.
+     *
+     * @param cb - The callback to add the stepper component.
+     * @returns The setting.
+     * @unofficial
+     */
+    addStepper(cb: (component: StepperComponent) => unknown): this;
+
+    /**
      * Add a text component to the setting.
      *
      * @param cb - The callback to add the text component.
@@ -462,9 +472,10 @@ declare module 'obsidian' {
      * terms of it, this returns nothing and so does not chain.
      *
      * @param callback - The callback to invoke when the setting row is clicked.
+     * @param role - The ARIA role to give the row.
      * @unofficial
      */
-    setRowClick(callback: () => void): void;
+    setRowClick(callback: () => void, role?: 'button' | 'link'): void;
 
     /**
      * Set the tooltip of the setting.

@@ -4,6 +4,7 @@ import type { AppVaultConfig } from '../internals/app-vault-config/AppVaultConfi
 import type { ConfigItem } from '../internals/ConfigItem.d.ts';
 import type { ExternalFileManager } from '../internals/external-files/ExternalFileManager.d.ts';
 import type { FileSystemWatchHandler } from '../internals/FileSystemWatchHandler.d.ts';
+import type { PromisedQueue } from '../internals/PromisedQueue.d.ts';
 import type { VaultFileMapRecord } from '../internals/VaultFileMapRecord.d.ts';
 
 export {};
@@ -49,11 +50,11 @@ declare module 'obsidian' {
     configDir: string;
 
     /**
-     * Timestamp of the last config change
+     * The queue that runs the reads and writes of the config files one at a time.
      *
      * @unofficial
      */
-    configTs: number;
+    configQueue: PromisedQueue;
 
     /**
      * Manager for files outside the vault.
@@ -78,9 +79,9 @@ declare module 'obsidian' {
 
     /**
      * Debounced reload of the vault config (500 ms, resetting on every call).
-     * Reads the modification times of `app.json` and `appearance.json` and returns early unless either changed
-     * after `configTs` or is missing; otherwise sets `configTs` to now, reads both files, merges them into `config`
+     * Waits in {@link Vault.configQueue}, reads `app.json` and `appearance.json`, merges them into `config`
      * (`app` over `appearance`) and triggers `config-changed` for every key added, changed or removed.
+     * Leaves out the keys in {@link Vault.unsavedConfig}, and those of a file that could not be read.
      * Use `reloadConfig.run()` to reload at once and await it.
      *
      * @unofficial
@@ -100,6 +101,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     root: TFolder;
+
+    /**
+     * The keys of the config that are not saved yet. {@link Vault.reloadConfig} does not overwrite them.
+     *
+     * @unofficial
+     */
+    unsavedConfig: Set<string>;
 
     /**
      * Add file as child/parent to respective folders
@@ -815,10 +823,10 @@ declare module 'obsidian' {
      * @param config Name of config file.
      * @param data Data to write.
      * @param pretty Whether to insert tabs or spaces.
-     * @returns A promise that resolves when the config file is written.
+     * @returns A promise that resolves to whether the config file was written. A write error is not thrown.
      * @unofficial
      */
-    writeConfigJson(config: string, data: object, pretty?: boolean): Promise<void>;
+    writeConfigJson(config: string, data: object, pretty?: boolean): Promise<boolean>;
 
     /**
      * Write a config file (full path) to disk.
@@ -826,10 +834,10 @@ declare module 'obsidian' {
      * @param path Full path to config file.
      * @param data Data to write.
      * @param pretty Whether to insert tabs or spaces.
-     * @returns A promise that resolves when the JSON file is written.
+     * @returns A promise that resolves to whether the file was written. A write error is not thrown.
      * @unofficial
      */
-    writeJson(path: string, data: object, pretty?: boolean): Promise<void>;
+    writeJson(path: string, data: object, pretty?: boolean): Promise<boolean>;
 
     /**
      * Write a plugin config file (path relative to vault root) to disk.

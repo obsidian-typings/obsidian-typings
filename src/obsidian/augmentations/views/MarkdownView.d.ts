@@ -125,11 +125,18 @@ declare module 'obsidian' {
     scroll: null | number;
 
     /**
-     * Whether to show backlinks in the editor.
+     * Whether to show backlinks in the editor. `null` follows the setting of the backlinks plugin.
      *
      * @unofficial
      */
-    showBacklinks: boolean;
+    showBacklinks: boolean | null;
+
+    /**
+     * Whether this view shows the inline title. `null` follows the app setting.
+     *
+     * @unofficial
+     */
+    showInlineTitle: boolean | null;
 
     /**
      * The CM5 source mode editor component.
@@ -237,6 +244,22 @@ declare module 'obsidian' {
     focusBeforeMetadata(): void;
 
     /**
+     * Get the setting of the backlinks plugin that shows backlinks in the document.
+     *
+     * @returns Whether it is on. `false` when the plugin is disabled.
+     * @unofficial
+     */
+    getBacklinkSetting(): boolean;
+
+    /**
+     * Get whether this view shows backlinks: its own setting, or that of the backlinks plugin.
+     *
+     * @returns Whether it does.
+     * @unofficial
+     */
+    getBacklinksShown(): boolean;
+
+    /**
      * Gets the ephemeral (non-persistent) state of the editor.
      *
      * @returns The ephemeral state.
@@ -259,6 +282,14 @@ declare module 'obsidian' {
      * @unofficial
      */
     getHoverSource(): string;
+
+    /**
+     * Get whether this view shows the inline title: its own setting, or that of the app.
+     *
+     * @returns Whether it does.
+     * @unofficial
+     */
+    getInlineTitleShown(): boolean;
 
     /**
      * Get the current mode of the markdown view.
@@ -335,6 +366,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     metadataHasFocus(): boolean;
+
+    /**
+     * Drop the backlinks setting of this view after the setting of the backlinks plugin changed.
+     *
+     * @unofficial
+     */
+    onBacklinkInDocumentChange(): void;
 
     /**
      * Handles an app config change relevant to the view (e.g. spellcheck).
@@ -523,6 +561,14 @@ declare module 'obsidian' {
     toggleBacklinks(): Promise<void>;
 
     /**
+     * Show or hide the inline title in this view.
+     *
+     * @returns A promise that resolves when the view has been updated.
+     * @unofficial
+     */
+    toggleInlineTitle(): Promise<void>;
+
+    /**
      * Toggle between source and preview mode.
      *
      * @unofficial
@@ -568,6 +614,13 @@ declare module 'obsidian' {
     updateButtons(): void;
 
     /**
+     * Show or hide the inline title, as {@link MarkdownView.getInlineTitleShown} says.
+     *
+     * @unofficial
+     */
+    updateInlineTitleDisplay(): void;
+
+    /**
      * Update options of the editors from settings.
      *
      * @unofficial
@@ -596,5 +649,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     const VIEW_TYPE: 'markdown';
+
+    /**
+     * Clear what saved views set for the inline title, the properties and the backlinks whenever the matching setting changes.
+     *
+     * @param app - The app.
+     * @unofficial
+     */
+    function registerSavedStateReset(app: App): void;
   }
 }

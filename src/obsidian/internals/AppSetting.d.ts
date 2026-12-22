@@ -10,6 +10,8 @@ import type { getAppSettingConstructor } from '../implementations/constructors/i
 import type { ControlButton } from './controls/ControlButton.d.ts';
 import type { ControlButtonGroup } from './controls/ControlButtonGroup.d.ts';
 import type { HotkeysSettingTab } from './HotkeysSettingTab.d.ts';
+import type { ModalWindow } from './ModalWindow.d.ts';
+import type { ModalWindowHost } from './ModalWindowHost.d.ts';
 import type { ScreenSlide } from './motion/ScreenSlide.d.ts';
 import type { SlideScreens } from './motion/SlideScreens.d.ts';
 import type { NativeSearch } from './native-chrome/NativeSearch.d.ts';
@@ -91,20 +93,13 @@ export interface AppSetting extends Modal {
    */
   pluginTabs: SettingTab[];
 
-  /**
-   * The popout-window handle when the settings are popped out, or `null`.
-   */
-  popout: unknown;
+  /** The window or native sheet the settings are open in, or `null` when they are open in the main window. */
+  readonly popout: ModalWindow | null;
 
   /**
    * The local-storage key used to persist the popout-window state, or `null` when the settings are not open in a popout.
    */
   popoutStorageKey: null | string;
-
-  /**
-   * The event reference for the workspace `quit` hook, or `null`.
-   */
-  quitRef: EventRef | null;
 
   /**
    * The search input component.
@@ -169,10 +164,8 @@ export interface AppSetting extends Modal {
    */
   titleTextEl: HTMLElement;
 
-  /**
-   * The `beforeunload` handler registered while popped out, or `null`.
-   */
-  unloadHandler: (() => void) | null;
+  /** Opens and closes the window or native sheet of the settings. */
+  windowHost: ModalWindowHost;
   /**
    * The title given to the popout window.
    */

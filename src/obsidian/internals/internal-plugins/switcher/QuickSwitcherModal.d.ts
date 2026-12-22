@@ -5,8 +5,10 @@ import type {
 
 import type { FileSuggestModal } from '../../FileSuggestModal/FileSuggestModal.d.ts';
 import type { FileSuggestModalSuggestion } from '../../FileSuggestModal/FileSuggestModalSuggestion.d.ts';
+import type { MenuSearch } from '../../menu-search/MenuSearch.d.ts';
 import type { NativePromptAction } from '../../native-chrome/NativePromptAction.d.ts';
 import type { QuickSwitcherState } from './QuickSwitcherState.d.ts';
+import type { SwitcherPluginInstance } from './SwitcherPluginInstance.d.ts';
 import type { SwitcherPluginOptions } from './SwitcherPluginOptions.d.ts';
 
 /**
@@ -19,6 +21,9 @@ import type { SwitcherPluginOptions } from './SwitcherPluginOptions.d.ts';
  * @unofficial
  */
 export interface QuickSwitcherModal extends FileSuggestModal {
+  /** Searches the file menu of the selected suggestion, or `null` when the modal does not offer that. */
+  menuSearch: MenuSearch<FileSuggestModalSuggestion | null> | null;
+
   /**
    * Makes a row draggable as a link to its file. On mobile, only when the modal draws its own rows.
    *
@@ -53,12 +58,11 @@ export interface QuickSwitcherModal extends FileSuggestModal {
   getSuggestionMenu(item: FileSuggestModalSuggestion | null | undefined): Menu | undefined;
 
   /**
-   * Handles the left and right arrow keys: at the end of the query, they search the file menu of the selected suggestion.
+   * Get the instance of the quick switcher plugin.
    *
-   * @param evt - The keyboard event.
-   * @returns `false` when the file menu was searched, to stop the key.
+   * @returns The instance, or `null` when the plugin is disabled.
    */
-  onArrow(evt: KeyboardEvent): false | undefined;
+  getSwitcher(): null | SwitcherPluginInstance;
 
   /**
    * Opens the chosen suggestion: a file or alias suggestion opens its file, an unresolved suggestion opens its link
@@ -87,12 +91,4 @@ export interface QuickSwitcherModal extends FileSuggestModal {
    * @param state - The state.
    */
   restore(state: QuickSwitcherState): void;
-
-  /**
-   * Search the actions of the menu of the file of a suggestion.
-   *
-   * @param item - The suggestion.
-   * @returns Whether a modal was opened. Only a file or an alias suggestion has a menu.
-   */
-  searchFileMenu(item: FileSuggestModalSuggestion | null | undefined): boolean;
 }

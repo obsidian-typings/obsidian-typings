@@ -137,9 +137,10 @@ export interface PageSnapshots {
    *
    * @param leaf - The tab.
    * @param withPictures - Whether to take pictures of the embeds.
+   * @param beforePicture - Awaited before a picture is taken.
    * @returns A promise that resolves once the pictures are taken, or `null` if no snapshot was taken.
    */
-  snapshotTab(leaf: WorkspaceLeaf, withPictures: boolean): null | Promise<void>;
+  snapshotTab(leaf: WorkspaceLeaf, withPictures: boolean, beforePicture?: () => Promise<void>): null | Promise<void>;
 
   /**
    * Take a history snapshot of a leaf.
