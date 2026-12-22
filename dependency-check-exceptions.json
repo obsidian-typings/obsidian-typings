@@ -10,6 +10,11 @@
     "expires": "2027-01-22"
   },
   {
+    "advisory": "GHSA-67qx-9g9r-35qr",
+    "reason": "domutils 3.x has no patched release; the fix is only in 4.1.0. The one 3.x copy is in docs, under astro -> svgo -> css-select 6, and reads only the site's own drawings. Overriding it to 4 removes isTag, which css-select 6 calls on it as its default adapter.",
+    "expires": "2027-01-22"
+  },
+  {
     "advisory": "GHSA-f3vc-4w2g-4762",
     "reason": "domutils 3.x has no patched release; the fix is only in 4.1.0. The one 3.x copy is in docs, under astro -> svgo -> css-select 6, and reads only the site's own drawings. Overriding it to 4 removes isTag, which css-select 6 calls on it as its default adapter.",
     "expires": "2027-01-22"
