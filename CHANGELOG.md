@@ -1124,7 +1124,7 @@ This release has 1 fix.
 
 ### Fixed
 
-- Use precise versions of dep libs (#109)
+- Use precise versions of dep libs ([#109](https://github.com/obsidian-typings/obsidian-typings/issues/109))
 
 ## 3.13.2 (2025-07-28)
 
@@ -2056,7 +2056,7 @@ This release has 2 new features and 1 fix.
 
 ### New
 
-- added typings for SearchComponent (#102)
+- added typings for SearchComponent ([#102](https://github.com/obsidian-typings/obsidian-typings/issues/102))
 - update Components
 
 ### Fixed
@@ -2171,9 +2171,9 @@ This release has 48 new features, 17 fixes and 1 other change.
 - add TFile/TFolder/TAbstractFile methods
 - add ShareReceiver
 - add all Workspace events
-- getLinkSuggestions() sometimes has alias property (#85)
+- getLinkSuggestions() sometimes has alias property ([#85](https://github.com/obsidian-typings/obsidian-typings/issues/85))
 - Extended typings for MarkdownPreviewRenderer
-- Add typings to MarkdownPreviewRenderer and fix contributing.md formatting (#86)
+- Add typings to MarkdownPreviewRenderer and fix contributing.md formatting ([#86](https://github.com/obsidian-typings/obsidian-typings/issues/86))
 - add more hidden exported types
 - extract CapacitorAdapter
 - MarkdownPreviewSection
@@ -2181,7 +2181,7 @@ This release has 48 new features, 17 fixes and 1 other change.
 - fix getAvailablePathForAttachments signature
 - getBacklinksForFile change to return ReferenceCache
 - Updated PropertyRenderContext.onChange
-- Updated PropertyRenderContext.onChange (#87)
+- Updated PropertyRenderContext.onChange ([#87](https://github.com/obsidian-typings/obsidian-typings/issues/87))
 - update LinkResolverQueue
 - use posix
 - MetadataCache
@@ -2196,15 +2196,15 @@ This release has 48 new features, 17 fixes and 1 other change.
 - BacklinkPluginInstance
 - bookmarks
 - Bookmark
-- added fileManager.renameProperty() (#89)
+- added fileManager.renameProperty() ([#89](https://github.com/obsidian-typings/obsidian-typings/issues/89))
 - App
 - more types
 - Canvas plugin
-- Added colorPickerEl property to ColorComponent (#90)
+- Added colorPickerEl property to ColorComponent ([#90](https://github.com/obsidian-typings/obsidian-typings/issues/90))
 - add ColorComponent functions
 - WorkspaceItem / WorkspaceSidedock
-- Update Tree.d.ts (#94)
-- Updated typings for ProgressBarComponent (#96)
+- Update Tree.d.ts ([#94](https://github.com/obsidian-typings/obsidian-typings/issues/94))
+- Updated typings for ProgressBarComponent ([#96](https://github.com/obsidian-typings/obsidian-typings/issues/96))
 - add method
 - add type guards
 - Update ConfigItems
@@ -2285,7 +2285,7 @@ This release has 2 new features and 1 fix. 1 maintenance commit (tests, build, C
 ### New
 
 - add method
-- Updated typings for ProgressBarComponent (#96)
+- Updated typings for ProgressBarComponent ([#96](https://github.com/obsidian-typings/obsidian-typings/issues/96))
 
 ### Fixed
 
@@ -2297,7 +2297,7 @@ This release has 1 new feature, 1 fix and 2 documentation changes. 2 maintenance
 
 ### New
 
-- Update Tree.d.ts (#94)
+- Update Tree.d.ts ([#94](https://github.com/obsidian-typings/obsidian-typings/issues/94))
 
 ### Fixed
 
@@ -2316,12 +2316,12 @@ This release has 16 new features, 2 fixes and 1 other change. 49 maintenance com
 
 - WorkspaceItem / WorkspaceSidedock
 - add ColorComponent functions
-- Added colorPickerEl property to ColorComponent (#90)
+- Added colorPickerEl property to ColorComponent ([#90](https://github.com/obsidian-typings/obsidian-typings/issues/90))
 - more types
 - Canvas plugin
 - Bookmark
 - App
-- added fileManager.renameProperty() (#89)
+- added fileManager.renameProperty() ([#89](https://github.com/obsidian-typings/obsidian-typings/issues/89))
 - bookmarks
 - BacklinkPluginInstance
 - requestSaveConfig
@@ -2427,7 +2427,7 @@ This release has 1 new feature.
 
 ### New
 
-- Updated PropertyRenderContext.onChange (#87)
+- Updated PropertyRenderContext.onChange ([#87](https://github.com/obsidian-typings/obsidian-typings/issues/87))
 
 ## 2.2.1-beta.19 (2024-09-18)
 
@@ -2466,7 +2466,7 @@ This release has 1 new feature and 1 other change. 3 maintenance commits (tests,
 
 ### New
 
-- Add typings to MarkdownPreviewRenderer and fix contributing.md formatting (#86)
+- Add typings to MarkdownPreviewRenderer and fix contributing.md formatting ([#86](https://github.com/obsidian-typings/obsidian-typings/issues/86))
 
 ### Other changes
 
@@ -2478,7 +2478,7 @@ This release has 1 new feature. 4 maintenance commits (tests, build, CI, refacto
 
 ### New
 
-- getLinkSuggestions() sometimes has alias property (#85)
+- getLinkSuggestions() sometimes has alias property ([#85](https://github.com/obsidian-typings/obsidian-typings/issues/85))
 
 ## 2.2.1-beta.13 (2024-09-11)
 
