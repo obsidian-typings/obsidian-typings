@@ -219,6 +219,14 @@ declare module 'obsidian' {
     onClose(): void;
 
     /**
+     * The callback set by {@link Modal.setCloseCallback}, called after {@link Modal.onClose}.
+     *
+     * @returns The result of the callback. It is not used.
+     * @unofficial
+     */
+    onCloseCallback?(): unknown;
+
+    /**
      * On escape key press close modal
      *
      * @unofficial

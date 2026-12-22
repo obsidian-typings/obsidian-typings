@@ -10,6 +10,50 @@ declare module 'obsidian' {
    */
   interface SecretComponent extends BaseComponent {
     /**
+     * Reference to the app instance.
+     *
+     * @unofficial
+     */
+    app: App;
+
+    /**
+     * The button that links or changes the secret.
+     *
+     * @unofficial
+     */
+    buttonEl: HTMLButtonElement;
+
+    /**
+     * The id of the linked secret. Empty before the first {@link SecretComponent.setValue}, and `null` once the secret is unlinked.
+     *
+     * @unofficial
+     */
+    settingKey: null | string;
+
+    /**
+     * The element showing the linked secret.
+     *
+     * @unofficial
+     */
+    valueEl: HTMLDivElement;
+
+    /**
+     * The warning shown when secrets cannot be encrypted.
+     *
+     * @unofficial
+     */
+    warningEl: HTMLDivElement;
+
+    /**
+     * The callback set by {@link SecretComponent.onChange}.
+     *
+     * @param value - The id of the linked secret, or `null`.
+     * @returns The result of the callback. It is not used.
+     * @unofficial
+     */
+    changeCallback?(value: null | string): unknown;
+
+    /**
      * Constructor.
      *
      * To get the constructor instance, use {@link getSecretComponentConstructor} from `obsidian-typings/implementations`.

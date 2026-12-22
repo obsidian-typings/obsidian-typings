@@ -3,6 +3,7 @@ import type {
   BasesViewFactory,
   BasesViewRegistration,
   Editor,
+  IconName,
   Menu,
   TAbstractFile,
   TFile,

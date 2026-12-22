@@ -1,3 +1,4 @@
+import type { AppSetting } from '../internals/AppSetting.d.ts';
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
 
 export {};
@@ -83,7 +84,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    setting: Setting;
+    setting: AppSetting;
 
     /**
      * Nested setting definitions as returned by {@link getSettingDefinitions}.

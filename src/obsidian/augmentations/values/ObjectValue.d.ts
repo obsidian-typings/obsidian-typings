@@ -93,6 +93,18 @@ declare module 'obsidian' {
 
   namespace ObjectValue {
     /**
+     * Creates the value of a note's frontmatter. Its values are converted when read: `tags` to a list of tags, and a string to a link, a URL or a date where it parses as one.
+     *
+     * @param app - The app.
+     * @param file - The note, used to resolve the links in it.
+     * @param frontmatter - The frontmatter.
+     * @returns The value.
+     *
+     * @unofficial
+     */
+    function fromFrontMatter(app: App, file: null | TFile, frontmatter: Record<string, unknown>): ObjectValue;
+
+    /**
      * @official
      * @since 1.10.0
      * @deprecated - Added only for typing purposes. Use {@link ObjectValue.type} instead.

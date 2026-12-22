@@ -1,5 +1,6 @@
 import type {
   App,
+  CachedMetadata,
   Editor,
   MarkdownFileInfo,
   MarkdownView,
@@ -58,14 +59,38 @@ export interface NoteComposerPluginInstance extends InternalPluginInstance<NoteC
   extractHeading(file: TFile, editor: Editor): void;
 
   /**
-   * Get the text selection range under a heading at the given line.
+   * Move a part of a note to another note.
    *
-   * @param file - The source file.
-   * @param editor - The active editor.
-   * @param line - The line number of the heading.
-   * @returns The heading info, or `null` if no heading found.
+   * @param source - The note.
+   * @param target - The other note.
+   * @param startOffset - Where the part starts.
+   * @param endOffset - Where the part ends.
+   * @param mode - Where to insert it.
+   * @returns A promise that resolves when it is done.
    */
-  getSelectionUnderHeading(file: TFile, editor: Editor, line: number): HeadingInfo | null;
+  extractSection(source: TFile, target: TFile, startOffset: number, endOffset: number, mode?: 'append' | 'prepend'): Promise<void>;
+
+  /**
+   * Get the range of the section of a heading.
+   *
+   * @param file - The note.
+   * @param line - The line of the heading.
+   * @param content - The content of the note.
+   * @returns The range, or `null`.
+   */
+  getHeadingRange(file: TFile, line: number, content: string): HeadingInfo | null;
+
+  /**
+   * Get the updates for links of a note to a part that moves to another note.
+   *
+   * @param cache - The cache of the note.
+   * @param source - The note.
+   * @param target - The other note.
+   * @param startOffset - Where the part starts.
+   * @param endOffset - Where the part ends.
+   * @returns The updates.
+   */
+  getPathlessLinkUpdatesForSource(cache: CachedMetadata, source: TFile, target: TFile, startOffset: number, endOffset: number): unknown[];
 
   /**
    * Merge a source note into a target note, apply the merge template, update links and trash the source.
@@ -106,4 +131,17 @@ export interface NoteComposerPluginInstance extends InternalPluginInstance<NoteC
    * @param source - The source of the context menu event.
    */
   onFileMenu(menu: Menu, file: TFile, source: string): void;
+
+  /**
+   * Rewrite the links in a part that moves to another note.
+   *
+   * @param content - The part.
+   * @param cache - The cache of the note.
+   * @param source - The note.
+   * @param target - The other note.
+   * @param startOffset - Where the part starts.
+   * @param endOffset - Where the part ends.
+   * @returns The new text.
+   */
+  rewriteLinksForDestination(content: string, cache: CachedMetadata, source: TFile, target: TFile, startOffset: number, endOffset: number): string;
 }

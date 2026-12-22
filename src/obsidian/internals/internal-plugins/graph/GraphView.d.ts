@@ -33,6 +33,9 @@ export interface GraphView extends ItemView {
    */
   onOptionsChange(): void;
 
+  /** Open the controls and select the text of the search filter. */
+  showSearch(): void;
+
   /**
    * Renders the graph.
    */

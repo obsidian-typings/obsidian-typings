@@ -26,6 +26,9 @@ export interface OutlineView extends InfoFileView {
   /** Highlighted heading element, or `null`. */
   activeEl: HTMLElement | null;
 
+  /** File the {@link OutlineView.cachedHeadingDom} rows belong to. */
+  cachedFile: null | TFile;
+
   /** Cached rows in heading order. */
   cachedHeadingDom: OutlineTreeItem[];
 

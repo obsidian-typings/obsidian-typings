@@ -239,4 +239,16 @@ declare module 'obsidian' {
      */
     setWarning(warning: boolean): this;
   }
+
+  namespace MenuItem {
+    /**
+     * Creates a menu item.
+     *
+     * @param menu - The menu the item belongs to.
+     * @returns The menu item.
+     *
+     * @unofficial
+     */
+    function create(menu: Menu): MenuItem;
+  }
 }

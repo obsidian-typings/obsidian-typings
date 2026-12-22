@@ -17,6 +17,9 @@ export interface LocalGraphView extends InfoFileView {
    */
   engine: GraphEngine;
 
+  /** File the graph was last rendered for, or `null` when there was none. */
+  renderedFile: null | TFile;
+
   /**
    * Renderer responsible for drawing the local graph.
    */
