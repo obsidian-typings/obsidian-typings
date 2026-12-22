@@ -124,15 +124,13 @@
     "test": "jiti scripts/test.ts"
   },
   "overrides": {
-    "@microsoft/api-extractor": {
-      "minimatch": "^11.0.5"
-    },
     "eslint-plugin-import": "$eslint-plugin-import-x",
     "eslint-plugin-tsdoc": {
       "minimatch": "^11.0.5"
     },
-    "glob": "^15.0.2",
+    "glob": "^15.0.9",
     "katex": "0.18.2",
+    "semver": "$semver",
     "typescript": "$typescript"
   },
   "devDependencies": {
@@ -143,29 +141,29 @@
     "@eslint/compat": "^2.1.1",
     "@eslint/config-helpers": "^0.7.0",
     "@eslint/js": "^10.0.1",
-    "@microsoft/api-extractor": "^7.60.2",
-    "@mnaoumov/typescript-dev-toolkit": "^14.0.0",
-    "@mnaoumov/typescript-lib": "^4.1.0",
+    "@microsoft/api-extractor": "^7.61.2",
+    "@mnaoumov/typescript-dev-toolkit": "^15.6.0",
+    "@mnaoumov/typescript-lib": "^4.2.1",
     "@stylistic/eslint-plugin": "^6.1.0",
     "@total-typescript/ts-reset": "^0.6.1",
     "@tsconfig/strictest": "^2.0.9",
     "@types/markdown-it": "^14.2.0",
-    "@types/node": "^26.6.11",
-    "@typescript-eslint/rule-tester": "^8.74.0",
-    "@typescript-eslint/utils": "^8.74.0",
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/rule-tester": "^8.77.0",
+    "@typescript-eslint/utils": "^8.77.0",
     "better-typescript-lib": "^2.12.0",
     "builtin-modules": "^5.5.0",
-    "bun": "^1.4.5",
+    "bun": "^1.5.0",
     "cspell": "^10.7.0",
     "czg": "^1.14.1",
     "dedent": "^1.7.2",
-    "dprint": "^0.66.2",
+    "dprint": "^0.67.2",
     "dts-bundle-generator": "^10.0.0",
     "esbuild": "^0.28.2",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "eslint-plugin-import-x": "^4.19.0",
-    "eslint-plugin-jsdoc": "^65.7.3",
+    "eslint-plugin-import-x": "^4.20.4",
+    "eslint-plugin-jsdoc": "^65.9.2",
     "eslint-plugin-n": "^18.6.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-tsdoc": "^0.5.4",
@@ -173,21 +171,25 @@
     "jiti": "^2.7.0",
     "linkinator": "^8.1.0",
     "markdownlint": "^0.42.2",
-    "markdownlint-cli2": "^0.24.2",
+    "markdownlint-cli2": "^0.25.0",
     "markdownlint-rule-relative-links": "^5.1.4",
     "nano-staged": "^1.0.2",
     "obsidian": "1.14.4",
     "semver": "^7.8.6",
     "ts-declaration-location": "^1.0.7",
-    "ts-morph": "^28.0.0",
     "type-fest": "^6.0.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "^8.74.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.43.13",
     "@types/node": ">=16.0.0"
+  },
+  "allowScripts": {
+    "bun": true,
+    "dprint": false,
+    "esbuild": false
   }
 }
