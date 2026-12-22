@@ -15,7 +15,7 @@ The 1.16.1 harvest was used on the 1.16.2 branch on purpose, so that the change 
 
 ## Result
 
-The 1.16.1 harvest reported 69 declared types before the changes and 18 after them. The 1.15.1 harvest reported 64 before and the same 18 after. They are explained under [Findings left as they are](#findings-left-as-they-are).
+The 1.16.1 harvest reported 69 declared types before the changes and 18 after them. The 1.15.1 harvest reported 64 before and the same 18 after. They are explained under [Findings left as they are](#findings-left-as-they-are). The Sync and Publish classes among them were declared later the same day, see [Sync and Publish](#sync-and-publish).
 
 ## Corrected
 
@@ -54,6 +54,17 @@ None of these exists on its class in either version.
 
 The candidate fields, which the crawler sees assigned by a method and never observes, were each confirmed in the source and declared: `AbstractInputSuggest.runnable`, `ConfirmationButton.isInitialFocus`, the five `FileValue._cached*` fields, `HoverPopover.observer`, `Modal.onCloseCallback`, `MomentFormatComponent.defaultFormat`, `ProgressBarComponent.value`, and `WorkspaceWindow.childWindowCleanup` and `.size`.
 
+## Sync and Publish
+
+These two class families were declared in a change of their own:
+
+1. `SyncPluginInstance` is also an `Events`, with the events `new-log` and `status-change`. New types cover its server connection, encryption provider, retry delay, activity log and history.
+2. `SyncView` extends `ItemView`, not `View`. The wrong base made the crawler report the `ItemView` members as missing.
+3. `PublishModal` holds one section object per step. All of them share the `PublishSection` base, which the callback of `PublishPluginInstance.openModal` must return. That is a breaking change.
+4. The file lists hold file rows and folder rows, which share the `PublishTreeItem` base.
+
+What the server sends was typed from the fields that `app.js` reads. A response that it ignores is `unknown`. On the same harvests the six types report nothing more, except the optional `SyncView.previousRefreshDate`, which is set only once the list has been built.
+
 ## Only on catalyst
 
 These do not exist in 1.15.1, so the public branch does not declare them:
@@ -61,6 +72,7 @@ These do not exist in 1.15.1, so the public branch does not declare them:
 1. `Keymap.hasShift`, `Menu.nativePresenter`, `ButtonComponent.isClickRunning`, `ConfirmationButton.pending`, `TextFileView._pendingSave`, `MarkdownView.titleHistory`
 2. `FileSuggestModal.attachRowEvents`, the additions to `QuickSwitcherModal`, and `NativeResults` with its helper types
 3. `BasesPluginInstance.getViewIcon`, `PropertiesPluginInstance.onPropertyMenu` and `.revealProperty`, and the `onLeafMenu` of the linked views
+4. `SyncView.isSharedVault` and `.setHideMyChanges`, and `SyncServer.getSocket`
 
 ## Only on public
 
@@ -69,15 +81,16 @@ The 1.15.1 harvest found these. They are gone or already declared on catalyst:
 1. `onFileMenu` of `OutgoingLinkPluginInstance`, `OutlinePluginInstance` and `PropertiesPluginInstance`, which `onLeafMenu` replaced in 1.16.1
 2. `Vault.validateConfigDir`, a static that 1.16.2 does not have
 3. `NoteComposerPluginInstance.extractSection`, `.getHeadingRange`, `.getPathlessLinkUpdatesForSource` and `.rewriteLinksForDestination`. The stale `getSelectionUnderHeading` was removed, and `HeadingInfo` now holds `startOffset` and `endOffset`.
+4. `PublishPluginInstance.computeHash` and `.getHash`
 
 ## Findings left as they are
 
 | Finding | Why |
 | --- | --- |
-| `SyncPluginInstance`, `SyncView`, the four `Publish*` types, the instance fields of `MarkdownPreviewRenderer` | Real, and not declared yet. Each is a class family of its own. |
+| The instance fields of `MarkdownPreviewRenderer` | Real, and not declared yet. |
 | `SettingTab` | False. The members belong to the built-in tabs, which are subclasses. |
 | `EditorSuggest.suggestManager`, `.runnable` | False. They belong to the link and footnote suggests, which are subclasses. |
-| `Events` | False. The group is `Commands`, the bookmarks instance and the metadata type manager, named by the event paths that reach them. |
+| `Events` | False. The group is `Commands`, the bookmarks and Sync instances and the metadata type manager, named by the event paths that reach them. |
 | `GrammarValue` | False. The group is the `RegExp` objects of i18next. |
 | `WorkspaceLeaf.setDimension` | False. The leaf inherits it from `WorkspaceItem`. |
 | `DisplayObject`, `Container`, `Application` | The standalone Pixi mirror declares only what Obsidian's graph uses. The `/pixi` subpath gives the full upstream types. |
