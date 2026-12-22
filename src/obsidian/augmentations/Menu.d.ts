@@ -430,6 +430,13 @@ declare module 'obsidian' {
 
   namespace Menu {
     /**
+     * The value a new menu starts its `useNativeMenu` field with.
+     *
+     * @unofficial
+     */
+    let useNativeMenu: boolean;
+
+    /**
      * Get or create a menu from a mouse event.
      *
      * @param evt - The mouse event.

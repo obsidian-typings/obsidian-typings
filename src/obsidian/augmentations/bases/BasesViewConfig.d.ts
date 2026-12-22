@@ -11,6 +11,34 @@ declare module 'obsidian' {
    */
   interface BasesViewConfig {
     /**
+     * The options of the view that are not part of the standard configuration. Unset until one is stored.
+     *
+     * @unofficial
+     */
+    data?: Record<string, unknown>;
+
+    /**
+     * The property the results are grouped by, and its direction.
+     *
+     * @unofficial
+     */
+    groupBy?: BasesSortConfig | null;
+
+    /**
+     * The manual order of the groups, or `null` when the groups are sorted.
+     *
+     * @unofficial
+     */
+    groupOrder?: FrontmatterValue[] | null;
+
+    /**
+     * The number of results shown. Unset or `0` for no limit.
+     *
+     * @unofficial
+     */
+    limit?: number;
+
+    /**
      * User-friendly name for this view.
      *
      * @official
@@ -19,11 +47,32 @@ declare module 'obsidian' {
     name: string;
 
     /**
+     * The shown properties, in order. Unset for the default ones.
+     *
+     * @unofficial
+     */
+    order?: BasesPropertyId[];
+
+    /**
      * The Bases query this view belongs to.
      *
      * @unofficial
      */
     query: unknown;
+
+    /**
+     * The properties the results are sorted by.
+     *
+     * @unofficial
+     */
+    sort?: BasesSortConfig[];
+
+    /**
+     * The key of the summary of each summarized property.
+     *
+     * @unofficial
+     */
+    summaries?: Record<BasesPropertyId, string>;
 
     /**
      * The view type identifier (e.g. `'table'`).

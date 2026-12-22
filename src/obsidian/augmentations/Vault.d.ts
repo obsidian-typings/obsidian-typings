@@ -862,5 +862,14 @@ declare module 'obsidian' {
      * @since 0.9.7
      */
     function recurseChildren__(root: TFolder, cb: (file: TAbstractFile) => unknown): void;
+
+    /**
+     * Check whether a name can be the config folder of a vault: it starts with a dot, is not `.`, and has no character that is not allowed.
+     *
+     * @param configDir - The name of the folder.
+     * @returns Whether the name is valid.
+     * @unofficial
+     */
+    function validateConfigDir(configDir: string): boolean;
   }
 }

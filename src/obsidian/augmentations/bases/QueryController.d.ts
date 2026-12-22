@@ -1,7 +1,9 @@
 import type { getQueryControllerConstructor } from '../../implementations/constructors/augmentations/bases/getQueryControllerConstructor.d.ts';
 import type { BasesContext } from '../../internals/internal-plugins/bases/BasesContext.d.ts';
+import type { BasesDisplayMenu } from '../../internals/internal-plugins/bases/BasesDisplayMenu.d.ts';
 import type { BasesFilter } from '../../internals/internal-plugins/bases/BasesFilter.d.ts';
 import type { BasesFilterMenu } from '../../internals/internal-plugins/bases/BasesFilterMenu.d.ts';
+import type { BasesGroupMenu } from '../../internals/internal-plugins/bases/BasesGroupMenu.d.ts';
 import type { BasesGroupSummary } from '../../internals/internal-plugins/bases/BasesGroupSummary.d.ts';
 import type { BasesMockContext } from '../../internals/internal-plugins/bases/BasesMockContext.d.ts';
 import type { BasesNewItemMenu } from '../../internals/internal-plugins/bases/BasesNewItemMenu.d.ts';
@@ -47,6 +49,13 @@ declare module 'obsidian' {
     currentFile: null | TFile;
 
     /**
+     * The display menu.
+     *
+     * @unofficial
+     */
+    displayMenu: BasesDisplayMenu;
+
+    /**
      * The category of the currently displayed error (e.g. `'query'` or `'view'`), or `null` if none.
      *
      * @unofficial
@@ -80,6 +89,20 @@ declare module 'obsidian' {
      * @unofficial
      */
     filterMenu: BasesFilterMenu;
+
+    /**
+     * The ids of the collapsed groups, keyed by view name, or `null` until {@link QueryController.getGroupFolds} loads them.
+     *
+     * @unofficial
+     */
+    groupFolds: null | Record<string, Set<string>>;
+
+    /**
+     * The group menu.
+     *
+     * @unofficial
+     */
+    groupMenu: BasesGroupMenu;
 
     /**
      * Whether the initial scan of the query results is in progress.

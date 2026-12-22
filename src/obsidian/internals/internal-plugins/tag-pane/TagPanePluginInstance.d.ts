@@ -24,4 +24,9 @@ export interface TagPanePluginInstance extends InternalPluginInstance<TagPanePlu
    * Reference to the tag pane plugin registration.
    */
   plugin: TagPanePlugin;
+
+  /**
+   * Opens the tags view in the sidebar if it is not there, without revealing it: the right sidebar on desktop, the left one on mobile.
+   */
+  initLeaf(): void;
 }

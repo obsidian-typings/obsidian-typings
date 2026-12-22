@@ -1,6 +1,5 @@
 import type { ViewType } from '../../implementations/constants/ViewType.d.ts';
 import type { getMarkdownViewConstructor } from '../../implementations/constructors/augmentations/views/getMarkdownViewConstructor.d.ts';
-import type { FocusMetadataOptions } from '../../internals/FocusMetadataOptions.d.ts';
 import type { BacklinkComponent } from '../../internals/internal-plugins/backlink/BacklinkComponent.d.ts';
 import type { LiteralStringUnion } from '../../internals/LiteralStringUnion.d.ts';
 import type { MarkdownViewEphemeralState } from '../../internals/MarkdownViewEphemeralState.d.ts';
@@ -58,6 +57,13 @@ declare module 'obsidian' {
      * @official
      */
     hoverPopover: HoverPopover | null;
+
+    /**
+     * The scope the view is created with, which {@link MarkdownView.replaceScope} restores.
+     *
+     * @unofficial
+     */
+    initialScope: Scope;
 
     /**
      * Editable title element of the view.
@@ -148,14 +154,6 @@ declare module 'obsidian' {
     clear(): void;
 
     /**
-     * Collapse the properties editor.
-     *
-     * @param collapse - Whether to collapse the properties.
-     * @unofficial
-     */
-    collapseProperties(collapse: boolean): void;
-
-    /**
      * Constructor.
      *
      * To get the constructor instance, use {@link getMarkdownViewConstructor} from `obsidian-typings/implementations`.
@@ -166,15 +164,6 @@ declare module 'obsidian' {
      * @deprecated - Added only for typing purposes.
      */
     constructor2__?(leaf: WorkspaceLeaf): this;
-
-    /**
-     * Edit the focused property in the metadata editor.
-     *
-     * @param _unused - Unused parameter.
-     * @remark Parameter is not used.
-     * @unofficial
-     */
-    editProperty(_unused: undefined): void;
 
     /**
      * The associated file.
@@ -202,14 +191,6 @@ declare module 'obsidian' {
      * @unofficial
      */
     focusBeforeMetadata(): void;
-
-    /**
-     * Focus on the metadata editor given property information.
-     *
-     * @param focus - Options for which property to focus.
-     * @unofficial
-     */
-    focusMetadata(focus?: FocusMetadataOptions): void;
 
     /**
      * Gets the ephemeral (non-persistent) state of the editor.
@@ -438,20 +419,6 @@ declare module 'obsidian' {
     setViewData(data: string, clear: boolean): void;
 
     /**
-     * Shift focus to first line of editor.
-     *
-     * @unofficial
-     */
-    shiftFocusAfter(): void;
-
-    /**
-     * Shift focus to inline title.
-     *
-     * @unofficial
-     */
-    shiftFocusBefore(): void;
-
-    /**
      * Show the search modal.
      *
      * @param replace - Whether to perform a search & replace.
@@ -486,13 +453,6 @@ declare module 'obsidian' {
      * @unofficial
      */
     toggleBacklinks(): Promise<void>;
-
-    /**
-     * Toggle collapse status of properties editor if allowed.
-     *
-     * @unofficial
-     */
-    toggleCollapseProperties(): void;
 
     /**
      * Toggle between source and preview mode.
@@ -544,5 +504,14 @@ declare module 'obsidian' {
      * @unofficial
      */
     updateShowBacklinks(): void;
+  }
+
+  namespace MarkdownView {
+    /**
+     * The view type of the Markdown view, `markdown`.
+     *
+     * @unofficial
+     */
+    const VIEW_TYPE: 'markdown';
   }
 }

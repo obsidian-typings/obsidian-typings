@@ -10,11 +10,32 @@ declare module 'obsidian' {
    */
   interface SliderComponent extends ValueComponent<number> {
     /**
+     * The function set by {@link SliderComponent.setDisplayFormat}, or `null`.
+     *
+     * @unofficial
+     */
+    displayFormat: ((value: number) => string) | null;
+
+    /**
+     * Whether the change callback runs while the slider moves, rather than when it is released.
+     *
+     * @unofficial
+     */
+    instant: boolean;
+
+    /**
      * The HTML element that represents the slider.
      *
      * @official
      */
     sliderEl: HTMLInputElement;
+
+    /**
+     * The element showing the value.
+     *
+     * @unofficial
+     */
+    valueEl: HTMLSpanElement;
 
     /**
      * The function that's called after changing the value of the component.

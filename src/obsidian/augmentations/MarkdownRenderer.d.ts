@@ -1,5 +1,7 @@
 import type { getMarkdownRendererConstructor } from '../implementations/constructors/augmentations/getMarkdownRendererConstructor.d.ts';
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
+import type { MarkdownCheckboxToggle } from '../internals/MarkdownCheckboxToggle.d.ts';
+import type { MarkdownPostProcessContext } from '../internals/MarkdownPostProcessContext.d.ts';
 
 export {};
 
@@ -128,6 +130,17 @@ declare module 'obsidian' {
 
   namespace MarkdownRenderer {
     /**
+     * Runs the post processors over a rendered element: the `query` code blocks, every registered post processor, then the embeds not loaded yet.
+     *
+     * @param app - The app.
+     * @param context - The context; the promises the post processors return are pushed into its `promises`.
+     * @returns The context.
+     *
+     * @unofficial
+     */
+    function postProcess(app: App, context: MarkdownPostProcessContext): MarkdownPostProcessContext;
+
+    /**
      * Renders Markdown string to an HTML element.
      *
      * @param app - A reference to the app object.
@@ -178,5 +191,16 @@ declare module 'obsidian' {
       sourcePath: string,
       component: Component
     ): Promise<void>;
+
+    /**
+     * Toggles the checkbox of the task on a line of markdown.
+     *
+     * @param text - The markdown.
+     * @param line - The 0-based line of the task.
+     * @returns The toggled markdown, or `null` when the line has no checkbox.
+     *
+     * @unofficial
+     */
+    function toggleCheckbox(text: string, line: number): MarkdownCheckboxToggle | null;
   }
 }
