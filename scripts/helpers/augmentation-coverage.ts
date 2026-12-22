@@ -79,7 +79,7 @@ function getStatementExportNames(statement: Statement): string[] {
   }
 
   if (isVariableStatement(statement)) {
-    return statement.declarationList.declarations.flatMap((declaration) => isIdentifier(declaration.name) ? [declaration.name.text] : []);
+    return statement.declarationList.declarations.flatMap((declaration) => isIdentifier(declaration.name) ? declaration.name.text : []);
   }
 
   if (
