@@ -1,8 +1,11 @@
-import type { App } from 'obsidian';
+import type {
+  App,
+  SearchComponent
+} from 'obsidian';
 
 import type { PublishFileDiff } from './PublishFileDiff.d.ts';
 import type { PublishFileListSection } from './PublishFileListSection.d.ts';
-import type { PublishModal } from './PublishModal.d.ts';
+import type { PublishSection } from './PublishSection.d.ts';
 
 /**
  * The review step of the Publish changes dialog, listing the changes to publish.
@@ -10,15 +13,18 @@ import type { PublishModal } from './PublishModal.d.ts';
  * @public
  * @unofficial
  */
-export interface PublishReviewChangesSection {
+export interface PublishReviewChangesSection extends PublishSection {
   /** Reference to the app. */
   app: App;
 
-  /** The section's root element. */
-  el: HTMLElement;
+  /** The link to the current site. */
+  currentlyPublishedToSiteNameEl: HTMLAnchorElement;
 
-  /** The dialog the section belongs to. */
-  parentModal: PublishModal;
+  /** The filter of the file lists. */
+  filterComponent: SearchComponent;
+
+  /** The message shown when there are no changes. */
+  noChangesEl: HTMLParagraphElement;
 
   /** Every listed change, keyed by vault path. */
   pathToDiffMap: Record<string, PublishFileDiff>;
@@ -32,8 +38,21 @@ export interface PublishReviewChangesSection {
   /** The list of files already published unchanged. */
   sectionUnchanged: PublishFileListSection;
 
-  /** Hide the section. */
-  hide(): void;
+  /** The button that opens the included and excluded folders. */
+  siteFiltersEl: HTMLSpanElement;
+
+  /** The button that opens the site options. */
+  siteOptionsEl: HTMLSpanElement;
+
+  /** The dialog title while the section is open. */
+  title: string;
+
+  /**
+   * Show the current site and link to it.
+   *
+   * @param slug - The slug of the site.
+   */
+  setCurrentSiteName(slug: string): void;
 
   /**
    * Scan for changes, refill the file lists and show the section.
@@ -41,4 +60,11 @@ export interface PublishReviewChangesSection {
    * @returns A promise that resolves when the lists are filled.
    */
   show(): Promise<void>;
+
+  /**
+   * Publish the selected changes, or show a notice when none is selected.
+   *
+   * @returns A promise that resolves when the upload step is opened.
+   */
+  uploadChanges(): Promise<void>;
 }
