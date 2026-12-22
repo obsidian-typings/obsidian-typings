@@ -173,4 +173,17 @@ declare module 'obsidian' {
      */
     updateTabDisplay(): void;
   }
+
+  namespace WorkspaceTabs {
+    /**
+     * Creates a tab group holding one item.
+     *
+     * @param workspace - The workspace.
+     * @param child - The item.
+     * @returns The tab group.
+     *
+     * @unofficial
+     */
+    function createFrom(workspace: Workspace, child: WorkspaceItem): WorkspaceTabs;
+  }
 }

@@ -242,4 +242,16 @@ declare module 'obsidian' {
      */
     updateProperty(file: TFile, name: string, value: unknown): Promise<void>;
   }
+
+  namespace BasesView {
+    /**
+     * Gets the id a group's fold state is saved under: the constructor of its key and the key.
+     *
+     * @param group - The group.
+     * @returns The id, or `null` for a group with no key.
+     *
+     * @unofficial
+     */
+    function getGroupId(group: BasesEntryGroup): null | string;
+  }
 }

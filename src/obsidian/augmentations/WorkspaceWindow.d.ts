@@ -10,11 +10,25 @@ declare module 'obsidian' {
    */
   interface WorkspaceWindow extends WorkspaceContainer {
     /**
+     * Function that releases the native window, or `null` once {@link WorkspaceWindow.destroyWindow} has called it.
+     *
+     * @unofficial
+     */
+    childWindowCleanup?: (() => void) | null;
+
+    /**
      * The document object.
      *
      * @official
      */
     doc: Document;
+
+    /**
+     * The last bounds of the window while it was not maximized, minimized or full screen.
+     *
+     * @unofficial
+     */
+    size: Partial<Record<'height' | 'width' | 'x' | 'y', number>>;
 
     /**
      * The window object.

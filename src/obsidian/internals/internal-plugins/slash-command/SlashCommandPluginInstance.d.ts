@@ -1,3 +1,9 @@
+import type {
+  Command,
+  EditorSuggest,
+  FuzzyMatch
+} from 'obsidian';
+
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { SlashCommandPlugin } from './SlashCommandPlugin.d.ts';
 
@@ -12,4 +18,9 @@ export interface SlashCommandPluginInstance extends InternalPluginInstance<Slash
    * Whether this plugin is enabled by default.
    */
   defaultOn: false;
+
+  /**
+   * The editor suggest that offers the commands after a `/`; set when the plugin is initialized.
+   */
+  suggest: EditorSuggest<FuzzyMatch<Command>>;
 }

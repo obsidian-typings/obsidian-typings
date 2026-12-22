@@ -24,6 +24,13 @@ declare module 'obsidian' {
     progressBar: HTMLDivElement;
 
     /**
+     * The value set by {@link ProgressBarComponent.setValue}.
+     *
+     * @unofficial
+     */
+    value?: number;
+
+    /**
      * Constructor.
      *
      * To get the constructor instance, use {@link getProgressBarComponentConstructor} from `obsidian-typings/implementations`.

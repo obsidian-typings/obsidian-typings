@@ -79,6 +79,13 @@ export interface BasesView extends TextFileView {
   saveQuery(query: BasesQuery): void;
 
   /**
+   * Open the search menu.
+   *
+   * @param replace - Whether to replace. It is not used.
+   */
+  showSearch(replace?: boolean): void;
+
+  /**
    * Updates the current file.
    *
    * @param file - The file to update.

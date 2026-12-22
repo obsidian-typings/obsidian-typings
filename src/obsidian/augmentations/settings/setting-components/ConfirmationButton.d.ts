@@ -10,6 +10,13 @@ declare module 'obsidian' {
    */
   interface ConfirmationButton extends ButtonComponent {
     /**
+     * Whether the button gets the focus when the dialog opens.
+     *
+     * @unofficial
+     */
+    isInitialFocus: boolean;
+
+    /**
      * The click handler that is running.
      *
      * @unofficial
@@ -87,5 +94,18 @@ declare module 'obsidian' {
      * @since 1.13.0
      */
     setSecondary(): this;
+  }
+
+  namespace ConfirmationButton {
+    /**
+     * Creates a confirmation button.
+     *
+     * @param containerEl - The element to put the button in.
+     * @param handleClose - Called after a click to close the host modal.
+     * @returns The button.
+     *
+     * @unofficial
+     */
+    function create(containerEl: HTMLElement, handleClose: () => void): ConfirmationButton;
   }
 }

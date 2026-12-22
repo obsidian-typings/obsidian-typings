@@ -14,4 +14,16 @@ export interface RandomNotePluginInstance extends InternalPluginInstance<RandomN
    * Reference to the app.
    */
   app: App;
+
+  /**
+   * The registration of the plugin; `null` before it is initialized.
+   */
+  pluginInstance: null | RandomNotePlugin;
+
+  /**
+   * Opens a random note, in a new tab when the event, or the last event of the app, has the modifier key.
+   *
+   * @param evt - The event that ran the command.
+   */
+  onRandomNote(evt?: KeyboardEvent | MouseEvent): Promise<void>;
 }

@@ -1,6 +1,7 @@
 import type {
   App,
-  TFile
+  TFile,
+  TFolder
 } from 'obsidian';
 
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
@@ -48,6 +49,29 @@ export interface DailyNotesPluginInstance extends InternalPluginInstance<DailyNo
    * @returns The daily note file, or `null`/`undefined`.
    */
   getDailyNote(date?: moment.Moment): Promise<null | TFile | undefined>;
+
+  /**
+   * Gets the path of the daily note of a date, for use before the vault is loaded: it reads the folder from the adapter rather than from the vault.
+   *
+   * @param date - The date; now when omitted.
+   * @returns The path, or an empty string when the format fails or the folder does not exist.
+   */
+  getDailyNotePathBeforeAppLoads(date?: moment.Moment): Promise<string>;
+
+  /**
+   * Gets the content of a new daily note, for use before the vault is loaded: the template read from the adapter, with its variables filled in.
+   *
+   * @param title - The title of the note.
+   * @returns The content, or an empty string when there is no template.
+   */
+  getDailyNoteTemplateBeforeAppLoads(title: string): Promise<string>;
+
+  /**
+   * Gets the folder of the daily notes.
+   *
+   * @returns The folder of the options, `null` when it does not exist, or the vault root when the options name none.
+   */
+  getFolder(): null | TFolder;
 
   /**
    * Get the configured date format string for daily note filenames.

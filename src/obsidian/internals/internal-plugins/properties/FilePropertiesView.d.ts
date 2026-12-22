@@ -4,6 +4,7 @@ import type {
 } from 'obsidian';
 
 import type { ViewType } from '../../../implementations/constants/ViewType.d.ts';
+import type { MetadataEditor } from '../../MetadataEditor.d.ts';
 import type { InfoFileView } from '../../views/InfoFileView.d.ts';
 import type { PropertiesPluginInstance } from './PropertiesPluginInstance.d.ts';
 
@@ -14,10 +15,32 @@ import type { PropertiesPluginInstance } from './PropertiesPluginInstance.d.ts';
  * @unofficial
  */
 export interface FilePropertiesView extends InfoFileView {
+  /** Message displayed when the file cannot have properties. */
+  emptyStateEl: HTMLDivElement;
+
+  /** Parsed properties of the file, or `null` when they are not valid or the file cannot have any. */
+  frontmatter: null | Record<string, unknown>;
+
+  /** Editor of the properties. */
+  metadataEditor: MetadataEditor;
+
   /**
    * The file whose frontmatter the view is currently editing, or `null` when no supported file is loaded.
    */
   modifyingFile: null | TFile;
+
+  /** Owning properties plugin. */
+  plugin: PropertiesPluginInstance;
+
+  /** Frontmatter of the file as a raw string, or `null` when none was read yet. */
+  rawFrontmatter: null | string;
+
+  /**
+   * Whether the view can show properties.
+   *
+   * @returns Always `true`.
+   */
+  canShowProperties(): boolean;
 
   /**
    * Constructor.
@@ -29,12 +52,25 @@ export interface FilePropertiesView extends InfoFileView {
    */
   constructor3__?(leaf: WorkspaceLeaf, propertiesPluginInstance: PropertiesPluginInstance): this;
 
+  /** Move the focus past the properties. The view has nothing after them, so this does nothing. */
+  focusAfterMetadata(): void;
+
+  /** Move the focus before the properties. The view has nothing before them, so this does nothing. */
+  focusBeforeMetadata(): void;
+
   /**
    * Returns the file.
    *
    * @returns The current file.
    */
   getFile(): TFile;
+
+  /**
+   * Get the source id of the links the view shows.
+   *
+   * @returns Always `properties`.
+   */
+  getHoverSource(): string;
 
   /**
    * Get the current view type.
@@ -59,6 +95,9 @@ export interface FilePropertiesView extends InfoFileView {
    */
   onFileChange(file: TFile): Promise<unknown>;
 
+  /** Called when the properties are folded. The view does not save folds, so this does nothing. */
+  onMarkdownFold(): void;
+
   /**
    * Handle a quick preview update for the file.
    *
@@ -82,15 +121,8 @@ export interface FilePropertiesView extends InfoFileView {
    */
   saveFrontmatter(e: unknown): void;
 
-  /**
-   * Move focus to the next property field.
-   */
-  shiftFocusAfter(): void;
-
-  /**
-   * Move focus to the previous property field.
-   */
-  shiftFocusBefore(): void;
+  /** Open the file in source mode, used by the "Show source" button of invalid properties. */
+  showSource(): void;
 
   /**
    * Refresh the file properties view.

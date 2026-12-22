@@ -12,6 +12,27 @@ declare module 'obsidian' {
    */
   interface BasesQueryResult {
     /**
+     * All available properties from the dataset.
+     *
+     * @unofficial
+     */
+    allProperties: BasesPropertyId[];
+
+    /**
+     * Reference to the app instance.
+     *
+     * @unofficial
+     */
+    app: App;
+
+    /**
+     * The configuration of the view the result is for.
+     *
+     * @unofficial
+     */
+    config: BasesViewConfig;
+
+    /**
      * An ungrouped version of the data, with user-configured sort and limit applied.
      * Where appropriate, views should support groupBy by using `groupedData` instead of this value.
      *
@@ -19,6 +40,34 @@ declare module 'obsidian' {
      * @since 1.10.0
      */
     data: BasesEntry[];
+
+    /**
+     * The groups the `groupedData` getter computed. Unset until it is first read.
+     *
+     * @unofficial
+     */
+    groupedDataCache?: BasesEntryGroup[];
+
+    /**
+     * Always empty. Nothing in the app fills or reads it.
+     *
+     * @unofficial
+     */
+    highlights: unknown[];
+
+    /**
+     * The visible properties the `properties` getter computed. Unset until it is first read.
+     *
+     * @unofficial
+     */
+    propertiesCache?: BasesPropertyId[];
+
+    /**
+     * The computed summary values, by entries, property and summary key.
+     *
+     * @unofficial
+     */
+    summaryCache: WeakMap<BasesEntry[], Record<BasesPropertyId, Record<string, Value>>>;
 
     /**
      * Truncates the given entries in place to the configured limit.
@@ -49,7 +98,7 @@ declare module 'obsidian' {
      * @unofficial
      * @deprecated - Added only for typing purposes.
      */
-    constructor__?(app: App, config: BasesViewConfig, allProperties: BasesProperty[], data: BasesEntry[]): this;
+    constructor__?(app: App, config: BasesViewConfig, allProperties: BasesPropertyId[], data: BasesEntry[]): this;
 
     /**
      * Applies a summary function to a single property over a set of entries.

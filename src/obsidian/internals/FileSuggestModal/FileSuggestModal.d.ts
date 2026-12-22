@@ -80,6 +80,14 @@ export interface FileSuggestModal extends SuggestModal<FileSuggestModalSuggestio
   readonly supportsCreate: boolean;
 
   /**
+   * Makes a row draggable as a link to its file, or to its alias or bookmark title.
+   *
+   * @param item - The suggestion; `null` gets nothing.
+   * @param el - The element of the row.
+   */
+  attachRowEvents(item: FileSuggestModalSuggestion | null, el: HTMLElement): void;
+
+  /**
    * Constructor.
    *
    * @param app - The app.

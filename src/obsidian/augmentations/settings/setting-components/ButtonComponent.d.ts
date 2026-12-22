@@ -18,6 +18,13 @@ declare module 'obsidian' {
     buttonEl: HTMLButtonElement;
 
     /**
+     * Whether the last click is still being handled. Further clicks are ignored until it is done.
+     *
+     * @unofficial
+     */
+    isClickRunning: boolean;
+
+    /**
      * The function that's called after clicking the button.
      *
      * @remark Using `ButtonComponent.onClick(callback)` assigns the callback to this method.

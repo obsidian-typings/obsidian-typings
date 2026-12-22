@@ -10,6 +10,41 @@ declare module 'obsidian' {
    */
   interface FileValue extends NotNullValue {
     /**
+     * Result of the first {@link FileValue.getBacklinks} call.
+     *
+     * @unofficial
+     */
+    _cachedBacklinks?: ListValue;
+
+    /**
+     * Result of the first {@link FileValue.getEmbeds} call.
+     *
+     * @unofficial
+     */
+    _cachedEmbeds?: ListValue;
+
+    /**
+     * Result of the first {@link FileValue.getLinks} call.
+     *
+     * @unofficial
+     */
+    _cachedLinks?: ListValue;
+
+    /**
+     * Result of the first {@link FileValue.getProps} call.
+     *
+     * @unofficial
+     */
+    _cachedProps?: ObjectValue;
+
+    /**
+     * Result of the first {@link FileValue.getTags} call.
+     *
+     * @unofficial
+     */
+    _cachedTags?: ListValue;
+
+    /**
      * Reference to the app instance.
      *
      * @unofficial

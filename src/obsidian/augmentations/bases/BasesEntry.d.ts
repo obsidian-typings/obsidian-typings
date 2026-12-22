@@ -1,4 +1,7 @@
 import type { getBasesEntryConstructor } from '../../implementations/constructors/augmentations/bases/getBasesEntryConstructor.d.ts';
+import type { BasesContext } from '../../internals/internal-plugins/bases/BasesContext.d.ts';
+import type { BasesFormulaResults } from '../../internals/internal-plugins/bases/BasesFormulaResults.d.ts';
+import type { BasesFormulasValue } from '../../internals/internal-plugins/bases/BasesFormulasValue.d.ts';
 
 export {};
 
@@ -10,6 +13,20 @@ declare module 'obsidian' {
    */
   interface BasesEntry extends FormulaContext {
     /**
+     * Reference to the app instance.
+     *
+     * @unofficial
+     */
+    app: App;
+
+    /**
+     * The evaluation context of the query.
+     *
+     * @unofficial
+     */
+    ctx: BasesContext;
+
+    /**
      * File.
      *
      * @official
@@ -18,11 +35,32 @@ declare module 'obsidian' {
     file: TFile;
 
     /**
+     * The value of the `formula` identifier for the entry.
+     *
+     * @unofficial
+     */
+    formula: BasesFormulasValue;
+
+    /**
+     * The values of the formulas for the entry.
+     *
+     * @unofficial
+     */
+    formulaResults: BasesFormulaResults;
+
+    /**
      * The file's frontmatter from the metadata cache, or an empty object when the file has none.
      *
      * @unofficial
      */
     frontmatter: FrontMatterCache;
+
+    /**
+     * The value of the `file` identifier for the entry.
+     *
+     * @unofficial
+     */
+    implicit: FileValue;
 
     /**
      * The `note` object, wrapping {@link frontmatter} as an {@link ObjectValue}.
@@ -89,5 +127,14 @@ declare module 'obsidian' {
      * @unofficial
      */
     keys(): string[];
+  }
+
+  namespace BasesEntry {
+    /**
+     * The `file.` properties every entry has, such as `file.name` and `file.mtime`.
+     *
+     * @unofficial
+     */
+    const FILE_PROPERTIES: BasesPropertyId[];
   }
 }

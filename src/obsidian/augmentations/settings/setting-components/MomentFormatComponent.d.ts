@@ -10,6 +10,13 @@ declare module 'obsidian' {
    */
   interface MomentFormatComponent extends TextComponent {
     /**
+     * The format set by {@link MomentFormatComponent.setDefaultFormat}, which the sample uses while the input is empty.
+     *
+     * @unofficial
+     */
+    defaultFormat?: string;
+
+    /**
      * The HTML element that represents the sample value.
      *
      * @official

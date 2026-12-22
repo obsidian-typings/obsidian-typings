@@ -1,8 +1,14 @@
-import type { PaneType } from 'obsidian';
+import type {
+  App,
+  Menu,
+  PaneType
+} from 'obsidian';
 
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { WebviewerDBStore } from './WebviewerDBStore.d.ts';
+import type { WebviewerLocalOptions } from './WebviewerLocalOptions.d.ts';
 import type { WebviewerOpenUrlEventDetail } from './WebviewerOpenUrlEventDetail.d.ts';
+import type { WebviewerOptions } from './WebviewerOptions.d.ts';
 import type { WebviewerPlugin } from './WebviewerPlugin.d.ts';
 
 /**
@@ -12,6 +18,9 @@ import type { WebviewerPlugin } from './WebviewerPlugin.d.ts';
  * @unofficial
  */
 export interface WebviewerPluginInstance extends InternalPluginInstance<WebviewerPlugin> {
+  /** Reference to the app. */
+  app: App;
+
   /**
    * Stored history items and cached fav icons.
    */
@@ -22,10 +31,21 @@ export interface WebviewerPluginInstance extends InternalPluginInstance<Webviewe
    */
   defaultOn: false;
 
+  /** Options that stay on the device. */
+  localOptions: WebviewerLocalOptions;
+
+  /** Options that are saved in the vault configuration. */
+  options: WebviewerOptions;
+
+  /** Reference to the web viewer plugin registration. */
+  plugin: WebviewerPlugin;
+
   /**
-   * URLs that are pending to be added to the ignore list.
+   * Check whether the home page can be opened. On mobile that takes a home page with a valid URL.
+   *
+   * @returns Whether the home page can be opened.
    */
-  pendingIgnoredURLs: string[];
+  canOpenHomepage(): boolean;
 
   /**
    * Build a search engine URL for the given search query.
@@ -43,6 +63,14 @@ export interface WebviewerPluginInstance extends InternalPluginInstance<Webviewe
   handleOpenUrl($event: CustomEvent<WebviewerOpenUrlEventDetail>): void;
 
   /**
+   * Add the menu item that opens a link in the web viewer.
+   *
+   * @param menu - The menu.
+   * @param url - The URL of the link.
+   */
+  onUrlMenu(menu: Menu, url: string): void;
+
+  /**
    * Open a URL in the web viewer.
    *
    * @param url - The URL to open.
@@ -51,12 +79,15 @@ export interface WebviewerPluginInstance extends InternalPluginInstance<Webviewe
    */
   openUrl(url: string, newLeaf?: boolean | PaneType, active?: boolean): void;
 
+  /** Save {@link WebviewerPluginInstance.localOptions}. */
+  saveLocalOptions(): void;
+
   /**
-   * Open a URL in the system default browser.
+   * Save {@link WebviewerPluginInstance.options}.
    *
-   * @param url - The URL to open externally.
+   * @returns A promise that resolves when they are saved.
    */
-  openUrlExternally(url: string): void;
+  saveOptions(): Promise<void>;
 
   /**
    * Update the current browsing session state.

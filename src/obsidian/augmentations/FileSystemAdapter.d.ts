@@ -520,6 +520,16 @@ declare module 'obsidian' {
 
   namespace FileSystemAdapter {
     /**
+     * Checks synchronously whether a path exists, through Node's `fs`.
+     *
+     * @param path - The full path.
+     * @returns Whether the path exists; `false` where Node's `fs` is not available.
+     *
+     * @unofficial
+     */
+    function existsSync(path: string): boolean;
+
+    /**
      * Create a new directory.
      *
      * @param path - The absolute path to create the directory at.

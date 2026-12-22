@@ -2,6 +2,7 @@ import type { getMarkdownPreviewRendererConstructor } from '../implementations/c
 import type { CodeBlockPostProcessorHandler } from '../internals/CodeBlockPostProcessorHandler.d.ts';
 import type { DomEventsHandlers } from '../internals/DomEventsHandlers.d.ts';
 import type { FoldInfo } from '../internals/FoldInfo.d.ts';
+import type { MarkdownPreviewRecycler } from '../internals/MarkdownPreviewRecycler.d.ts';
 
 export {};
 
@@ -457,6 +458,32 @@ declare module 'obsidian' {
      * @unofficial
      */
     const codeBlockPostProcessors: Record<string, CodeBlockPostProcessorHandler>;
+
+    /**
+     * The registered post processors, sorted by their `sortOrder`.
+     *
+     * @unofficial
+     */
+    const postProcessors: MarkdownPostProcessor[];
+
+    /**
+     * The registered recyclers. After a section renders, each one may swap an element of it for an element of a recycled section, such as an already rendered Mermaid diagram.
+     *
+     * @unofficial
+     */
+    const recyclers: MarkdownPreviewRecycler[];
+
+    /**
+     * Checks whether an element belongs to a container rather than to a nested preview or Bases view inside it.
+     *
+     * @param el - The element.
+     * @param containerEl - The container.
+     * @param fallback - Decides for an element whose ancestors end before the container is reached.
+     * @returns Whether the element belongs to the container.
+     *
+     * @unofficial
+     */
+    function belongsToMe(el: HTMLElement | null, containerEl: HTMLElement, fallback?: (el: HTMLElement) => boolean): boolean;
     /**
      * Create a code block post processor.
      *
@@ -515,6 +542,15 @@ declare module 'obsidian' {
     function registerPostProcessor__(postProcessor: MarkdownPostProcessor, sortOrder?: number): void;
 
     /**
+     * Registers a recycler.
+     *
+     * @param recycler - The recycler.
+     *
+     * @unofficial
+     */
+    function registerRecycler(recycler: MarkdownPreviewRecycler): void;
+
+    /**
      * Remove the code block post processor currently registered with the given language.
      *
      * @param language - The language to unregister the post processor for.
@@ -534,5 +570,14 @@ declare module 'obsidian' {
      * @since 0.9.7
      */
     function unregisterPostProcessor__(postProcessor: MarkdownPostProcessor): void;
+
+    /**
+     * Unregisters a recycler.
+     *
+     * @param recycler - The recycler.
+     *
+     * @unofficial
+     */
+    function unregisterRecycler(recycler: MarkdownPreviewRecycler): void;
   }
 }
