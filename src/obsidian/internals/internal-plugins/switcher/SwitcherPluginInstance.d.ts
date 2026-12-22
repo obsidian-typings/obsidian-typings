@@ -1,13 +1,11 @@
 import type {
   App,
-  Modal,
-  TFile
+  Modal
 } from 'obsidian';
 
 import type { ExtractConstructor } from '../../constructors/ExtractConstructor.d.ts';
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { QuickSwitcherModal } from './QuickSwitcherModal.d.ts';
-import type { QuickSwitcherState } from './QuickSwitcherState.d.ts';
 import type { SwitcherPlugin } from './SwitcherPlugin.d.ts';
 import type { SwitcherPluginOptions } from './SwitcherPluginOptions.d.ts';
 
@@ -63,15 +61,6 @@ export interface SwitcherPluginInstance extends InternalPluginInstance<SwitcherP
   onOpen(): Promise<void>;
 
   /**
-   * Open a modal that searches the actions of the menu of a file.
-   *
-   * @param file - The file.
-   * @param backState - The state the quick switcher is restored to when going back, or `null` for no back button.
-   * @returns Whether the menu had actions.
-   */
-  searchFileMenu(file: TFile, backState: null | QuickSwitcherState): boolean;
-
-  /**
    * Close the open modal, and open another.
    *
    * @param modal - The modal.
@@ -81,7 +70,7 @@ export interface SwitcherPluginInstance extends InternalPluginInstance<SwitcherP
   /**
    * Open the quick switcher.
    *
-   * @param state - The state to restore, or `null`.
+   * @returns The modal.
    */
-  showFiles(state: null | QuickSwitcherState): void;
+  showFiles(): QuickSwitcherModal;
 }

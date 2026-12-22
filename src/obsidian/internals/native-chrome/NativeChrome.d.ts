@@ -9,6 +9,7 @@ import type { NativeChromeNotices } from './NativeChromeNotices.d.ts';
 import type { NativeChromeSearchField } from './NativeChromeSearchField.d.ts';
 import type { NativeSuggestionAnchor } from './NativeSuggestionAnchor.d.ts';
 import type { NativeSuggestionOwner } from './NativeSuggestionOwner.d.ts';
+import type { NativeTabZoom } from './NativeTabZoom.d.ts';
 
 /**
  * The native toolbars, menus and alerts of the mobile apps.
@@ -28,6 +29,9 @@ export interface NativeChrome {
 
   /** Whether the native command list is open. */
   isCommandListOpen: boolean;
+
+  /** Whether an overlay other than a menu covers the page. */
+  isPageCovered: boolean;
 
   /** Whether the keyboard is shown. */
   keyboardUp: boolean;
@@ -56,12 +60,15 @@ export interface NativeChrome {
   /** The owner of the native suggestion list. */
   suggestionOwner: NativeSuggestionOwner | null;
 
+  /** The native animation of the tab switcher, or `null` outside the Android app. */
+  tabZoom: NativeTabZoom | null;
+
   /**
-   * Check whether a native alert can be shown.
+   * Check whether a native notice can be shown.
    *
    * @returns Whether it can.
    */
-  canShowAlert(): boolean;
+  canShowNotice(): boolean;
 
   /**
    * Choose a suggestion.

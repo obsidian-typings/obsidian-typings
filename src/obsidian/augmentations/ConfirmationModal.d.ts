@@ -69,11 +69,11 @@ declare module 'obsidian' {
     nativeError: null | string;
 
     /**
-     * The input the native alert shows as its field.
+     * The inputs the native alert shows as its fields.
      *
      * @unofficial
      */
-    nativeInputEl: HTMLInputElement | null;
+    nativeInputEls: HTMLInputElement[];
 
     /**
      * Add a button to the modal's button row.
@@ -158,14 +158,15 @@ declare module 'obsidian' {
      * Run the action picked in the native alert.
      *
      * @param button - The button, or `undefined` when the alert was dismissed.
-     * @param value - The value of the field.
+     * @param inputEls - The inputs the alert showed as its fields.
+     * @param values - The values of the fields, in the order of `inputEls`.
      * @returns A promise that resolves when the action has finished.
      * @unofficial
      */
-    pickNativeAction(button: ConfirmationButton | undefined, value: null | string): Promise<void>;
+    pickNativeAction(button: ConfirmationButton | undefined, inputEls: HTMLInputElement[], values: string[]): Promise<void>;
 
     /**
-     * Show an error for the input, in the native alert or under the input.
+     * Show an error for the first shown input, in the native alert or under the input.
      *
      * @param error - The error.
      * @param classes - The classes of the error. Defaults to `['mod-error']`.
@@ -176,9 +177,10 @@ declare module 'obsidian' {
     /**
      * Show the native alert.
      *
+     * @param progressText - A progress text. The alert then has no fields, and only its cancel button is enabled.
      * @unofficial
      */
-    showNativeAlert(): void;
+    showNativeAlert(progressText?: string): void;
 
     /**
      * Show a progress text in the native alert, if it is used and not shown yet.

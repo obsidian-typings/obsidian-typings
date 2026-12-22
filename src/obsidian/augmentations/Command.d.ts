@@ -6,6 +6,13 @@ declare module 'obsidian' {
    */
   interface Command {
     /**
+     * Other names the command is found by.
+     *
+     * @unofficial
+     */
+    aliases?: string[];
+
+    /**
      * Whether the editor command can be executed when the note is in preview mode.
      *
      * @remarks `Editor command` is the command with defined {@link editorCallback}/{@link editorCheckCallback}.
@@ -20,6 +27,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     allowProperties?: boolean;
+
+    /**
+     * English name of the command, which it is also found by.
+     *
+     * @unofficial
+     */
+    englishName?: string;
 
     /**
      * Sets the default hotkey. It is recommended for plugins to avoid setting default hotkeys if possible,
@@ -204,5 +218,15 @@ declare module 'obsidian' {
       editor: Editor,
       ctx: MarkdownFileInfo | MarkdownView
     ): boolean | void;
+
+    /**
+     * Check whether the command is on for the selection, to show its button as active.
+     *
+     * @param editor - The editor.
+     * @param ctx - The view or file info of the editor.
+     * @returns Whether it is on.
+     * @unofficial
+     */
+    editorIsActive?(editor: Editor, ctx: MarkdownFileInfo | MarkdownView): boolean;
   }
 }

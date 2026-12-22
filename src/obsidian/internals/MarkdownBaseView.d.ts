@@ -1,4 +1,7 @@
-import type { Extension } from '@codemirror/state';
+import type {
+  EditorState,
+  Extension
+} from '@codemirror/state';
 import type {
   EditorView,
   ViewUpdate
@@ -55,6 +58,9 @@ export interface MarkdownBaseView extends Component {
    * Container element of the editor view.
    */
   containerEl: HTMLElement;
+
+  /** The selection the context menu was opened for, or `null`. */
+  contextMenuSelection: EditorState['selection'] | null;
 
   /**
    * Popup element for internal link.

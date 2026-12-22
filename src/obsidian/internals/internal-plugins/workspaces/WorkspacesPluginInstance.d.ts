@@ -1,5 +1,6 @@
 import type { App } from 'obsidian';
 
+import type { SavedViewStateVisitor } from '../../workspace/SavedViewStateVisitor.d.ts';
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { WorkspacesPlugin } from './WorkspacesPlugin.d.ts';
 
@@ -112,4 +113,11 @@ export interface WorkspacesPluginInstance extends InternalPluginInstance<Workspa
    * @param name - The name of the workspace to make active.
    */
   setActiveWorkspace(name: string): void;
+
+  /**
+   * Run a callback on the view state of every tab in the saved workspaces, and persist the plugin data if any changed.
+   *
+   * @param visit - The callback. Returns whether it changed the state.
+   */
+  updateSavedViews(visit: SavedViewStateVisitor): void;
 }

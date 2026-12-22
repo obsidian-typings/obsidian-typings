@@ -16,6 +16,7 @@ import type { CellPosition } from './CellPosition.d.ts';
 import type { ChildWidgetType } from './ChildWidgetType.d.ts';
 import type { CursorPlacement } from './CursorPlacement.d.ts';
 import type { MarkdownBaseView } from './MarkdownBaseView.d.ts';
+import type { PastedTable } from './table-paste/PastedTable.d.ts';
 import type { TableAlignment } from './TableAlignment.d.ts';
 import type { TableCell } from './TableCell.d.ts';
 import type { TableCellChange } from './TableCellChange.d.ts';
@@ -182,8 +183,9 @@ export interface TableEditor extends ChildWidgetType {
    *
    * @param $event - The clipboard event.
    * @param cut - Whether to cut (remove) the selected content.
+   * @returns Whether it was copied. It is not when no cells are selected.
    */
-  copySelection($event: ClipboardEvent, cut: boolean): void;
+  copySelection($event: ClipboardEvent, cut: boolean): boolean;
 
   /**
    * Add a row or column drag handle to a cell.
@@ -398,8 +400,20 @@ export interface TableEditor extends ChildWidgetType {
    * Paste clipboard content into the current cell selection.
    *
    * @param $event - The clipboard event.
+   * @returns Whether the paste was handled.
    */
-  pasteSelection($event: ClipboardEvent): void;
+  pasteSelection($event: ClipboardEvent): boolean;
+
+  /**
+   * Paste the Markdown of a dropped or pasted file once it is saved. Does nothing if the document changed meanwhile.
+   *
+   * @param markdown - The Markdown.
+   * @param isConverted - Whether the Markdown was converted from HTML.
+   * @param isSplitByLine - Whether each line of plain text is a row.
+   * @param position - The row and the column to paste at.
+   * @param bounds - The bounds of the cell selection, or `null`.
+   */
+  pasteWhenSaved(markdown: Promise<null | string>, isConverted: boolean, isSplitByLine: boolean, position: Pick<TableCell, 'col' | 'row'>, bounds: null | TableSelectionBounds): Promise<void>;
 
   /**
    * Place the cursor on the line before or after the table, inserting one if needed.
@@ -422,6 +436,16 @@ export interface TableEditor extends ChildWidgetType {
    * @param cell - The cell to post-process.
    */
   postProcess(cell: TableCell): void;
+
+  /**
+   * Read a table from pasted Markdown.
+   *
+   * @param markdown - The Markdown.
+   * @param isConverted - Whether it was converted from HTML.
+   * @param isSplitByLine - Whether each line of plain text is a row.
+   * @returns The table, or `null` when there is nothing to paste.
+   */
+  readPastedMarkdown(markdown: string, isConverted: boolean, isSplitByLine: boolean): null | PastedTable;
 
   /**
    * Rebuild the table document from the current cell contents and re-render it.
@@ -594,4 +618,24 @@ export interface TableEditor extends ChildWidgetType {
    * @returns The clamped bounds.
    */
   validateSelectionBounds(bounds: TableSelectionBounds): TableSelectionBounds;
+
+  /**
+   * Write a pasted table into the cells, adding rows and columns as needed.
+   *
+   * @param table - The pasted table.
+   * @param position - The row and the column to paste at.
+   * @param bounds - The bounds of the cell selection, or `null`.
+   */
+  writeGrid(table: PastedTable, position: Pick<TableCell, 'col' | 'row'>, bounds: null | TableSelectionBounds): void;
+
+  /**
+   * Write a pasted table into the cells, or one pasted Markdown cell into the cell editor.
+   *
+   * @param table - The pasted table.
+   * @param position - The row and the column to paste at.
+   * @param bounds - The bounds of the cell selection, or `null`.
+   * @param view - The view of the open cell editor, or `null`.
+   * @returns Whether anything was written.
+   */
+  writePasted(table: PastedTable, position: Pick<TableCell, 'col' | 'row'>, bounds: null | TableSelectionBounds, view: EditorView | null): boolean;
 }

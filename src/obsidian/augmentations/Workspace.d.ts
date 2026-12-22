@@ -22,6 +22,8 @@ import type { StateHistory } from '../internals/StateHistory.d.ts';
 import type { TypedWorkspaceLeaf } from '../internals/TypedWorkspaceLeaf.d.ts';
 import type { ViewTypeType } from '../internals/views/ViewTypeType.d.ts';
 import type { ViewTypeViewMapping } from '../internals/views/ViewTypeViewMapping.d.ts';
+import type { SavedViewStateCallback } from '../internals/workspace/SavedViewStateCallback.d.ts';
+import type { SavedViewStateVisitor } from '../internals/workspace/SavedViewStateVisitor.d.ts';
 import type { SerializedWorkspace } from '../internals/workspace/SerializedWorkspace.d.ts';
 import type { SetActiveLeafParams } from '../internals/workspace/SetActiveLeafParams.d.ts';
 import type { WorkspaceHoverLinkSourcesRecord } from '../internals/workspace/WorkspaceHoverLinkSourcesRecord.d.ts';
@@ -82,13 +84,6 @@ declare module 'obsidian' {
      * @unofficial
      */
     app: App;
-
-    /**
-     * Backlink in document plugin instance, if enabled.
-     *
-     * @unofficial
-     */
-    backlinkInDocument?: unknown;
 
     /**
      * The container element of the workspace.
@@ -830,6 +825,15 @@ declare module 'obsidian' {
     iterateRootLeaves(callback: (leaf: WorkspaceLeaf) => unknown): void;
 
     /**
+     * Run a callback on the view states that no loaded view holds: those of deferred views, of the history of each tab and of the closed tabs. Then triggers `view-state-invalidate`, so that others can pass theirs.
+     *
+     * @param type - The view type, or `null` for all.
+     * @param callback - The callback.
+     * @unofficial
+     */
+    iterateSavedViewStates(type: null | string, callback: SavedViewStateCallback): void;
+
+    /**
      * Iterate the tabs of a split till meeting a condition.
      *
      * @param tabs - The split(s) to iterate.
@@ -877,6 +881,17 @@ declare module 'obsidian' {
      * @since 0.10.9
      */
     on(name: 'active-leaf-change', callback: (leaf: null | WorkspaceLeaf) => unknown, ctx?: unknown): EventRef;
+
+    /**
+     * Triggered when the setting that shows the backlinks in the document may have changed: it was toggled, or the backlinks plugin was enabled or disabled.
+     *
+     * @param name - Should be `'backlink:in-document-change'`.
+     * @param callback - The callback function.
+     * @param ctx - The context passed as `this` to the `callback` function.
+     * @returns The event reference.
+     * @unofficial
+     */
+    on(name: 'backlink:in-document-change', callback: () => unknown, ctx?: unknown): EventRef;
 
     /**
      * Triggers when the context menu of a bookmark is opened in the Bookmarks view.
@@ -1369,6 +1384,17 @@ declare module 'obsidian' {
     on(name: 'url-menu', callback: (menu: Menu, url: string) => unknown, ctx?: unknown): EventRef;
 
     /**
+     * Triggered at the end of {@link Workspace.iterateSavedViewStates}, to reach the view states that others keep.
+     *
+     * @param name - Should be `'view-state-invalidate'`.
+     * @param callback - The callback function.
+     * @param ctx - The context passed as `this` to the `callback` function.
+     * @returns The event reference.
+     * @unofficial
+     */
+    on(name: 'view-state-invalidate', callback: (visit: SavedViewStateVisitor) => unknown, ctx?: unknown): EventRef;
+
+    /**
      * Triggered when a popout window is closed.
      *
      * @param name - Should be `'window-close'`.
@@ -1618,6 +1644,14 @@ declare module 'obsidian' {
      * @since 1.7.2
      */
     revealLeaf(leaf: WorkspaceLeaf): Promise<void>;
+
+    /**
+     * Save the active editor and every text file view with unsaved changes.
+     *
+     * @returns The promises of the saves.
+     * @unofficial
+     */
+    saveAll(): Promise<void>[];
 
     /**
      * Save workspace layout to disk.

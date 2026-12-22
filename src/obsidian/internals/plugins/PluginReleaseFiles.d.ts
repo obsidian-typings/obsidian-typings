@@ -6,11 +6,11 @@
  */
 export interface PluginReleaseFiles {
   /** Contents of `main.js`. */
-  main: string;
+  main: ArrayBuffer;
 
   /** Contents of `manifest.json`. */
-  manifest: string;
+  manifest: ArrayBuffer;
 
   /** Contents of `styles.css`, or `null` when the release has none. */
-  styles: null | string;
+  styles: ArrayBuffer | null;
 }

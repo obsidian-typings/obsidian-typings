@@ -13,6 +13,9 @@ export interface InternalPluginInstance<InternalPlugin> {
    */
   description: string;
 
+  /** English display name of this plugin, whatever the language of the app. */
+  englishName: string;
+
   /**
    * Unique identifier for this plugin.
    */

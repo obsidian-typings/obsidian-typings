@@ -189,6 +189,9 @@ export interface SearchView extends ItemView {
    */
   setSortOrder(sortOrder: unknown): void;
 
+  /** Focus the search input and select its text. */
+  showSearch(): void;
+
   /**
    * Starts the search and renders the results.
    */

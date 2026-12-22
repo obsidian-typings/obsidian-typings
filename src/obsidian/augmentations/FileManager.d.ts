@@ -191,6 +191,15 @@ declare module 'obsidian' {
     downloadAttachmentsForNote(file: TFile): Promise<void>;
 
     /**
+     * Copy a file next to itself, and open the copy in a new tab to rename it. Prompts for the name when no view opens the extension.
+     *
+     * @param file - The file.
+     * @returns A promise that resolves when the copy is open or renamed.
+     * @unofficial
+     */
+    duplicateFile(file: TFile): Promise<void>;
+
+    /**
      * Forget a new note.
      *
      * @param path - The path of the note.

@@ -114,6 +114,13 @@ export interface BacklinkPluginInstance extends InternalPluginInstance<BacklinkP
   openBacklinksForActiveFile(skipSplit: boolean): boolean | undefined;
 
   /**
+   * Set whether backlinks are shown in the document, and trigger `backlink:in-document-change` if that changes.
+   *
+   * @param isShown - Whether they are shown.
+   */
+  setBacklinkInDocument(isShown: boolean): void;
+
+  /**
    * Toggle the inline backlinks display within the document view.
    *
    * @param skip - Whether to skip the toggle action.

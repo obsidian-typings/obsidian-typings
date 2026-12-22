@@ -56,6 +56,9 @@ export interface HotkeyManager {
    */
   onConfigFileChange: Debouncer<[], Promise<void>>;
 
+  /** Whether a command started by a hotkey is running. */
+  runningHotkey: boolean;
+
   /**
    * Add a hotkey to the default hotkeys.
    *
@@ -95,6 +98,13 @@ export interface HotkeyManager {
    * @returns The custom hotkeys for the command, or `undefined` if it has none.
    */
   getHotkeys(command: string): Hotkey[] | undefined;
+
+  /**
+   * Check whether a command started by a hotkey is running.
+   *
+   * @returns Whether one is.
+   */
+  isRunningHotkey(): boolean;
 
   /**
    * Load the custom hotkeys from the `hotkeys` config file, replacing the in-memory record when the file holds an

@@ -1,3 +1,4 @@
+import type { ChangeDesc } from '@codemirror/state';
 import type {
   Editor,
   EditorRange
@@ -74,11 +75,24 @@ export interface EditorSearchComponent extends AbstractSearchComponent {
   onAltEnter(e?: KeyboardEvent): void;
 
   /**
+   * Move the current match with a change of the document, and count the matches again.
+   *
+   * @param changes - The change.
+   */
+  onDocChange(changes: ChangeDesc): void;
+
+  /**
    * Replace all search results with specified text if replace mode and replacement element is focused.
    *
    * @param e - The keyboard event that triggered the action.
    */
   onModAltEnter(e?: KeyboardEvent): void;
+
+  /** Search the new note after the editor shows it. */
+  onNoteLoad(): void;
+
+  /** Drop the search cursor before the editor shows another note. */
+  onNoteUnload(): void;
 
   /**
    * Updates search cursor on new input query and highlights search results.
