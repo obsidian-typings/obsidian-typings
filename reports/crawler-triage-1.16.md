@@ -1,0 +1,86 @@
+# Crawler triage for Obsidian 1.16
+
+Run on 2026-12-22. This is a full triage of what the crawler reports, not a difference between two versions. Since [the 1.16.1 pass](crawler-pass-1.16.1.md) the crawler samples by kind, names classes that are held only as constructor values, and compares the static members of each export. So it names many groups it could not name before, and their undeclared members were never triaged.
+
+## Method
+
+Each harvest came from a live, isolated Obsidian of that version. The findings were then read in the formatted `obsidian.asar/app.js` of the `obsidian-versions` tags:
+
+| Harvest | Typings branch | `app.js` tag and blob |
+| --- | --- | --- |
+| 1.16.1 | `release/obsidian-catalyst/1.16.2` | `catalyst/1.16.2`, `7a42a55682059dcd1c87e024c0d8be455f799a79` |
+| 1.15.1 | `release/obsidian-public/1.15.1` | `1.15.1`, `8f2855f7021408dee6b0dfcc3a5af0d7cd9d3dd3` |
+
+The 1.16.1 harvest was used on the 1.16.2 branch on purpose, so that the change from 1.16.1 to 1.16.2 stays the subject of its own pass. Each member was checked in the 1.16.2 source before it was declared.
+
+## Result
+
+The 1.16.1 harvest reported 69 declared types before the changes and 18 after them. The 1.15.1 harvest reported 64 before and the same 18 after. They are explained under [Findings left as they are](#findings-left-as-they-are).
+
+## Corrected
+
+1. `SettingTab.setting` and the constructor parameter are `AppSetting`, not the `Setting` row class. The wrong type made the crawler report about 120 `AppSetting` members as missing from `Setting`.
+2. `CodeMirrorEditor.resizeImage` takes `'grow'` or `'shrink'` and a number of steps. It was declared with a numeric delta.
+3. The `allProperties` constructor parameter of `BasesQueryResult` is a list of property ids.
+
+## Members removed (breaking)
+
+None of these exists on its class in either version.
+
+| Type | Members |
+| --- | --- |
+| `MarkdownView` | `collapseProperties`, `editProperty`, `focusMetadata`, `shiftFocusAfter`, `shiftFocusBefore`, `toggleCollapseProperties`. Use `focusAfterMetadata` and `focusBeforeMetadata`, or `metadataEditor`. `FocusMetadataOptions` went with them. |
+| `FilePropertiesView` | `shiftFocusAfter`, `shiftFocusBefore`. The class has `focusAfterMetadata` and `focusBeforeMetadata`, which do nothing. |
+| `WebviewerPluginInstance` | `pendingIgnoredURLs`, `openUrlExternally` |
+
+## Statics added
+
+`BasesEntry.FILE_PROPERTIES`, `BasesView.getGroupId`, `ConfirmationButton.create`, `FileSystemAdapter.existsSync`, `MarkdownView.VIEW_TYPE`, `MenuItem.create`, `ObjectValue.fromFrontMatter`, `SuggestModal.closing`, `WorkspaceTabs.createFrom`, `Menu.nativePresenter` and `.useNativeMenu`, `MarkdownRenderer.postProcess` and `.toggleCheckbox`, and these two groups:
+
+1. `Keymap`: `global`, `compileModifiers`, `decompileModifiers`, `getModifiers`, `hasShift`, `init`, `isMatch`, `isModifierKey`
+2. `MarkdownPreviewRenderer`: `postProcessors`, `recyclers`, `belongsToMe`, `registerRecycler`, `unregisterRecycler`
+
+## Members added
+
+| Area | Types |
+| --- | --- |
+| Core plugin instances | bases, daily notes, editor status, file recovery, footnotes, outgoing links, outline, page preview, properties, random note, slash command, slides, tag pane, templates, unique note creator, web viewer, word count |
+| Switcher and native results | `QuickSwitcherModal`, `FileSuggestModal`, `NativeResults` |
+| Views | `MarkdownView` (`initialScope`, `titleHistory`), `TextFileView._pendingSave`, `FilePropertiesView`, `GraphView.showSearch`, `LocalGraphView.renderedFile`, `OutlineView.cachedFile`, the Bases file view's `showSearch` |
+| Bases | `QueryController` (`displayMenu`, `groupFolds`, `groupMenu`), `BasesViewConfig`, `BasesQueryResult`, `BasesEntry` |
+| Settings | `SettingGroup` (`searchContainerEl`, `settings`), `ButtonComponent.isClickRunning`, `SecretComponent`, `SliderComponent` |
+| Editor | `CodeMirrorEditor` (`_handlers`, `cm6Query`, `livePreview`, `virtualSelection`) |
+| Other | `CapacitorAdapterFs.appendBinary` |
+
+The candidate fields, which the crawler sees assigned by a method and never observes, were each confirmed in the source and declared: `AbstractInputSuggest.runnable`, `ConfirmationButton.isInitialFocus`, the five `FileValue._cached*` fields, `HoverPopover.observer`, `Modal.onCloseCallback`, `MomentFormatComponent.defaultFormat`, `ProgressBarComponent.value`, and `WorkspaceWindow.childWindowCleanup` and `.size`.
+
+## Only on catalyst
+
+These do not exist in 1.15.1, so the public branch does not declare them:
+
+1. `Keymap.hasShift`, `Menu.nativePresenter`, `ButtonComponent.isClickRunning`, `ConfirmationButton.pending`, `TextFileView._pendingSave`, `MarkdownView.titleHistory`
+2. `FileSuggestModal.attachRowEvents`, the additions to `QuickSwitcherModal`, and `NativeResults` with its helper types
+3. `BasesPluginInstance.getViewIcon`, `PropertiesPluginInstance.onPropertyMenu` and `.revealProperty`, and the `onLeafMenu` of the linked views
+
+## Only on public
+
+The 1.15.1 harvest found these. They are gone or already declared on catalyst:
+
+1. `onFileMenu` of `OutgoingLinkPluginInstance`, `OutlinePluginInstance` and `PropertiesPluginInstance`, which `onLeafMenu` replaced in 1.16.1
+2. `Vault.validateConfigDir`, a static that 1.16.2 does not have
+3. `NoteComposerPluginInstance.extractSection`, `.getHeadingRange`, `.getPathlessLinkUpdatesForSource` and `.rewriteLinksForDestination`. The stale `getSelectionUnderHeading` was removed, and `HeadingInfo` now holds `startOffset` and `endOffset`.
+
+## Findings left as they are
+
+| Finding | Why |
+| --- | --- |
+| `SyncPluginInstance`, `SyncView`, the four `Publish*` types, the instance fields of `MarkdownPreviewRenderer` | Real, and not declared yet. Each is a class family of its own. |
+| `SettingTab` | False. The members belong to the built-in tabs, which are subclasses. |
+| `EditorSuggest.suggestManager`, `.runnable` | False. They belong to the link and footnote suggests, which are subclasses. |
+| `Events` | False. The group is `Commands`, the bookmarks instance and the metadata type manager, named by the event paths that reach them. |
+| `GrammarValue` | False. The group is the `RegExp` objects of i18next. |
+| `WorkspaceLeaf.setDimension` | False. The leaf inherits it from `WorkspaceItem`. |
+| `DisplayObject`, `Container`, `Application` | The standalone Pixi mirror declares only what Obsidian's graph uses. The `/pixi` subpath gives the full upstream types. |
+| `BasesViewConfig`, `FileValue`, `MarkdownView` fields not observed | They are set only once the option is stored, the getter has run or the backlinks are shown. |
+
+The crawler looks for stale members only on views and module exports. The two removed `WebviewerPluginInstance` members were found by searching `app.js` for every declared name, which catches the types the crawler names by path.
