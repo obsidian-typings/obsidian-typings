@@ -29,6 +29,8 @@ jobs:
       id-token: write
       # Closes the branch's "Publish the first release of ..." issue once its package is on npm.
       issues: write
+      # Reads the merged pull requests, whose authors the changelog thanks.
+      pull-requests: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout pushed branch

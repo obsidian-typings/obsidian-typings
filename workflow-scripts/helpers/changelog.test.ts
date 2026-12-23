@@ -41,6 +41,8 @@ const PREVIOUS_TAG = 'obsidian-public-1.14.4-v1.6.0';
 const HASH_A = 'd3c873f0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
 const HASH_B = '94e36a9ebbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
 
+const CREDIT = { author: 'contributor', number: 154, url: `${REPO}/pull/154` };
+
 const PREVIOUS_RELEASE_RANGE: CommitRange = {
   baseTagName: PREVIOUS_TAG,
   gitRange: `${PREVIOUS_TAG}..HEAD`,
@@ -198,6 +200,37 @@ describe('composeChangelogSection', () => {
       tagName: TAG,
       version: '1.7.0'
     })).toBe(compose([], []));
+  });
+
+  it('ends a landed pull request with its link and thanks to its author', () => {
+    const section = composeChangelogSection({
+      branchName: BRANCH,
+      breakingChanges: [],
+      commitRange: PREVIOUS_RELEASE_RANGE,
+      creditsByCommit: new Map([[HASH_A, [CREDIT]]]),
+      entries: [entry('feat(mathjax): type the options (#154)', HASH_A), entry('fix: a correction', HASH_B)],
+      tagName: TAG,
+      version: '1.7.0'
+    });
+
+    expect(section.split('\n').slice(-2)).toEqual([
+      `${line('feat(mathjax): type the options', HASH_A)} ([#154](${CREDIT.url}), thanks @${CREDIT.author})`,
+      line('fix: a correction', HASH_B)
+    ]);
+  });
+
+  it('credits a breaking line whose own commit is not the landing', () => {
+    const section = composeChangelogSection({
+      branchName: BRANCH,
+      breakingChanges: [entry('feat(mathjax): type the options', HASH_B)],
+      commitRange: PREVIOUS_RELEASE_RANGE,
+      creditsByCommit: new Map([[HASH_A, [CREDIT]]]),
+      entries: [entry('feat(mathjax): type the options', HASH_A)],
+      tagName: TAG,
+      version: '1.7.0'
+    });
+
+    expect(section).toContain(`${line('feat(mathjax): type the options', HASH_B)} ([#154](${CREDIT.url}), thanks @${CREDIT.author})`);
   });
 
   it('names no modelled version for a branch that is not a release branch', () => {
