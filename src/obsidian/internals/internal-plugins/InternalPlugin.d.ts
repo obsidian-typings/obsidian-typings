@@ -5,12 +5,12 @@ import type {
   Debouncer,
   IconName,
   Plugin,
-  PluginSettingTab,
   ViewCreator
 } from 'obsidian';
 
 import type { getInternalPluginConstructor } from '../../implementations/constructors/internals/internal-plugins/getInternalPluginConstructor.d.ts';
 import type { MobileFileInfo } from '../MobileFileInfo.d.ts';
+import type { InternalPluginSettingTab } from '../setting-tabs/InternalPluginSettingTab.d.ts';
 import type { InternalPlugins } from './InternalPlugins.d.ts';
 import type { RibbonItem } from './RibbonItem.d.ts';
 
@@ -78,6 +78,11 @@ export interface InternalPlugin<InternalPluginInstance> extends Component {
   ribbonItems: RibbonItem[];
 
   /**
+   * The setting tab of this plugin, or `null` if none.
+   */
+  settingTab: InternalPluginSettingTab | null;
+
+  /**
    * Status bar element for this plugin, or `null` if none.
    */
   statusBarEl: HTMLDivElement | null;
@@ -92,7 +97,7 @@ export interface InternalPlugin<InternalPluginInstance> extends Component {
    *
    * @param settingTab - The settings tab to add.
    */
-  addSettingTab(settingTab: PluginSettingTab): void;
+  addSettingTab(settingTab: InternalPluginSettingTab): void;
 
   /**
    * Constructor.

@@ -2,7 +2,11 @@ import type { getMarkdownPreviewRendererConstructor } from '../implementations/c
 import type { CodeBlockPostProcessorHandler } from '../internals/CodeBlockPostProcessorHandler.d.ts';
 import type { DomEventsHandlers } from '../internals/DomEventsHandlers.d.ts';
 import type { FoldInfo } from '../internals/FoldInfo.d.ts';
+import type { MarkdownPreviewParseResult } from '../internals/markdown-preview/MarkdownPreviewParseResult.d.ts';
+import type { MarkdownPreviewRendererOwner } from '../internals/markdown-preview/MarkdownPreviewRendererOwner.d.ts';
+import type { RendererSectionHighlightRange } from '../internals/markdown-preview/RendererSectionHighlightRange.d.ts';
 import type { MarkdownPreviewRecycler } from '../internals/MarkdownPreviewRecycler.d.ts';
+import type { RendererSection } from '../internals/RendererSection.d.ts';
 
 export {};
 
@@ -13,6 +17,209 @@ declare module 'obsidian' {
    * @since 0.9.7
    */
   interface MarkdownPreviewRenderer {
+    /**
+     * Whether half a viewport of empty space is left below the content.
+     *
+     * @unofficial
+     */
+    addBottomPadding: boolean;
+
+    /**
+     * The rendered sections whose asynchronous post processors have not finished.
+     *
+     * @unofficial
+     */
+    asyncSections: RendererSection[];
+
+    /**
+     * Cancels the queued render. `null` when none is queued.
+     *
+     * @unofficial
+     */
+    cancelRender: (() => void) | null;
+
+    /**
+     * The CSS classes from the frontmatter that are set on the preview element.
+     *
+     * @unofficial
+     */
+    cssClasses: null | string[];
+
+    /**
+     * The `.mod-footer.mod-ui` section after the content, or `null` when there is none.
+     *
+     * @unofficial
+     */
+    footer: null | RendererSection;
+
+    /**
+     * The frontmatter of the last parsed text. `undefined` when it has none.
+     *
+     * @unofficial
+     */
+    frontmatter: FrontMatterCache | null | undefined;
+
+    /**
+     * The `.mod-header.mod-ui` section before the content, or `null` when there is none.
+     *
+     * @unofficial
+     */
+    header: null | RendererSection;
+
+    /**
+     * The time of the last parse, in milliseconds since the epoch.
+     *
+     * @unofficial
+     */
+    lastRender: number;
+
+    /**
+     * The scroll position at the last update of the virtual display, in pixels.
+     *
+     * @unofficial
+     */
+    lastScroll: number;
+
+    /**
+     * The time of the last scroll by the user, in milliseconds since the epoch.
+     *
+     * @unofficial
+     */
+    lastScrollTs: number;
+
+    /**
+     * The text of the last parse, or `null` when the next render must parse again.
+     *
+     * @unofficial
+     */
+    lastText: null | string;
+
+    /**
+     * The component that the renderer reports to.
+     *
+     * @unofficial
+     */
+    owner: MarkdownPreviewRendererOwner;
+
+    /**
+     * Whether the parser reads the frontmatter.
+     *
+     * @unofficial
+     */
+    parseFrontmatter: boolean;
+
+    /**
+     * Whether the worker is parsing the text.
+     *
+     * @unofficial
+     */
+    parsing: boolean;
+
+    /**
+     * The `.markdown-preview-view` element, which scrolls.
+     *
+     * @unofficial
+     */
+    previewEl: HTMLDivElement;
+
+    /**
+     * The element that takes the height of the sections above the attached ones.
+     *
+     * @unofficial
+     */
+    pusherEl: HTMLDivElement;
+
+    /**
+     * Whether the queued render runs on the next animation frame. Otherwise it runs after a delay.
+     *
+     * @unofficial
+     */
+    queuedHigh: boolean;
+
+    /**
+     * The rendered sections of the previous parse whose elements can be used again.
+     *
+     * @unofficial
+     */
+    recycledSections: RendererSection[];
+
+    /**
+     * The callbacks to run when the pending render completes, or `null` when none is pending.
+     *
+     * @unofficial
+     */
+    rendered: (() => void)[] | null;
+
+    /**
+     * The width of the preview element that the sections were measured at, in pixels.
+     *
+     * @unofficial
+     */
+    renderedWidth: number;
+
+    /**
+     * How many viewport heights are rendered above and below the viewport.
+     *
+     * @unofficial
+     */
+    renderExtra: number;
+
+    /**
+     * The least height that is rendered above and below the viewport, in pixels.
+     *
+     * @unofficial
+     */
+    renderExtraMinPx: number;
+
+    /**
+     * Whether the renderer caused the next scroll event itself.
+     *
+     * @unofficial
+     */
+    scrolling: boolean;
+
+    /**
+     * Every section of the document, the header and the footer included.
+     *
+     * @unofficial
+     */
+    sections: RendererSection[];
+
+    /**
+     * The `.markdown-preview-sizer` element, which holds the attached sections.
+     *
+     * @unofficial
+     */
+    sizerEl: HTMLDivElement;
+
+    /**
+     * The text to render.
+     *
+     * @unofficial
+     */
+    text: string;
+
+    /**
+     * The height above the first section, in pixels.
+     *
+     * @unofficial
+     */
+    topSpace: number;
+
+    /**
+     * The height of the viewport at the last resize, in pixels.
+     *
+     * @unofficial
+     */
+    viewportHeight: number;
+
+    /**
+     * The path of the worker script that parses long texts.
+     *
+     * @unofficial
+     */
+    workerPath: string;
+
     /**
      * Adds a footer section to the rendered preview.
      *
@@ -62,7 +269,7 @@ declare module 'obsidian' {
      * @returns `true` when the scroll was applied, otherwise `undefined`.
      * @unofficial
      */
-    applyScrollSection(section: unknown): boolean | undefined;
+    applyScrollSection(section: RendererSection): boolean | undefined;
 
     /**
      * Checks whether an element belongs to this renderer.
@@ -92,20 +299,20 @@ declare module 'obsidian' {
      *
      * To get the constructor instance, use {@link getMarkdownPreviewRendererConstructor} from `obsidian-typings/implementations`.
      *
-     * @param owner - The owner.
-     * @param containerEl - The containerEl.
-     * @param parentEl - The parentEl.
-     * @param workerPath - The workerPath.
-     * @param observeInsertion - The observeInsertion.
+     * @param owner - The component that the renderer reports to.
+     * @param domEventsHandlers - The handlers of the clicks and drags in the preview.
+     * @param containerEl - The element to create the preview in.
+     * @param workerPath - The path of the worker script that parses long texts.
+     * @param observeInsertion - Whether to render when the preview is inserted into the document. Defaults to `true`.
      * @returns The new instance.
      * @unofficial
      * @deprecated - Added only for typing purposes.
      */
     constructor__?(
-      owner: unknown,
+      owner: MarkdownPreviewRendererOwner,
+      domEventsHandlers: DomEventsHandlers,
       containerEl: HTMLElement,
-      parentEl: HTMLElement,
-      workerPath: unknown,
+      workerPath: string,
       observeInsertion?: boolean
     ): this;
 
@@ -155,7 +362,7 @@ declare module 'obsidian' {
      * @returns The containing section, or `null` if none.
      * @unofficial
      */
-    getSectionContainer(el: HTMLElement): unknown;
+    getSectionContainer(el: HTMLElement): null | RendererSection;
 
     /**
      * Gets the section whose element contains the given element.
@@ -164,7 +371,7 @@ declare module 'obsidian' {
      * @returns The section, or `null` if none.
      * @unofficial
      */
-    getSectionForElement(el: HTMLElement): unknown;
+    getSectionForElement(el: HTMLElement): null | RendererSection;
 
     /**
      * Gets section information for an element.
@@ -182,7 +389,7 @@ declare module 'obsidian' {
      * @returns The offset in pixels, or `-1` if not found.
      * @unofficial
      */
-    getSectionTop(section: unknown): number;
+    getSectionTop(section: RendererSection): number;
 
     /**
      * Checks whether an element belongs to one of this renderer's sections.
@@ -223,7 +430,7 @@ declare module 'obsidian' {
      * @param section - The section to measure.
      * @unofficial
      */
-    measureSection(section: unknown): void;
+    measureSection(section: RendererSection): void;
 
     /**
      * Handles a checkbox click within the preview.
@@ -304,7 +511,7 @@ declare module 'obsidian' {
      * @param parseResult - The parse output.
      * @unofficial
      */
-    parseFinish(text: string, parseResult: unknown): void;
+    parseFinish(text: string, parseResult: MarkdownPreviewParseResult): void;
 
     /**
      * Parses the current text synchronously.
@@ -372,7 +579,7 @@ declare module 'obsidian' {
      * @returns Whether the section kept its top and its height.
      * @unofficial
      */
-    scrollInSection(section: unknown, scrollTop: number, previousScrollTop: number): boolean;
+    scrollInSection(section: RendererSection, scrollTop: number, previousScrollTop: number): boolean;
 
     /**
      * Selects a range within the preview, scrolling its section into view.
@@ -380,7 +587,7 @@ declare module 'obsidian' {
      * @param range - The range to select.
      * @unofficial
      */
-    selectRange(range: unknown): void;
+    selectRange(range: RendererSectionHighlightRange): void;
 
     /**
      * Sets the preview text and queues a render.
@@ -405,7 +612,7 @@ declare module 'obsidian' {
      * @param section - The section to show.
      * @unofficial
      */
-    showSection(section: unknown): void;
+    showSection(section: RendererSection): void;
 
     /**
      * Unfolds all headings in the preview.

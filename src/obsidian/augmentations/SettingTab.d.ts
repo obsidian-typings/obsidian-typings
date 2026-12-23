@@ -41,15 +41,6 @@ declare module 'obsidian' {
     id: string;
 
     /**
-     * Reference to installed plugins element.
-     *
-     * Tab is the community plugins tab.
-     *
-     * @unofficial
-     */
-    installedPluginsEl?: HTMLElement;
-
-    /**
      * Sidebar name of the tab.
      *
      * @unofficial
@@ -62,15 +53,6 @@ declare module 'obsidian' {
      * @unofficial
      */
     navEl: HTMLElement;
-
-    /**
-     * Reference to the plugin that initialized the tab.
-     *
-     * Tab is a plugin tab.
-     *
-     * @unofficial
-     */
-    plugin?: Plugin;
 
     /**
      * The rendered setting items (and groups) currently shown in the tab.

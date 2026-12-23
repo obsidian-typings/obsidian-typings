@@ -2,6 +2,7 @@ import type {
   App,
   EventRef,
   Modal,
+  PluginSettingTab,
   SearchComponent,
   SettingTab
 } from 'obsidian';
@@ -9,12 +10,14 @@ import type {
 import type { getAppSettingConstructor } from '../implementations/constructors/internals/getAppSettingConstructor.d.ts';
 import type { ControlButton } from './controls/ControlButton.d.ts';
 import type { ControlButtonGroup } from './controls/ControlButtonGroup.d.ts';
-import type { HotkeysSettingTab } from './HotkeysSettingTab.d.ts';
 import type { ModalWindow } from './ModalWindow.d.ts';
 import type { ModalWindowHost } from './ModalWindowHost.d.ts';
 import type { ScreenSlide } from './motion/ScreenSlide.d.ts';
 import type { SlideScreens } from './motion/SlideScreens.d.ts';
 import type { NativeSearch } from './native-chrome/NativeSearch.d.ts';
+import type { BuiltInSettingTabsMapping } from './setting-tabs/BuiltInSettingTabsMapping.d.ts';
+import type { InternalPluginSettingTab } from './setting-tabs/InternalPluginSettingTab.d.ts';
+import type { SettingTabNavigationOptions } from './setting-tabs/SettingTabNavigationOptions.d.ts';
 
 /**
  * The settings modal for the application, managing core and plugin setting tabs.
@@ -91,7 +94,7 @@ export interface AppSetting extends Modal {
   /**
    * List of all plugin tabs (core and community, ordered by precedence).
    */
-  pluginTabs: SettingTab[];
+  pluginTabs: (InternalPluginSettingTab | PluginSettingTab)[];
 
   /** The window or native sheet the settings are open in, or `null` when they are open in the main window. */
   readonly popout: ModalWindow | null;
@@ -214,6 +217,15 @@ export interface AppSetting extends Modal {
    * @deprecated - Added only for typing purposes.
    */
   constructor__?(app: App): this;
+
+  /**
+   * Finds a built-in setting tab by its ID.
+   *
+   * @typeParam Id - The type of the tab ID.
+   * @param id - The tab ID.
+   * @returns The tab.
+   */
+  findTabById<Id extends keyof BuiltInSettingTabsMapping>(id: Id): BuiltInSettingTabsMapping[Id];
 
   /**
    * Finds a core or plugin setting tab by its ID.
@@ -350,7 +362,7 @@ export interface AppSetting extends Modal {
    * @param tab - Tab to check.
    * @returns Whether the tab is a plugin setting tab.
    */
-  isPluginSettingTab(tab: SettingTab): boolean;
+  isPluginSettingTab(tab: SettingTab): tab is InternalPluginSettingTab | PluginSettingTab;
 
   /**
    * Check whether a tab is shown in the list of tabs.
@@ -372,8 +384,9 @@ export interface AppSetting extends Modal {
    *
    * @param tab - The tab to open.
    * @param pagePath - The sub-page path within the tab.
+   * @param options - How to get there.
    */
-  navigateToPage(tab: SettingTab, pagePath: string[]): void;
+  navigateToPage(tab: SettingTab, pagePath: string[], options?: SettingTabNavigationOptions): void;
 
   /**
    * Navigates to a search result, optionally scrolling to a specific definition.
@@ -392,40 +405,46 @@ export interface AppSetting extends Modal {
    * Opens a sub-page.
    *
    * @param page - The page to open.
+   * @param animate - Whether to slide to it. Defaults to `true`.
    */
-  openPage(page: unknown): void;
+  openPage(page: unknown, animate?: boolean): void;
 
   /**
    * Opens the tab with the given ID and then the sub-page along the given path.
    *
    * @param tabId - The tab ID.
    * @param pagePath - The sub-page path within the tab.
+   * @param keepTab - Whether to stay on the open page when the tab is already active. Defaults to `false`.
    * @returns The tab, or `null` if none has that ID.
    */
-  openPagePath(tabId: string, pagePath: string[]): null | SettingTab;
+  openPagePath(tabId: string, pagePath: string[], keepTab?: boolean): null | SettingTab;
 
   /**
    * Open a specific tab by tab reference.
    *
    * @param tab - Tab to open.
+   * @param animate - Whether to slide to it. Defaults to `true`.
    */
-  openTab(tab: SettingTab): void;
+  openTab(tab: SettingTab, animate?: boolean): void;
 
   /**
-   * Open the hotkeys setting tab by ID.
+   * Open a built-in setting tab by ID.
    *
-   * @param id - The hotkeys tab ID.
-   * @returns The hotkeys setting tab.
+   * @typeParam Id - The type of the tab ID.
+   * @param id - The tab ID.
+   * @param keepTab - Whether to stay on the open page when the tab is already active. Defaults to `false`.
+   * @returns The opened setting tab.
    */
-  openTabById(id: 'hotkeys'): HotkeysSettingTab;
+  openTabById<Id extends keyof BuiltInSettingTabsMapping>(id: Id, keepTab?: boolean): BuiltInSettingTabsMapping[Id];
 
   /**
    * Open a specific tab by ID.
    *
    * @param id - ID of the tab to open.
+   * @param keepTab - Whether to stay on the open page when the tab is already active. Defaults to `false`.
    * @returns The opened setting tab.
    */
-  openTabById(id: string): SettingTab;
+  openTabById(id: string, keepTab?: boolean): SettingTab;
 
   /** Leave the current screen. */
   popScreen(): void;
