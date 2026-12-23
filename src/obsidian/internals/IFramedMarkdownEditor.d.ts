@@ -12,17 +12,17 @@ import type { MarkdownScrollableEditView } from './MarkdownScrollableEditView.d.
  */
 export interface IFramedMarkdownEditor extends MarkdownScrollableEditView {
   /**
-   * Function that cleans up the iframe and listeners.
-   */
-  cleanup: (() => void) | null;
-
-  /**
    * Element where the editor is embedded into.
    */
   iframeEl: HTMLIFrameElement | null;
 
   /**
-   * Executes cleanup function if exists.
+   * Stops copying the styles of the app into the iframe, or `null` before the iframe loads.
+   */
+  styleRelayCleanup: (() => void) | null;
+
+  /**
+   * Calls {@link IFramedMarkdownEditor.styleRelayCleanup} if it is set, and clears it.
    */
   cleanupIframe(): void;
 

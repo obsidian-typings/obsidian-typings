@@ -7,12 +7,12 @@ import type { SearchMatcher } from './SearchMatcher.d.ts';
  * @unofficial
  */
 export interface SearchQuotedTextMatcher extends SearchMatcher {
-  /** Escaped substring source used outside content. */
-  partialMatchRegex: string;
+  /** Whether the text ends with a word character, so a match in content must not be followed by another one. */
+  endsWord: boolean;
+
+  /** Whether the text starts with a word character, so a match in content must not be preceded by another one. */
+  startsWord: boolean;
 
   /** The decoded quoted text. */
   text: string;
-
-  /** Source with core's word boundaries and captured literal, used for content. */
-  wholeWordRegex: string;
 }

@@ -11,11 +11,6 @@ export interface GetRecentFilesOptions {
   maxCount?: number;
 
   /**
-   * Whether to show canvas files.
-   */
-  showCanvas?: boolean;
-
-  /**
    * Whether to show image files.
    */
   showImages?: boolean;

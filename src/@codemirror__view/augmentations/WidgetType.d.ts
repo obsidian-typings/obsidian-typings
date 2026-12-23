@@ -24,21 +24,6 @@ declare module '@codemirror/view' {
     readonly lineBreaks__?: number;
 
     /**
-     * Called when a previous DOM element created by a widget of the
-     * same type is about to be reused. Equivalent to `updateDOM`, but
-     * for when `eq` returns `true`.
-     *
-     * Can be used as widget ownership transfer.
-     *
-     * @param dom - The DOM element being reused.
-     * @param widget - The widget that previously owned the DOM element.
-     * @see {@link https://github.com/lishid/cm-view/blob/main/src/decoration.ts}
-     * @remark This only exists and can only be used in Obsidian.
-     * @unofficial
-     */
-    become(dom: HTMLElement, widget: WidgetType): void;
-
-    /**
      * Override the way screen coordinates for positions at/in the widget are found.
      *
      * @param dom - The DOM element.
@@ -66,15 +51,5 @@ declare module '@codemirror/view' {
      * @official
      */
     ignoreEvent($event: Event): boolean;
-
-    /**
-     * Setting this to `true` causes widgets to never be reused. The default
-     * implementation just returns `false`.
-     *
-     * @see {@link https://github.com/lishid/cm-view/blob/main/src/decoration.ts}
-     * @remark This only exists and can only be used in Obsidian.
-     * @unofficial
-     */
-    get noReuse(): boolean;
   }
 }

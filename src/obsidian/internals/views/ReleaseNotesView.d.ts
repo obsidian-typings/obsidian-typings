@@ -10,12 +10,9 @@ import type { ViewType } from '../../implementations/constants/ViewType.d.ts';
  */
 export interface ReleaseNotesView extends ItemView {
   /**
-   * Get the release notes from GitHub.
-   *
-   * @param version - The version of the release notes.
-   * @returns The fetched release notes.
+   * The version whose release notes are shown.
    */
-  fetchReleaseNotes(version: string): Promise<unknown>;
+  version: string;
 
   /**
    * Get the current view type.
@@ -27,16 +24,25 @@ export interface ReleaseNotesView extends ItemView {
   /**
    * Renders the release notes.
    *
-   * @returns The result of the rendering operation.
+   * @returns A promise that resolves when the release notes are rendered.
    */
-  render(): Promise<unknown>;
+  render(): Promise<void>;
 
   /**
-   * Display the patch notes for a specific version.
+   * Fetch the release notes of a version and render them. A failed fetch renders a retry link instead.
    *
-   * @param e - The event or trigger.
-   * @param version - The version to display patch notes for.
-   * @returns The result of rendering the patch notes.
+   * @param el - The element to render into. Its content is replaced.
+   * @param version - The version of the release notes.
+   * @returns A promise that resolves when the release notes are rendered.
    */
-  showPatchNotes(e: unknown, version: string): Promise<unknown>;
+  renderReleaseNotes(el: HTMLElement, version: string): Promise<void>;
+
+  /**
+   * Render the patch notes of a version into an element that is still empty.
+   *
+   * @param el - The element to render into.
+   * @param version - The version to display patch notes for.
+   * @returns A promise that resolves when the patch notes are rendered.
+   */
+  showPatchNotes(el: HTMLElement, version: string): Promise<void>;
 }

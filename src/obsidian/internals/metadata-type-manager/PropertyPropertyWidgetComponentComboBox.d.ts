@@ -1,10 +1,15 @@
 import type {
   PopoverSuggest,
-  SearchComponent,
-  SearchResult
+  SearchComponent
 } from 'obsidian';
 
+import type { NativeSearch } from '../native-chrome/NativeSearch.d.ts';
+import type { NativeSheetHandle } from '../native-chrome/NativeSheetHandle.d.ts';
+import type { NativeSheetHeader } from '../native-chrome/NativeSheetHeader.d.ts';
+import type { SheetPresenter } from '../SheetPresenter.d.ts';
+import type { PropertyPropertyWidgetComponentComboBoxCloseReason } from './PropertyPropertyWidgetComponentComboBoxCloseReason.d.ts';
 import type { PropertyPropertyWidgetComponentComboBoxItem } from './PropertyPropertyWidgetComponentComboBoxItem.d.ts';
+import type { PropertyPropertyWidgetComponentComboBoxSuggestion } from './PropertyPropertyWidgetComponentComboBoxSuggestion.d.ts';
 
 /**
  * Combobox component for {@link PropertyPropertyWidgetComponent}.
@@ -19,11 +24,6 @@ export interface PropertyPropertyWidgetComponentComboBox extends PopoverSuggest<
   _items: PropertyPropertyWidgetComponentComboBoxItem[];
 
   /**
-   * The background element of the combobox.
-   */
-  bgEl: HTMLDivElement;
-
-  /**
    * The button element of the combobox.
    */
   buttonEl: HTMLDivElement;
@@ -32,6 +32,16 @@ export interface PropertyPropertyWidgetComponentComboBox extends PopoverSuggest<
    * Whether the combobox is clearable.
    */
   clearable: boolean;
+
+  /**
+   * The element the combobox was created in.
+   */
+  containerEl: HTMLElement;
+
+  /**
+   * Whether the combobox is disabled.
+   */
+  disabled: boolean;
 
   /**
    * The icon element of the combobox.
@@ -44,24 +54,44 @@ export interface PropertyPropertyWidgetComponentComboBox extends PopoverSuggest<
   labelEl: HTMLDivElement;
 
   /**
+   * The header of the native sheet, or `null` before the combobox first opens in one.
+   */
+  nativeHeader: NativeSheetHeader | null;
+
+  /**
+   * The native search field used while the combobox shows in a native sheet.
+   */
+  nativeSearch: NativeSearch;
+
+  /**
+   * The native sheet the combobox shows in, or `null` when it shows in none.
+   */
+  nativeSheet: NativeSheetHandle | null;
+
+  /**
+   * What shows the combobox, as a popover or as a sheet.
+   */
+  presenter: SheetPresenter;
+
+  /**
    * The search component of the combobox.
    */
   searchComponent: SearchComponent;
 
   /**
-   * The current value of the combobox.
+   * The selected item.
    */
-  value: null | PropertyPropertyWidgetComponentComboBoxItem;
+  selected: null | PropertyPropertyWidgetComponentComboBoxItem;
 
   /**
-   * Callback for {@link PropertyPropertyWidgetComponentComboBox.onClose}.
+   * Keeps the selected row in view until the user scrolls the list.
    */
-  _onClose?(): void;
+  selectedRowObserver: null | ResizeObserver;
 
   /**
-   * Callback for {@link PropertyPropertyWidgetComponentComboBox.onOpen}.
+   * The title of the native sheet.
    */
-  _onOpen?(): void;
+  title: string;
 
   /**
    * Attach the DOM of the combobox.
@@ -69,11 +99,37 @@ export interface PropertyPropertyWidgetComponentComboBox extends PopoverSuggest<
   attachDom(): void;
 
   /**
-   * Detach the DOM of the combobox.
+   * Close the combobox.
    *
-   * @returns A promise that resolves when the DOM is detached.
+   * @param reason - Why it closes. Defaults to `dismiss`.
    */
-  detachDom(): Promise<void>;
+  close(reason?: PropertyPropertyWidgetComponentComboBoxCloseReason): void;
+
+  /**
+   * The callback registered with {@link PropertyPropertyWidgetComponentComboBox.onClose}.
+   *
+   * @param reason - Why the combobox closed.
+   */
+  closeCb?(reason: PropertyPropertyWidgetComponentComboBoxCloseReason): void;
+
+  /**
+   * Close the combobox and focus its button.
+   *
+   * @param reason - Why it closes. Defaults to `dismiss`.
+   */
+  closeToButton(reason?: PropertyPropertyWidgetComponentComboBoxCloseReason): void;
+
+  /**
+   * Create the header of the native sheet.
+   *
+   * @returns The header.
+   */
+  createNativeHeader(): NativeSheetHeader;
+
+  /**
+   * Detach the DOM of the combobox.
+   */
+  detachDom(): void;
 
   /**
    * Focus the combobox.
@@ -88,19 +144,25 @@ export interface PropertyPropertyWidgetComponentComboBox extends PopoverSuggest<
   getItems(): PropertyPropertyWidgetComponentComboBoxItem[];
 
   /**
-   * Callback for {@link PropertyPropertyWidgetComponentComboBox.getSuggestions}.
+   * Get the items that match a query, best match first. At most 100 are returned, the selected one among them.
    *
    * @param query - The search query string.
-   * @returns The matching search results.
+   * @returns The matching items.
    */
-  getSuggestions(query: string): SearchResult[];
+  getSuggestions(query: string): PropertyPropertyWidgetComponentComboBoxSuggestion[];
 
   /**
-   * Register a callback for `close` event.
+   * Register the callback that runs when the combobox closes. It replaces the previous one.
    *
-   * @param callback - the callback to register.
+   * @param callback - The callback to register.
+   * @returns The combobox.
    */
-  onClose(callback: () => void): this;
+  onClose(callback: (reason: PropertyPropertyWidgetComponentComboBoxCloseReason) => void): this;
+
+  /**
+   * Close the combobox when its sheet or popover is dismissed.
+   */
+  onDismiss(): void;
 
   /**
    * Handle the input change event of the combobox.
@@ -110,30 +172,38 @@ export interface PropertyPropertyWidgetComponentComboBox extends PopoverSuggest<
   onInputChange(query: string): void;
 
   /**
-   * Register a callback for `open` event.
+   * Register the callback that runs when an item is selected, or `null` when the value is cleared. It replaces the previous one.
    *
-   * @param callback - the callback to register.
+   * @param callback - The callback to register.
+   * @returns The combobox.
    */
-  onOpen(callback: () => void): this;
+  onSelect(callback: (item: null | PropertyPropertyWidgetComponentComboBoxItem) => void): this;
 
   /**
-   * Register a callback for `select` event.
+   * Open the list of items at a position.
    *
-   * @param callback - the callback to register.
+   * @param rect - The rectangle to open it at.
    */
-  onSelect(callback: (item: PropertyPropertyWidgetComponentComboBoxItem) => void): this;
+  openAt(rect: DOMRect): void;
 
   /**
    * Render the label of the combobox.
+   *
+   * @param item - The selected item.
    */
-  renderLabel(): void;
+  renderLabel(item: null | PropertyPropertyWidgetComponentComboBoxItem): void;
 
   /**
-   * Callback for {@link PropertyPropertyWidgetComponentComboBox.onSelect}.
+   * The callback registered with {@link PropertyPropertyWidgetComponentComboBox.onSelect}.
    *
-   * @param item - the item that was selected.
+   * @param item - The selected item, or `null` when the value is cleared.
    */
-  selectCb?(item: PropertyPropertyWidgetComponentComboBoxItem): void;
+  selectCb?(item: null | PropertyPropertyWidgetComponentComboBoxItem): void;
+
+  /**
+   * Highlight the row of the selected item and scroll it into view.
+   */
+  selectCheckedRow(): void;
 
   /**
    * Set the clearable state of the combobox.
@@ -142,6 +212,21 @@ export interface PropertyPropertyWidgetComponentComboBox extends PopoverSuggest<
    * @returns the combobox.
    */
   setClearable(clearable: boolean): this;
+
+  /**
+   * Mark the container element as focused or not. Several comboboxes can share one container.
+   *
+   * @param isFocused - Whether this combobox is focused.
+   */
+  setContainerFocused(isFocused: boolean): void;
+
+  /**
+   * Enable or disable the combobox.
+   *
+   * @param disabled - Whether the combobox should be disabled.
+   * @returns The combobox.
+   */
+  setDisabled(disabled: boolean): this;
 
   /**
    * Set the items of the combobox.
@@ -160,12 +245,20 @@ export interface PropertyPropertyWidgetComponentComboBox extends PopoverSuggest<
   setPlaceholder(placeholder: string): this;
 
   /**
+   * Set the title of the native sheet.
+   *
+   * @param title - The title.
+   * @returns The combobox.
+   */
+  setTitle(title: string): this;
+
+  /**
    * Set the value of the combobox.
    *
-   * @param value - the value to set.
-   * @returns the combobox.
+   * @param item - The item to select, or `null` to clear the value.
+   * @returns The combobox.
    */
-  setValue(value: PropertyPropertyWidgetComponentComboBoxItem): this;
+  setValue(item: null | PropertyPropertyWidgetComponentComboBoxItem): this;
 
   /**
    * Set the value of the combobox by its id.
@@ -176,17 +269,20 @@ export interface PropertyPropertyWidgetComponentComboBox extends PopoverSuggest<
   setValueById(id: string): this;
 
   /**
-   * Toggle the combobox.
+   * Run a callback on the combobox, for chaining.
    *
-   * @returns The result of toggling the combobox.
+   * @param callback - The callback to run.
+   * @returns The combobox.
    */
-  toggle(): unknown;
+  then(callback: (comboBox: this) => unknown): this;
 
   /**
-   * Update the value of the combobox.
-   *
-   * @param value - the value to update.
-   * @returns the combobox.
+   * Open the combobox, or close it if it is open.
    */
-  updateValue(value: PropertyPropertyWidgetComponentComboBoxItem): this;
+  toggle(): void;
+
+  /**
+   * Update the icon from the selected item.
+   */
+  updateIcon(): void;
 }

@@ -127,13 +127,6 @@ declare module 'obsidian' {
     stopWatchingParent: (() => void) | null;
 
     /**
-     * Configurations for the submenu configs.
-     *
-     * @unofficial
-     */
-    submenuConfig: MenuSubmenuConfigRecord;
-
-    /**
      * Configuration for menu sections that open as submenus, keyed by section name.
      *
      * @unofficial
@@ -354,23 +347,6 @@ declare module 'obsidian' {
      * @official
      */
     onHistoryBack(): void;
-
-    /**
-     * Preemptively closes the menu if click is registered on menu item.
-     *
-     * @param e - Mouse event.
-     * @unofficial
-     */
-    onMenuClick(e: MouseEvent): void;
-
-    /**
-     * Opens submenu if mouse is hovering over item with submenu.
-     *
-     * @param e - Mouse event.
-     * @returns Whether the event was handled.
-     * @unofficial
-     */
-    onMouseOver(e: MouseEvent): boolean;
 
     /**
      * Handles the pointer moving over a menu element.

@@ -46,26 +46,16 @@ export interface AbstractFileTreeItem<T extends TAbstractFile> extends TreeItem 
   getTitle(): string;
 
   /**
-   * Whether the full timestamp is shown for this item.
+   * Whether the title of this item fits in the visible width of the file explorer.
    *
-   * @returns Whether the full timestamp is shown.
+   * @returns `true` if no part of the title is cut off.
    */
-  isFullTimeShown(): boolean;
+  isFullTitleShown(): boolean;
 
   /**
    * Called when this item is rendered to the DOM.
    */
   onRender(): void;
-
-  /**
-   * Begin inline renaming of this tree item.
-   */
-  startRename(): void;
-
-  /**
-   * Cancel inline renaming of this tree item.
-   */
-  stopRename(): void;
 
   /**
    * Refresh the displayed title of this tree item.
