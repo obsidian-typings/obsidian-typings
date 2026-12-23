@@ -1,5 +1,131 @@
 # CHANGELOG
 
+## 1.2.0
+
+**Models:** Obsidian `1.16.2` (`public` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
+
+**Branch:** [`release/obsidian-public/1.16.2`](https://github.com/obsidian-typings/obsidian-typings/tree/release/obsidian-public/1.16.2)
+
+**Commits:** [`obsidian-public-1.16.2-v1.1.0...obsidian-public-1.16.2-v1.2.0`](https://github.com/obsidian-typings/obsidian-typings/compare/obsidian-public-1.16.2-v1.1.0...obsidian-public-1.16.2-v1.2.0)
+
+### Breaking changes
+
+- fix(search-cursor): declare that current, findNext and findPrevious can return null ([`d50a2bc`](https://github.com/obsidian-typings/obsidian-typings/commit/d50a2bc996568671baa494a0c4bd5fb1b0ce63be))
+- feat!: remove the declared members Obsidian 1.16.2 does not have ([`a06fbe5`](https://github.com/obsidian-typings/obsidian-typings/commit/a06fbe5fc9c8472d0b3f58eaeb668ca13a77da84))
+
+### Other changes
+
+- chore(deps): float the dependencies and clear the npm advisories ([`138c005`](https://github.com/obsidian-typings/obsidian-typings/commit/138c005cdfb0048a95102173d8a4992b5750f027))
+
+### Declared API changes
+
+Names only, compared with `obsidian-public-1.16.2-v1.1.0`.
+
+**Added (60):**
+
+- `AbstractFileTreeItem.isFullTitleShown`
+- `AppVaultConfig.mobileNavbarCommands`
+- `AppVaultConfig.mobileToolbarButtons`
+- `BasesQuery.deleteSummaryFormula`
+- `BasesQuery.filters`
+- `BasesQuery.getSummaryFormula`
+- `BasesQuery.newItemFolder`
+- `BasesQuery.newItemTemplate`
+- `BasesQuery.renameSummaryFormula`
+- `BasesQuery.setFilters`
+- `BasesQuery.setSummaryFormula`
+- `BasesQuery.summaryFormulas`
+- `CodeMirrorEditorOperation.$changeStart`
+- `CodeMirrorEditorOperation.change`
+- `CodeMirrorEditorOperation.changeHandlers`
+- `CodeMirrorEditorOperation.cursorActivityHandlers`
+- `Editor.triggerWikilink`
+- `IFramedMarkdownEditor.styleRelayCleanup`
+- `MarkdownBaseView.cleanup`
+- `MarkdownBaseView.cleanupFns`
+- `MarkdownBaseView.onCleanup`
+- `NativeSheetHandle`
+- `NativeSheetHandle.cleanup`
+- `NativeSheetHandle.win`
+- `NativeSheetHeader`
+- `NativeSheetHeader.headerButtons`
+- `NativeSheetHeader.modalEl`
+- `NativeSheetHeader.titleEl`
+- `PropertyPropertyWidgetComponentComboBox.close`
+- `PropertyPropertyWidgetComponentComboBox.closeCb`
+- `PropertyPropertyWidgetComponentComboBox.closeToButton`
+- `PropertyPropertyWidgetComponentComboBox.containerEl`
+- `PropertyPropertyWidgetComponentComboBox.createNativeHeader`
+- `PropertyPropertyWidgetComponentComboBox.disabled`
+- `PropertyPropertyWidgetComponentComboBox.nativeHeader`
+- `PropertyPropertyWidgetComponentComboBox.nativeSearch`
+- `PropertyPropertyWidgetComponentComboBox.nativeSheet`
+- `PropertyPropertyWidgetComponentComboBox.onDismiss`
+- `PropertyPropertyWidgetComponentComboBox.openAt`
+- `PropertyPropertyWidgetComponentComboBox.presenter`
+- `PropertyPropertyWidgetComponentComboBox.selectCheckedRow`
+- `PropertyPropertyWidgetComponentComboBox.selected`
+- `PropertyPropertyWidgetComponentComboBox.selectedRowObserver`
+- `PropertyPropertyWidgetComponentComboBox.setContainerFocused`
+- `PropertyPropertyWidgetComponentComboBox.setDisabled`
+- `PropertyPropertyWidgetComponentComboBox.setTitle`
+- `PropertyPropertyWidgetComponentComboBox.then`
+- `PropertyPropertyWidgetComponentComboBox.title`
+- `PropertyPropertyWidgetComponentComboBox.updateIcon`
+- `PropertyPropertyWidgetComponentComboBoxCloseReason`
+- `PropertyPropertyWidgetComponentComboBoxItem.display`
+- `PropertyPropertyWidgetComponentComboBoxSuggestion`
+- `PropertyPropertyWidgetComponentComboBoxSuggestion.displayMatches`
+- `PropertyPropertyWidgetComponentComboBoxSuggestion.score`
+- `PropertyPropertyWidgetComponentComboBoxSuggestion.valueMatches`
+- `ReleaseNotesView.renderReleaseNotes`
+- `ReleaseNotesView.version`
+- `SearchQuotedTextMatcher.endsWord`
+- `SearchQuotedTextMatcher.startsWord`
+- `WebviewerOpenUrlEventDetail.leaf`
+
+**Removed (39):**
+
+- `AbstractFileTreeItem.isFullTimeShown`
+- `AbstractFileTreeItem.startRename`
+- `AbstractFileTreeItem.stopRename`
+- `AppVaultConfig.emacsyKeys`
+- `AppVaultConfig.fileSortOrder`
+- `AppVaultConfig.legacyEditor`
+- `AppVaultConfig.slidingSidebar`
+- `BasesQuery.setGlobalFilters`
+- `BasesQuery.setViewFilters`
+- `CodeMirrorEditor.getDeletedText`
+- `CodeMirrorEditor.mapPos`
+- `CodeMirrorEditorOperation.changes`
+- `CodeMirrorEditorOperation.deletedText`
+- `Editor.afterIndent`
+- `Editor.insertMathJax`
+- `Editor.triggerWikiLink`
+- `FileView.getSyncViewState`
+- `GetRecentFilesOptions.showCanvas`
+- `IFramedMarkdownEditor.cleanup`
+- `MarkdownBaseView.cleanupLivePreview`
+- `Menu.onMenuClick`
+- `Menu.onMouseOver`
+- `Menu.submenuConfig`
+- `Multiselect.onOptionContextmenu`
+- `Multiselect.setOptionContextmenuHandler`
+- `PlatformEx.mobileDeviceHeight`
+- `PlatformEx.mobileKeyboardHeight`
+- `PropertyPropertyWidgetComponentComboBox._onClose`
+- `PropertyPropertyWidgetComponentComboBox._onOpen`
+- `PropertyPropertyWidgetComponentComboBox.bgEl`
+- `PropertyPropertyWidgetComponentComboBox.onOpen`
+- `PropertyPropertyWidgetComponentComboBox.updateValue`
+- `PropertyPropertyWidgetComponentComboBox.value`
+- `ReleaseNotesView.fetchReleaseNotes`
+- `SearchQuotedTextMatcher.partialMatchRegex`
+- `SearchQuotedTextMatcher.wholeWordRegex`
+- `WebviewerOpenUrlEventDetail.newLeaf`
+- `WidgetType.become`
+- `WidgetType.noReuse`
+
 ## 1.1.0
 
 **Models:** Obsidian `1.16.2` (`public` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
