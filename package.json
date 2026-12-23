@@ -110,6 +110,7 @@
     "build:validate-bundle": "jiti scripts/build-validate-bundle.ts",
     "build:validate-bundle-types": "jiti scripts/build-validate-bundle-types.ts",
     "build:validate-types": "jiti scripts/build-validate-types.ts",
+    "check:dependencies": "jiti scripts/check-dependencies.ts",
     "commit": "jiti scripts/commit.ts",
     "format": "jiti scripts/format.ts",
     "format:check": "jiti scripts/format-check.ts",
@@ -155,7 +156,6 @@
     "@typescript-eslint/utils": "^8.77.0",
     "better-typescript-lib": "^2.12.0",
     "builtin-modules": "^5.5.0",
-    "bun": "^1.5.0",
     "cspell": "^10.7.0",
     "czg": "^1.14.1",
     "dedent": "^1.7.2",
@@ -189,5 +189,9 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.43.13",
     "@types/node": ">=16.0.0"
+  },
+  "allowScripts": {
+    "dprint": false,
+    "esbuild": false
   }
 }
