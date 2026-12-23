@@ -203,13 +203,6 @@ export interface CodeMirrorEditor {
   getCursor(type?: 'anchor' | 'end' | 'head' | 'start'): EditorPosition;
 
   /**
-   * Get the text deleted during the operation in progress.
-   *
-   * @returns The deleted text, or `null` when nothing was deleted or no operation is in progress.
-   */
-  getDeletedText(): null | string;
-
-  /**
    * Get the editor's input field element.
    *
    * @returns The input field HTML element.
@@ -390,17 +383,6 @@ export interface CodeMirrorEditor {
    * @returns An array of selections with anchor and head positions.
    */
   listSelections(): Array<CodeMirrorEditorSelectionRange>;
-
-  /**
-   * Map a position taken before the changes made during the operation in progress onto where it sits
-   * after them.
-   *
-   * @param pos - The position to map.
-   * @param assoc - Which side of an insertion at that exact position the mapped position ends up on.
-   * Defaults to `1`, after the insertion.
-   * @returns The mapped position, or `pos` unchanged when no operation has made any changes.
-   */
-  mapPos(pos: EditorPosition, assoc?: number): EditorPosition;
 
   /**
    * Move a position by character in the given direction.

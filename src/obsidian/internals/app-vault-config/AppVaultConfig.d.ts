@@ -81,19 +81,9 @@ export interface AppVaultConfig {
   deleteUnlinkedAttachments?: 'always' | 'ask' | 'never';
 
   /**
-   * Whether Emacs-style keybindings are enabled.
-   */
-  emacsyKeys?: boolean | true;
-
-  /**
    * Appearance &gt; CSS snippets.
    */
   enabledCssSnippets?: string[];
-
-  /**
-   * Sort order for files in the file explorer.
-   */
-  fileSortOrder?: 'alphabetical';
 
   /**
    * Appearance &gt; Floating navigation.
@@ -128,17 +118,17 @@ export interface AppVaultConfig {
   interfaceFontFamily?: '' | string;
 
   /**
-   * Editor &gt; Use legacy editor.
-   */
-  legacyEditor?: boolean | false;
-
-  /**
    * Whether live preview mode is enabled in the editor.
    */
   livePreview?: boolean | true;
 
   /** Appearance &gt; Native interface (mobile apps only). */
   mobileNativeInterface?: boolean;
+
+  /**
+   * The ids of the commands on the mobile navigation bar, in order.
+   */
+  mobileNavbarCommands?: string[];
 
   /**
    * Mobile &gt; Configure mobile Quick Action.
@@ -149,6 +139,11 @@ export interface AppVaultConfig {
    * Command ID for the mobile quick ribbon action item.
    */
   mobileQuickRibbonItem?: '' | string;
+
+  /**
+   * The ids of the buttons on the native mobile editor toolbar, in order.
+   */
+  mobileToolbarButtons?: string[];
 
   /**
    * Mobile &gt; Manage toolbar options.
@@ -248,11 +243,6 @@ export interface AppVaultConfig {
    * Appearance &gt; Show tab title bar.
    */
   showViewHeader?: boolean | false;
-
-  /**
-   * Appearance &gt; Sliding sidebars.
-   */
-  slidingSidebar?: boolean | true;
 
   /**
    * Editor &gt; Smart indent lists.

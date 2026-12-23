@@ -1,4 +1,4 @@
-import type { SearchRegexMatcher } from './SearchRegexMatcher.d.ts';
+import type { SearchMatcher } from './SearchMatcher.d.ts';
 
 /**
  * An unquoted literal substring matcher.
@@ -6,12 +6,12 @@ import type { SearchRegexMatcher } from './SearchRegexMatcher.d.ts';
  * @public
  * @unofficial
  */
-export interface SearchTextMatcher extends SearchRegexMatcher {
+export interface SearchTextMatcher extends SearchMatcher {
   /** The literal substring. */
   text: string;
 
   /**
-   * Replaces the text and its escaped regular expression source.
+   * Replaces the text.
    *
    * @param text - The replacement literal.
    */

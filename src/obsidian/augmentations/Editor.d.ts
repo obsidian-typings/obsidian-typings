@@ -74,13 +74,6 @@ declare module 'obsidian' {
     ): void;
 
     /**
-     * Clean-up function executed after indenting lists.
-     *
-     * @unofficial
-     */
-    afterIndent(): void;
-
-    /**
      * Blur the editor.
      *
      * @example
@@ -532,13 +525,6 @@ declare module 'obsidian' {
      * @unofficial
      */
     insertMathBlock(): void;
-
-    /**
-     * Insert a mathjax equation block at the current cursor position.
-     *
-     * @unofficial
-     */
-    insertMathJax(): void;
 
     /**
      * Insert specified text at the current cursor position.
@@ -1063,7 +1049,7 @@ declare module 'obsidian' {
      * @param embed - Whether to embed the link or not.
      * @unofficial
      */
-    triggerWikiLink(embed: boolean): void;
+    triggerWikilink(embed: boolean): void;
 
     /**
      * Undo the last action.

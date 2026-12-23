@@ -1,5 +1,3 @@
-import type { Menu } from 'obsidian';
-
 import type { MultiselectOptionContextMenuContext } from './MultiselectOptionContextMenuContext.d.ts';
 
 /**
@@ -111,14 +109,6 @@ export interface Multiselect {
   onChange(changeCallback: (values: string[]) => void): void;
 
   /**
-   * Handle the context menu event of the multiselect.
-   *
-   * @param menu - the menu to handle the context menu event.
-   * @param value - the value of the element.
-   */
-  onOptionContextmenu?(this: Multiselect, menu: Menu, value: string, ctx: MultiselectOptionContextMenuContext): void;
-
-  /**
    * The renderer for the options of the multiselect.
    */
   optionRenderer?(value: string, ctx: MultiselectOptionContextMenuContext): void;
@@ -150,21 +140,6 @@ export interface Multiselect {
    * @param text - the text to set.
    */
   setInputText(text: string): void;
-
-  /**
-   * Set the context menu handler of the multiselect.
-   *
-   * @param onOptionContextmenu - the function to handle the context menu event.
-   * @returns the multiselect.
-   */
-  setOptionContextmenuHandler(
-    onOptionContextmenu: (
-      this: Multiselect,
-      menu: Menu,
-      value: string,
-      ctx: MultiselectOptionContextMenuContext
-    ) => void
-  ): this;
 
   /**
    * Set the option renderer of the multiselect.
