@@ -223,6 +223,7 @@
     "preconnects",
     "recognises",
     "rrggbb",
+    "rushstack",
     "rtcip",
     "screenable",
     "subframe",
@@ -243,6 +244,9 @@
     "rrggbbaa",
     "systrace",
     "unemphasized"
+  ],
+  "ignoreRegExpList": [
+    "/GHSA(-[0-9a-z]{4}){3}/g"
   ],
   "ignoreWords": [],
   "import": [],
