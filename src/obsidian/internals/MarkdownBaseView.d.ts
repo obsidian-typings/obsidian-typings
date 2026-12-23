@@ -35,9 +35,9 @@ export interface MarkdownBaseView extends Component {
   app: App;
 
   /**
-   * Callback to clear all elements.
+   * The callbacks {@link MarkdownBaseView.cleanup} runs, added with {@link MarkdownBaseView.onCleanup}.
    */
-  cleanupLivePreview: (() => void) | null;
+  cleanupFns: (() => void)[];
 
   /**
    * Manager that handles pasting text, html and images into the editor.
@@ -132,6 +132,11 @@ export interface MarkdownBaseView extends Component {
   buildLocalExtensions(): Extension[];
 
   /**
+   * Run and forget the {@link MarkdownBaseView.cleanupFns}, and drop the live preview plugin.
+   */
+  cleanup(): void;
+
+  /**
    * Cleanup live preview, remove and then re-add all editor extensions.
    */
   clear(): void;
@@ -206,6 +211,13 @@ export interface MarkdownBaseView extends Component {
    * @remark Will build extensions if they were not already built.
    */
   getLocalExtensions(): unknown;
+
+  /**
+   * Add a callback that runs at the next {@link MarkdownBaseView.cleanup}.
+   *
+   * @param callback - The callback to add.
+   */
+  onCleanup(callback: () => void): void;
 
   /**
    * Creates menu on right mouse click.

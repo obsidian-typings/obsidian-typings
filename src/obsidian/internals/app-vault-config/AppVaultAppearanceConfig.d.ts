@@ -24,7 +24,6 @@ export type AppVaultAppearanceConfig = Partial<
     | 'nativeMenus'
     | 'showRibbon'
     | 'showViewHeader'
-    | 'slidingSidebar'
     | 'textFontFamily'
     | 'theme'
     | 'translucency'

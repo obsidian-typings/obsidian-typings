@@ -911,15 +911,15 @@ declare module 'obsidian' {
     ): EventRef;
 
     /**
-     * Triggers when the browser history is updated.
+     * Triggers when the history of the web viewer changes.
      *
-     * @param name - 'browser:update-history'.
+     * @param name - 'webviewer:update-history'.
      * @param callback - Callback function.
      * @param ctx - Context.
      * @returns Event reference.
      * @unofficial
      */
-    on(name: 'browser:update-history', callback: () => unknown, ctx?: unknown): EventRef;
+    on(name: 'webviewer:update-history', callback: () => unknown, ctx?: unknown): EventRef;
 
     /**
      * Triggers when the user opens a context menu on a connection in the canvas.

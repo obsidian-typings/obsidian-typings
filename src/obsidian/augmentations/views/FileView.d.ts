@@ -82,14 +82,6 @@ declare module 'obsidian' {
     getState(): Record<string, unknown>;
 
     /**
-     * Get view state for sync plugin.
-     *
-     * @returns The sync view state.
-     * @unofficial
-     */
-    getSyncViewState(): unknown;
-
-    /**
      * Loads the file with the onLoadFile function.
      *
      * @param file - The file to load.

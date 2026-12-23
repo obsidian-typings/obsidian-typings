@@ -1,5 +1,5 @@
 /**
- * {@link Multiselect} option context menu context.
+ * What the option renderer of a {@link Multiselect} gets.
  *
  * @public
  * @unofficial

@@ -158,16 +158,6 @@ export interface PlatformEx {
   manufacturer: string;
 
   /**
-   * Height of the mobile device screen in pixels.
-   */
-  mobileDeviceHeight: number;
-
-  /**
-   * Height of the software keyboard in pixels on mobile.
-   */
-  mobileKeyboardHeight: number;
-
-  /**
    * Whether the software keyboard is currently visible on mobile.
    */
   mobileSoftKeyboardVisible: boolean;

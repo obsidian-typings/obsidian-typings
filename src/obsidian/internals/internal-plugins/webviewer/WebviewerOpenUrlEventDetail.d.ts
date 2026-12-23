@@ -8,14 +8,14 @@ import type { PaneType } from 'obsidian';
  */
 export interface WebviewerOpenUrlEventDetail {
   /**
-   * Whether the URL is active.
+   * Whether to make the leaf active.
    */
   active?: boolean;
 
   /**
-   * The new leaf.
+   * Where to open the URL. Set only by the main process, for a link that opens a new window.
    */
-  newLeaf?: boolean | PaneType;
+  leaf?: PaneType;
 
   /**
    * The URL.
