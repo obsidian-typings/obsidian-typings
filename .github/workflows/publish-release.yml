@@ -1,4 +1,7 @@
 name: Publish Release
+# Names the ref, because GitHub does not report a run's inputs. `release-impl.ts` reads it back from the title to
+# see that a commit is already being released.
+run-name: Publish Release ${{ inputs.ref }}
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +14,12 @@ on:
         required: false
         default: false
         type: boolean
+# Two runs of one ref build the same version, and npm refuses the second at the very end. So the second waits,
+# and then ends green once it sees that the first released its commit. Per ref rather than for the whole workflow,
+# because a group keeps only one waiting run, and a third dispatch would cancel another branch's release.
+concurrency:
+  group: publish-release-${{ inputs.ref }}
+  cancel-in-progress: false
 jobs:
   publish-release:
     permissions:

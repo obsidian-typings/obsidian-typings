@@ -36,6 +36,7 @@ import type { TrustedPublisherState } from './npm.ts';
 
 import { generateBranchName } from './branch-spec.ts';
 import { restoreWorkflowScripts } from './checkout.ts';
+import { hasReleaseTag } from './duplicate-release.ts';
 import { askLine } from './prompt.ts';
 
 /**
@@ -98,6 +99,13 @@ export async function offerRelease(
   publisherState: TrustedPublisherState
 ): Promise<void> {
   const branchName = generateBranchName(branchSpec);
+
+  // This is only ever about a FIRST release, and npm shows a new version minutes after it is published, so a
+  // re-run in that window still reads the name as unreleased. The tag is on origin at once.
+  if (await hasReleaseTag(branchSpec)) {
+    console.log(`\n${branchName} already has a release tag, so its first release was not dispatched again.`);
+    return;
+  }
 
   if (publisherState !== 'attached') {
     if (!process.stdin.isTTY) {

@@ -1,5 +1,7 @@
 import { execFromRoot } from '@mnaoumov/typescript-dev-toolkit/root';
 
+import { findUnfinishedReleaseRun } from './helpers/duplicate-release.ts';
+
 async function assertGitRepoClean(): Promise<void> {
   try {
     const stdout = await execFromRoot('git status --porcelain --untracked-files=all', { isQuiet: true });
@@ -20,6 +22,13 @@ async function main(): Promise<void> {
   const isBeta = releaseKind === 'beta';
   const shaOutput = await execFromRoot('git rev-parse HEAD', { isQuiet: true });
   const sha = shaOutput.trim();
+
+  // Not a failure: the release that was asked for is on its way, only not from this dispatch.
+  const unfinishedRun = await findUnfinishedReleaseRun(sha);
+  if (unfinishedRun) {
+    console.log(`${sha} is already being released by ${unfinishedRun.url}, so it was not dispatched again.`);
+    return;
+  }
 
   // Trigger the release workflow on main directly, passing the exact commit to
   // release as an input. The release branches no longer contain a proxy workflow,

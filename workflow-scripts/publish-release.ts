@@ -28,6 +28,7 @@ import {
   writeChangelog,
   writeReleaseNotes
 } from './helpers/changelog.ts';
+import { findReleaseTagOfCommit } from './helpers/duplicate-release.ts';
 import {
   annotateTag,
   commit,
@@ -47,6 +48,7 @@ import {
   buildScopedTagName,
   getLatestWrapperPackageName,
   getPackageRegistryState,
+  getPlaceholderPublishRefusal,
   getScopedPackageName,
   getTrustedPublisherInstructions,
   hasTrustedPublisher,
@@ -343,6 +345,21 @@ async function main(): Promise<void> {
   const branchNames = await getBranchNames('HEAD');
   const branchName = branchNames[0];
 
+  /*
+   * The second of two dispatches of one commit. The workflow's `concurrency` group held it until the first one
+   * ended, and the first one pushed its version bump, so the branch has moved off this commit. The release that
+   * was asked for exists, so this run ends green. It writes no `tagName`, which skips the steps after this one.
+   */
+  if (branchNames.length === 0) {
+    const headShaOutput = await execFromRoot('git rev-parse HEAD', { isQuiet: true });
+    const headSha = headShaOutput.trim();
+    const releaseTagName = await findReleaseTagOfCommit(headSha);
+    if (releaseTagName !== null) {
+      console.log(`::notice::${headSha} was already released as ${releaseTagName}, so this run has nothing to publish.`);
+      return;
+    }
+  }
+
   if (branchNames.length !== 1 || !branchName) {
     throw new Error(
       branchNames.length === 0
@@ -491,6 +508,15 @@ async function publishPackage(packageName: string, cwd?: string): Promise<void> 
       await execFromRoot('npm publish', publishOptions);
     }
   } catch (error) {
+    // The version is taken, so the publish right is not what is missing. Naming the trusted publisher here sent
+    // the reader of the 2026-12-22 double dispatch off to attach one the package already had.
+    if (error instanceof Error && getPlaceholderPublishRefusal(error.message) !== null) {
+      throw new Error(
+        `Publishing ${packageName} failed: npm already holds this version, staged or published. Another run most likely released it.`,
+        { cause: error }
+      );
+    }
+
     throw new Error(
       `Publishing ${packageName} failed.${await describeMissingPublishRight(packageName)}`,
       { cause: error }
