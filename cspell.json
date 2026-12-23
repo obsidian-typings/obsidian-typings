@@ -246,7 +246,8 @@
     "unemphasized"
   ],
   "ignoreRegExpList": [
-    "/GHSA(-[0-9a-z]{4}){3}/g"
+    "/GHSA(-[0-9a-z]{4}){3}/g",
+    "/thanks @[0-9a-z-]+(, @[0-9a-z-]+)*/gi"
   ],
   "ignoreWords": [],
   "import": [],
