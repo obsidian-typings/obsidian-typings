@@ -1,7 +1,6 @@
 name: Publish Release
-# Names the ref, because GitHub does not report a run's inputs. `release-impl.ts` reads it back from the title to
-# see that a commit is already being released.
-run-name: Publish Release ${{ inputs.ref }}
+# No `run-name`: GitHub's API then reports it as the workflow's own name, so whatever groups runs by name stops
+# seeing a green run as the successor of a red one.
 on:
   workflow_dispatch:
     inputs:
