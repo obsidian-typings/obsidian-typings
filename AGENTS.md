@@ -157,6 +157,12 @@ The globs are now the whole package: its config puts every file in the shared co
 
 The ESLint plugins the configs no longer import directly went out of both `package.json`s with the copies. They still arrive as dependencies of the toolkit. `eslint` stays, because it is the CLI, and the root keeps `eslint-plugin-astro`, which the shared configuration does not carry.
 
+### The dependency check on the release branches
+
+**The release branches run the same check, as a step of the release and not of `npm run build`** (2026-12-23). Both latest branches define `check:dependencies`, and `publish-release.ts` runs it with `--if-present` between `npm install` and `npm run build`. So an advisory or an undecided install script stops a release before anything is bumped, tagged or published. It is not a build step because `check-obsidian-package-update.ts` reads a failed build as "does not build with this `obsidian` version", drops the bump and files an issue that says so. It runs after the install because the check reads the blocked install scripts from `node_modules`. **Run `npm run check:dependencies` on the branch before dispatching a release.** Clear what it finds as on `main` above, on both branches.
+
+`allowScripts` there denies `dprint` and `esbuild`, as on `main`. `bun` was removed rather than decided: only `release:beta` used it, and its binary is a stub until the install script runs, so that command could not start. `release` and `release:beta` now both load their script from `main` through `jiti`, and share `workflow-scripts/helpers/run-release.ts`.
+
 ## Pinned Versions
 
 An **exact** version (no `^`) is how a dependency is held back here, and it is also what makes it invisible to `update-npm-deps.ps1`: that script upgrades caret ranges and *silently* skips exact pins. Nothing will ever remind you a pin is stale, so every pin carries a row in [`pinned-versions.json`](pinned-versions.json) naming the condition that releases it and the command that tests that condition.
