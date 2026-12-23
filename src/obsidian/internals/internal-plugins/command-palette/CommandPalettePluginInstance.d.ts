@@ -1,9 +1,9 @@
 import type {
   App,
-  Command,
-  SettingTab
+  Command
 } from 'obsidian';
 
+import type { InternalPluginInstanceSettingTab } from '../../setting-tabs/InternalPluginInstanceSettingTab.d.ts';
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { CommandPaletteModal } from './CommandPaletteModal.d.ts';
 import type { CommandPaletteOptions } from './CommandPaletteOptions.d.ts';
@@ -47,7 +47,7 @@ export interface CommandPalettePluginInstance extends InternalPluginInstance<Com
   recentCommands: string[];
 
   /** The settings tab of the plugin, or `null` while it is disabled. */
-  settingTab: null | SettingTab;
+  settingTab: InternalPluginInstanceSettingTab<CommandPalettePluginInstance> | null;
 
   /**
    * Get the list of available commands for the palette.
