@@ -1,7 +1,6 @@
 import type {
   CliFlags,
-  CliHandler,
-  SettingTab
+  CliHandler
 } from 'obsidian';
 
 import type { InternalPlugin } from '../InternalPlugin.d.ts';
@@ -14,11 +13,6 @@ import type { FileExplorerPluginInstance } from './FileExplorerPluginInstance.d.
  * @unofficial
  */
 export interface FileExplorerPlugin extends InternalPlugin<FileExplorerPluginInstance> {
-  /**
-   * The plugin's registered setting tab, if any.
-   */
-  settingTab?: SettingTab;
-
   /**
    * Registers a CLI handler for the file explorer.
    *
