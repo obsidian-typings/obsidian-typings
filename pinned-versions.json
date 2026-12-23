@@ -2,10 +2,10 @@
   "pins": {
     "@microsoft/api-extractor": {
       "section": "overrides",
-      "why": "A nested override, `{ \"minimatch\": \"^11.0.5\" }`, clearing GHSA-g3hv-75wg-m249 (minimatch <11.0.1) for api-extractor alone. api-extractor 7.60.1 (latest) pins minimatch at the exact 10.2.3, and its only call is `minimatch(dependencyName, pattern)` in `Collector.js`, which minimatch 11 keeps. Scoped rather than global because minimatch 11 drops `makeRe`, `matchOne` and the default export, which other consumers may still use.",
-      "check": "node -e \"process.stdout.write(JSON.parse(require('node:fs').readFileSync('node_modules/@microsoft/api-extractor/package.json','utf8')).dependencies.minimatch)\"",
-      "expect": "10.2.3",
-      "manualCheck": "Remove the override when api-extractor admits minimatch >=11.0.1, then reinstall and rerun npm audit and `npm run build`, which runs build:extract-api."
+      "why": "A nested override, `{ \"semver\": \"$semver\" }`, clearing GHSA-rfgr-cjwv-66j6 (semver 7.0.0 - 7.8.5, fixed in 7.8.6) for api-extractor and the @rushstack/node-core-library under it. Both 7.61.2 (latest) and node-core-library declare semver ~7.7.4, which excludes the fix. It follows this package's own semver devDependency.",
+      "check": "node -e \"process.stdout.write(JSON.parse(require('node:fs').readFileSync('node_modules/@microsoft/api-extractor/package.json','utf8')).dependencies.semver)\"",
+      "expect": "~7.7.4",
+      "manualCheck": "Remove the override when api-extractor and @rushstack/node-core-library admit semver >=7.8.6, then reinstall and rerun npm audit and `npm run build`, which runs build:extract-api."
     },
     "eslint-plugin-tsdoc": {
       "section": "overrides",
