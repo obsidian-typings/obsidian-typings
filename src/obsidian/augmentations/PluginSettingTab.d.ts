@@ -11,6 +11,13 @@ declare module 'obsidian' {
    */
   interface PluginSettingTab extends SettingTab {
     /**
+     * The plugin that the tab belongs to.
+     *
+     * @unofficial
+     */
+    plugin: Plugin;
+
+    /**
      * Constructor.
      *
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<PluginSettingTab\>}.

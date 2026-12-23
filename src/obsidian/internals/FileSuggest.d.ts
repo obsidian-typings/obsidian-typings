@@ -1,9 +1,10 @@
 import type { EditorSuggest } from 'obsidian';
 
+import type { EditorSuggests } from './EditorSuggests.d.ts';
 import type { FileSuggestManager } from './FileSuggestManager.d.ts';
 
 /**
- * Editor suggestion provider for file and link autocompletion.
+ * The editor suggest that completes a `[[` link. It is the first of {@link EditorSuggests.suggests}.
  *
  * @typeParam T - The type of the suggestion items.
  * @public
@@ -11,7 +12,7 @@ import type { FileSuggestManager } from './FileSuggestManager.d.ts';
  */
 export interface FileSuggest<T> extends EditorSuggest<T> {
   /**
-   * Manages fetching of suggestions from metadatacache.
+   * Finds the files, headings, blocks and display texts to suggest.
    */
   suggestManager: FileSuggestManager;
 }

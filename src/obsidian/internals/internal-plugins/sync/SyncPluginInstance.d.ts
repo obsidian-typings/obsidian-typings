@@ -4,11 +4,11 @@ import type {
   EventRef,
   Events,
   Menu,
-  SettingTab,
   TAbstractFile,
   Vault
 } from 'obsidian';
 
+import type { SyncSettingTab } from '../../setting-tabs/SyncSettingTab.d.ts';
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { SyncBackoff } from './SyncBackoff.d.ts';
 import type { SyncEncryptionProvider } from './SyncEncryptionProvider.d.ts';
@@ -130,7 +130,7 @@ export interface SyncPluginInstance extends InternalPluginInstance<SyncPlugin>, 
   serverFiles: Record<string, SyncServerFile>;
 
   /** The settings tab of the plugin. */
-  settingTab: SettingTab;
+  settingTab: SyncSettingTab;
 
   /** The reason each skipped file was last skipped, keyed by vault path, so the same reason is logged once. */
   skippedFiles: Record<string, string>;

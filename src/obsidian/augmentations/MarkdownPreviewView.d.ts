@@ -1,5 +1,4 @@
 import type { getMarkdownPreviewViewConstructor } from '../implementations/constructors/augmentations/getMarkdownPreviewViewConstructor.d.ts';
-import type { ReadViewRenderer } from '../internals/ReadViewRenderer.d.ts';
 
 export {};
 
@@ -27,7 +26,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    renderer: ReadViewRenderer;
+    renderer: MarkdownPreviewRenderer;
 
     /**
      * Search instance for in-document search, or `null` if inactive.

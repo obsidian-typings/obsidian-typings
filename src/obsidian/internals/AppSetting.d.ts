@@ -2,12 +2,14 @@ import type {
   App,
   EventRef,
   Modal,
+  PluginSettingTab,
   SearchComponent,
   SettingTab
 } from 'obsidian';
 
 import type { getAppSettingConstructor } from '../implementations/constructors/internals/getAppSettingConstructor.d.ts';
-import type { HotkeysSettingTab } from './HotkeysSettingTab.d.ts';
+import type { BuiltInSettingTabsMapping } from './setting-tabs/BuiltInSettingTabsMapping.d.ts';
+import type { InternalPluginSettingTab } from './setting-tabs/InternalPluginSettingTab.d.ts';
 
 /**
  * The settings modal for the application, managing core and plugin setting tabs.
@@ -74,7 +76,7 @@ export interface AppSetting extends Modal {
   /**
    * List of all plugin tabs (core and community, ordered by precedence).
    */
-  pluginTabs: SettingTab[];
+  pluginTabs: (InternalPluginSettingTab | PluginSettingTab)[];
 
   /**
    * The popout-window handle when the settings are popped out, or `null`.
@@ -203,6 +205,15 @@ export interface AppSetting extends Modal {
   constructor__?(app: App): this;
 
   /**
+   * Finds a built-in setting tab by its ID.
+   *
+   * @typeParam Id - The type of the tab ID.
+   * @param id - The tab ID.
+   * @returns The tab.
+   */
+  findTabById<Id extends keyof BuiltInSettingTabsMapping>(id: Id): BuiltInSettingTabsMapping[Id];
+
+  /**
    * Finds a core or plugin setting tab by its ID.
    *
    * @param id - The tab ID.
@@ -302,7 +313,7 @@ export interface AppSetting extends Modal {
    * @param tab - Tab to check.
    * @returns Whether the tab is a plugin setting tab.
    */
-  isPluginSettingTab(tab: SettingTab): boolean;
+  isPluginSettingTab(tab: SettingTab): tab is InternalPluginSettingTab | PluginSettingTab;
 
   /**
    * Detects the second `g` of a Vim-style `gg` keypress, at most 500 ms after the first.
@@ -355,12 +366,13 @@ export interface AppSetting extends Modal {
   openTab(tab: SettingTab): void;
 
   /**
-   * Open the hotkeys setting tab by ID.
+   * Open a built-in setting tab by ID.
    *
-   * @param id - The hotkeys tab ID.
-   * @returns The hotkeys setting tab.
+   * @typeParam Id - The type of the tab ID.
+   * @param id - The tab ID.
+   * @returns The opened setting tab.
    */
-  openTabById(id: 'hotkeys'): HotkeysSettingTab;
+  openTabById<Id extends keyof BuiltInSettingTabsMapping>(id: Id): BuiltInSettingTabsMapping[Id];
 
   /**
    * Open a specific tab by ID.
