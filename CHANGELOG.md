@@ -789,7 +789,7 @@ This release has 1 new feature.
 
 ### New
 
-- Updated MultiSelect #131
+- Updated MultiSelect ([#131](https://github.com/obsidian-typings/obsidian-typings/pull/131), thanks @unxok)
 
 ## 4.48.0 (2025-08-30, obsidian-public-1.9.12)
 
@@ -880,7 +880,7 @@ This release has 2 new features.
 ### New
 
 - cleanup GetTypeInfoOptions
-- Updated MetadataTypeManager.getTypeInfo() #130
+- Updated MetadataTypeManager.getTypeInfo() ([#130](https://github.com/obsidian-typings/obsidian-typings/pull/130), thanks @unxok)
 
 ## 4.37.0 (2025-08-26)
 
@@ -897,7 +897,7 @@ This release has 2 new features and 1 fix.
 ### New
 
 - cleanup GetTypeInfoOptions
-- Updated MetadataTypeManager.getTypeInfo() #130
+- Updated MetadataTypeManager.getTypeInfo() ([#130](https://github.com/obsidian-typings/obsidian-typings/pull/130), thanks @unxok)
 
 ### Fixed
 
@@ -965,11 +965,11 @@ This release has 3 new features.
 
 - revisit all PropertyWidgetComponents
 - fuzzySearch/prepareQuery
-- Various MetadataTypeManager related updates #128
+- Various MetadataTypeManager related updates ([#128](https://github.com/obsidian-typings/obsidian-typings/pull/128), thanks @unxok)
 
 ## 4.25.0 (2025-08-22, obsidian-catalyst-1.9.11)
 
-- Created PropertyPropertyWidgetComponent and updated entry in MetadataTypeManagerRegisteredTypeWidgetsRecord
+- Created PropertyPropertyWidgetComponent and updated entry in MetadataTypeManagerRegisteredTypeWidgetsRecord ([#126](https://github.com/obsidian-typings/obsidian-typings/pull/126), thanks @unxok)
 - Removed unused import
 - PropertyComponentBase does not extend Component
 - Removed metadataEditor property from PropertyRenderContext
@@ -1100,7 +1100,7 @@ This release has 1 new feature.
 
 ### New
 
-- extend isUserEvent() with overloads #122
+- extend isUserEvent() with overloads ([#122](https://github.com/obsidian-typings/obsidian-typings/pull/122), thanks @kotaindah55)
 
 ## 3.13.5 (2025-07-29)
 
@@ -1168,7 +1168,7 @@ This release has 1 new feature and 1 other change.
 
 ### New
 
-- Add documentation for the graph and fix some errors #121
+- Add documentation for the graph and fix some errors ([#121](https://github.com/obsidian-typings/obsidian-typings/pull/121), thanks @ElsaTam)
 
 ### Other changes
 
@@ -1246,7 +1246,7 @@ This release has 1 fix.
 
 ### Fixed
 
-- incorrect type of setState #120
+- incorrect type of setState ([#120](https://github.com/obsidian-typings/obsidian-typings/pull/120), thanks @kotaindah55)
 
 ## 3.8.1 (2025-05-22)
 
@@ -1265,7 +1265,7 @@ This release has 4 new features and 6 fixes. 1 maintenance commit (tests, build,
 - improve Webviewer plugin typings
 - add CodeMirror augmentations based on Obsidian-patched CM modules
 - add `LanguageState` interface
-- Improve Webviewer plugin and CodeMirror typings, and fix editor.activeCM #119
+- Improve Webviewer plugin and CodeMirror typings, and fix editor.activeCM ([#119](https://github.com/obsidian-typings/obsidian-typings/pull/119), thanks @kotaindah55)
 
 ### Fixed
 
@@ -1299,7 +1299,7 @@ This release has 5 new features and 6 fixes. 4 maintenance commits (tests, build
 - add `TreeRoot`
 - add `TreeCollapsibleItem`
 - improve `FileExplorerView`
-- Made some improvements to Tree and FileExplorerView #117 #118
+- Made some improvements to Tree and FileExplorerView ([#117](https://github.com/obsidian-typings/obsidian-typings/pull/117), thanks @kotaindah55) ([#118](https://github.com/obsidian-typings/obsidian-typings/pull/118), thanks @kotaindah55)
 
 ### Fixed
 
@@ -1331,7 +1331,7 @@ This release has 8 new features and 6 fixes. 1 maintenance commit (tests, build,
 - add `FileTreeItemParent` type
 - add sort order for FileExplorerView
 - improve `FileExplorerView`
-- Made some improvements to Tree and FileExplorerView #117
+- Made some improvements to Tree and FileExplorerView ([#117](https://github.com/obsidian-typings/obsidian-typings/pull/117), thanks @kotaindah55)
 
 ### Fixed
 
@@ -1470,7 +1470,7 @@ This release has 2 new features, 1 fix and 1 other change.
 
 ### New
 
-- Add initGraphics, destroyGraphics and iframeEl to GraphRenderer #116
+- Add initGraphics, destroyGraphics and iframeEl to GraphRenderer ([#116](https://github.com/obsidian-typings/obsidian-typings/pull/116), thanks @ElsaTam)
 - Graph
 
 ### Fixed
@@ -1635,7 +1635,7 @@ This release has 1 new feature.
 
 ### New
 
-- improve GraphEngine type #114
+- improve GraphEngine type ([#114](https://github.com/obsidian-typings/obsidian-typings/pull/114), thanks @d7sd6u)
 
 ## 2.30.0 (2025-02-24)
 
@@ -1643,7 +1643,7 @@ This release has 2 new features.
 
 ### New
 
-- improve GraphEngine type #114
+- improve GraphEngine type ([#114](https://github.com/obsidian-typings/obsidian-typings/pull/114), thanks @d7sd6u)
 - improve FileSystemWatchHandler type
 
 ## 2.29.1 (2025-02-24)
@@ -1670,7 +1670,7 @@ This release has 2 new features.
 
 ### New
 
-- improve EmbedRegistryEmbedByExtensionRecord type #112
+- improve EmbedRegistryEmbedByExtensionRecord type ([#112](https://github.com/obsidian-typings/obsidian-typings/pull/112), thanks @d7sd6u)
 - add all EmbeddableConstructors
 
 ## 2.27.0 (2025-02-20)
@@ -1698,7 +1698,7 @@ This release has 4 new features and 9 fixes.
 
 - improve types related to metadataCache and file adapters
 - improve Reference type
-- A few improvements to filesystem-related APIs #110
+- A few improvements to filesystem-related APIs ([#110](https://github.com/obsidian-typings/obsidian-typings/pull/110), thanks @d7sd6u)
 - extract nested objects
 
 ### Fixed
@@ -1827,7 +1827,7 @@ This release has 1 new feature.
 
 ### New
 
-- Add new typings to the graph core plugin #108
+- Add new typings to the graph core plugin ([#108](https://github.com/obsidian-typings/obsidian-typings/pull/108), thanks @ElsaTam)
 
 ## 2.20.2 (2025-02-12)
 
@@ -1967,9 +1967,9 @@ This release has 3 new features.
 
 ### New
 
-- Add options to DailyNotesPluginInstance #104
+- Add options to DailyNotesPluginInstance ([#104](https://github.com/obsidian-typings/obsidian-typings/pull/104), thanks @MellowYeller)
 - more DailyNotesPluginInstance
-- Add engine and renderer to views #105
+- Add engine and renderer to views ([#105](https://github.com/obsidian-typings/obsidian-typings/pull/105), thanks @ElsaTam)
 
 ## 2.12.0 (2025-01-12)
 
@@ -1977,7 +1977,7 @@ This release has 2 new features and 3 fixes.
 
 ### New
 
-- Add typings for the graph plugin #103
+- Add typings for the graph plugin ([#103](https://github.com/obsidian-typings/obsidian-typings/pull/103), thanks @ElsaTam)
 - GraphPluginInstance unknowns
 
 ### Fixed
@@ -1993,7 +1993,7 @@ This release has 2 new features, 2 fixes, 3 documentation changes and 1 other ch
 ### New
 
 - GraphPluginInstance unknowns
-- Add typings for the graph plugin #103
+- Add typings for the graph plugin ([#103](https://github.com/obsidian-typings/obsidian-typings/pull/103), thanks @ElsaTam)
 
 ### Fixed
 
@@ -2056,7 +2056,7 @@ This release has 2 new features and 1 fix.
 
 ### New
 
-- added typings for SearchComponent ([#102](https://github.com/obsidian-typings/obsidian-typings/issues/102))
+- added typings for SearchComponent ([#102](https://github.com/obsidian-typings/obsidian-typings/pull/102), thanks @unxok)
 - update Components
 
 ### Fixed
@@ -2137,7 +2137,7 @@ This release has maintenance changes only. 2 maintenance commits (tests, build, 
 
 ## 2.3.2 (2024-11-13)
 
-This release has 1 new feature and 1 fix.
+This release has 1 new feature, 1 fix and 1 documentation change.
 
 ### New
 
@@ -2146,6 +2146,10 @@ This release has 1 new feature and 1 fix.
 ### Fixed
 
 - CustomArrayDictImpl.add
+
+### Documentation
+
+- add the documentation website ([#98](https://github.com/obsidian-typings/obsidian-typings/pull/98), thanks @Fevol)
 
 ## 2.3.1-beta.1 (2024-11-08)
 
@@ -2171,9 +2175,9 @@ This release has 48 new features, 17 fixes and 1 other change.
 - add TFile/TFolder/TAbstractFile methods
 - add ShareReceiver
 - add all Workspace events
-- getLinkSuggestions() sometimes has alias property ([#85](https://github.com/obsidian-typings/obsidian-typings/issues/85))
+- getLinkSuggestions() sometimes has alias property ([#85](https://github.com/obsidian-typings/obsidian-typings/pull/85), thanks @unxok)
 - Extended typings for MarkdownPreviewRenderer
-- Add typings to MarkdownPreviewRenderer and fix contributing.md formatting ([#86](https://github.com/obsidian-typings/obsidian-typings/issues/86))
+- Add typings to MarkdownPreviewRenderer and fix contributing.md formatting ([#86](https://github.com/obsidian-typings/obsidian-typings/pull/86), thanks @unxok)
 - add more hidden exported types
 - extract CapacitorAdapter
 - MarkdownPreviewSection
@@ -2181,7 +2185,7 @@ This release has 48 new features, 17 fixes and 1 other change.
 - fix getAvailablePathForAttachments signature
 - getBacklinksForFile change to return ReferenceCache
 - Updated PropertyRenderContext.onChange
-- Updated PropertyRenderContext.onChange ([#87](https://github.com/obsidian-typings/obsidian-typings/issues/87))
+- Updated PropertyRenderContext.onChange ([#87](https://github.com/obsidian-typings/obsidian-typings/pull/87), thanks @unxok)
 - update LinkResolverQueue
 - use posix
 - MetadataCache
@@ -2196,15 +2200,15 @@ This release has 48 new features, 17 fixes and 1 other change.
 - BacklinkPluginInstance
 - bookmarks
 - Bookmark
-- added fileManager.renameProperty() ([#89](https://github.com/obsidian-typings/obsidian-typings/issues/89))
+- added fileManager.renameProperty() ([#89](https://github.com/obsidian-typings/obsidian-typings/pull/89), thanks @unxok)
 - App
 - more types
 - Canvas plugin
-- Added colorPickerEl property to ColorComponent ([#90](https://github.com/obsidian-typings/obsidian-typings/issues/90))
+- Added colorPickerEl property to ColorComponent ([#90](https://github.com/obsidian-typings/obsidian-typings/pull/90), thanks @unxok)
 - add ColorComponent functions
 - WorkspaceItem / WorkspaceSidedock
-- Update Tree.d.ts ([#94](https://github.com/obsidian-typings/obsidian-typings/issues/94))
-- Updated typings for ProgressBarComponent ([#96](https://github.com/obsidian-typings/obsidian-typings/issues/96))
+- Update Tree.d.ts ([#94](https://github.com/obsidian-typings/obsidian-typings/pull/94), thanks @3C0D)
+- Updated typings for ProgressBarComponent ([#96](https://github.com/obsidian-typings/obsidian-typings/pull/96), thanks @unxok)
 - add method
 - add type guards
 - Update ConfigItems
@@ -2285,7 +2289,7 @@ This release has 2 new features and 1 fix. 1 maintenance commit (tests, build, C
 ### New
 
 - add method
-- Updated typings for ProgressBarComponent ([#96](https://github.com/obsidian-typings/obsidian-typings/issues/96))
+- Updated typings for ProgressBarComponent ([#96](https://github.com/obsidian-typings/obsidian-typings/pull/96), thanks @unxok)
 
 ### Fixed
 
@@ -2297,7 +2301,7 @@ This release has 1 new feature, 1 fix and 2 documentation changes. 2 maintenance
 
 ### New
 
-- Update Tree.d.ts ([#94](https://github.com/obsidian-typings/obsidian-typings/issues/94))
+- Update Tree.d.ts ([#94](https://github.com/obsidian-typings/obsidian-typings/pull/94), thanks @3C0D)
 
 ### Fixed
 
@@ -2316,12 +2320,12 @@ This release has 16 new features, 2 fixes and 1 other change. 49 maintenance com
 
 - WorkspaceItem / WorkspaceSidedock
 - add ColorComponent functions
-- Added colorPickerEl property to ColorComponent ([#90](https://github.com/obsidian-typings/obsidian-typings/issues/90))
+- Added colorPickerEl property to ColorComponent ([#90](https://github.com/obsidian-typings/obsidian-typings/pull/90), thanks @unxok)
 - more types
 - Canvas plugin
 - Bookmark
 - App
-- added fileManager.renameProperty() ([#89](https://github.com/obsidian-typings/obsidian-typings/issues/89))
+- added fileManager.renameProperty() ([#89](https://github.com/obsidian-typings/obsidian-typings/pull/89), thanks @unxok)
 - bookmarks
 - BacklinkPluginInstance
 - requestSaveConfig
@@ -2427,7 +2431,7 @@ This release has 1 new feature.
 
 ### New
 
-- Updated PropertyRenderContext.onChange ([#87](https://github.com/obsidian-typings/obsidian-typings/issues/87))
+- Updated PropertyRenderContext.onChange ([#87](https://github.com/obsidian-typings/obsidian-typings/pull/87), thanks @unxok)
 
 ## 2.2.1-beta.19 (2024-09-18)
 
@@ -2466,7 +2470,7 @@ This release has 1 new feature and 1 other change. 3 maintenance commits (tests,
 
 ### New
 
-- Add typings to MarkdownPreviewRenderer and fix contributing.md formatting ([#86](https://github.com/obsidian-typings/obsidian-typings/issues/86))
+- Add typings to MarkdownPreviewRenderer and fix contributing.md formatting ([#86](https://github.com/obsidian-typings/obsidian-typings/pull/86), thanks @unxok)
 
 ### Other changes
 
@@ -2478,7 +2482,7 @@ This release has 1 new feature. 4 maintenance commits (tests, build, CI, refacto
 
 ### New
 
-- getLinkSuggestions() sometimes has alias property ([#85](https://github.com/obsidian-typings/obsidian-typings/issues/85))
+- getLinkSuggestions() sometimes has alias property ([#85](https://github.com/obsidian-typings/obsidian-typings/pull/85), thanks @unxok)
 
 ## 2.2.1-beta.13 (2024-09-11)
 
@@ -2672,11 +2676,11 @@ This release has 1 new feature. 7 maintenance commits (tests, build, CI, refacto
 
 ## 1.1.1
 
-- Fix incorrect return type for `loadLocalStorage` function
+- Fix incorrect return type for `loadLocalStorage` function ([#49](https://github.com/obsidian-typings/obsidian-typings/pull/49), thanks @4Source)
 
 ## 1.1.0
 
-- Add typings for Live Preview Editor instances (`MarkdownView`, `MarkdownEditView`, `MarkdownScrollableEditView`, ...)
+- Add typings for Live Preview Editor instances (`MarkdownView`, `MarkdownEditView`, `MarkdownScrollableEditView`, ...) ([#46](https://github.com/obsidian-typings/obsidian-typings/pull/46), thanks @Fevol)
 - Improved typings for `MetadataEditor` and `PropertyWidgetType`
 - Add basic typings for Vim CM plugin to `@codemirror/view` module
 - Moved all interfaces and classes under the `obsidian` module
@@ -2687,11 +2691,11 @@ This release has 1 new feature. 7 maintenance commits (tests, build, CI, refacto
 ## 1.0.8
 
 - Add `aliases` widget type to `PropertyWidgetType`
-- Allow arbitrary widgets for `PropertyWidgetType`
+- Allow arbitrary widgets for `PropertyWidgetType` ([#44](https://github.com/obsidian-typings/obsidian-typings/pull/44), thanks @SkepticMystic)
 
 ## 1.0.7
 
-- Fix `setType` and `unsetType` of `app.metadataTypeManager` not being marked as `async`
+- Fix `setType` and `unsetType` of `app.metadataTypeManager` not being marked as `async` ([#43](https://github.com/obsidian-typings/obsidian-typings/pull/43), thanks @SkepticMystic)
 
 ## 1.0.6
 
@@ -2712,7 +2716,8 @@ This release has 1 new feature. 7 maintenance commits (tests, build, CI, refacto
   - **Workspace Leaf:** `history-change`, `leaf-menu`
 - Added missing typings for `Menu` and `MenuItem` classes
 - Added missing typings for `Tree` and `TreeItem` classes (used in `Outline` and `FileExplorer` plugin views)
-- Set vertical height for a split leaf item via `setDimension`
+- Set vertical height for a split leaf item via `setDimension` ([#34](https://github.com/obsidian-typings/obsidian-typings/pull/34), thanks @chrisgrieser)
+- Made `PluginManifest.dir` and `PluginManifest.isDesktopOnly` optional, as Obsidian does ([#37](https://github.com/obsidian-typings/obsidian-typings/pull/37), thanks @4Source)
 - Bumped `electron-types` version
 
 ## v1.0.3
@@ -2735,3 +2740,4 @@ This release has 1 new feature. 7 maintenance commits (tests, build, CI, refacto
 
 - Made package installable via npm
 - Clarified README, added contribution guidelines
+- Fixed the description of `app.plugins.loadManifest` ([#17](https://github.com/obsidian-typings/obsidian-typings/pull/17), thanks @RyotaUshio)
