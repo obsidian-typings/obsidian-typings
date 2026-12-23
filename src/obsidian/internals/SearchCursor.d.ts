@@ -11,9 +11,9 @@ export interface SearchCursor {
   /**
    * Current editor search position.
    *
-   * @returns The current search position range.
+   * @returns The range of the current match, or `null` before the first search, after a search that found nothing, and after a change of the document that dropped the match.
    */
-  current(): EditorRange;
+  current(): EditorRange | null;
 
   /**
    * All search results.
@@ -23,18 +23,18 @@ export interface SearchCursor {
   findAll(): EditorRange[];
 
   /**
-   * Next editor search position.
+   * Next editor search position. Starts again from the beginning of the document when nothing is left below.
    *
-   * @returns The next search position range.
+   * @returns The range of the next match, or `null` if the document has no match.
    */
-  findNext(): EditorRange;
+  findNext(): EditorRange | null;
 
   /**
-   * Previous editor search position.
+   * Previous editor search position. Starts again from the end of the document when nothing is left above.
    *
-   * @returns The previous search position range.
+   * @returns The range of the previous match, or `null` if the document has no match.
    */
-  findPrevious(): EditorRange;
+  findPrevious(): EditorRange | null;
 
   /**
    * Get the position of the current match among all the matches.
