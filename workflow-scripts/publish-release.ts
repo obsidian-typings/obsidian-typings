@@ -24,10 +24,15 @@ import {
   prependChangelogSection,
   readChangelog,
   RELEASE_NOTES_FILE_NAME,
+  REPOSITORY_URL,
   resolveCommitRange,
   writeChangelog,
   writeReleaseNotes
 } from './helpers/changelog.ts';
+import {
+  assertContributorsCredited,
+  readContributorCredits
+} from './helpers/contributor-credits.ts';
 import { findReleaseTagOfCommit } from './helpers/duplicate-release.ts';
 import {
   annotateTag,
@@ -588,15 +593,20 @@ async function pushRelease(nextVersion: string, scopedPackageName: string, scope
 async function updateChangelog(branchName: string, branchSpec: BranchSpec, currentVersion: string, nextVersion: string): Promise<string[]> {
   const commitRange = await resolveCommitRange(buildScopedTagName(branchSpec, currentVersion));
   const breakingChanges = await getBreakingChanges(commitRange);
+  const entries = await getChangelogEntries(commitRange);
+  const creditsByCommit = await readContributorCredits({ entries, gitRange: commitRange.gitRange, repositoryUrl: REPOSITORY_URL });
   const section = composeChangelogSection({
     apiSurfaceDiff: await getApiSurfaceDiff(commitRange.baseTagName),
     branchName,
     breakingChanges,
     commitRange,
-    entries: await getChangelogEntries(commitRange),
+    creditsByCommit,
+    entries,
     tagName: buildScopedTagName(branchSpec, nextVersion),
     version: nextVersion
   });
+
+  assertContributorsCredited(section, creditsByCommit);
 
   await writeReleaseNotes(section);
   await writeChangelog(prependChangelogSection(await readChangelog(), section));

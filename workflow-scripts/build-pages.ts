@@ -96,8 +96,7 @@ async function processChannel(channel: Channel, outputDirectory: string, cacheDi
   const channelOutputDirectory = `${outputDirectory}/${channel}`;
 
   const isCacheValid = !shouldForce
-    && cached !== null
-    && cached.branch === current.branch
+    && cached?.branch === current.branch
     && cached.docsTreeHash === current.docsTreeHash;
 
   if (isCacheValid) {

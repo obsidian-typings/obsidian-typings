@@ -36,6 +36,9 @@
  * called out as breaking, which is the half a consumer of an unsignalled minor actually needs.
  */
 
+import type { PullRequestCredit } from '@mnaoumov/typescript-dev-toolkit/pull-request-credits';
+
+import { renderPullRequestCredits } from '@mnaoumov/typescript-dev-toolkit/pull-request-credits';
 import {
   execFromRoot,
   getRootFolder
@@ -47,6 +50,7 @@ import {
 import { join } from 'node:path/posix';
 
 import type { ApiSurfaceDiff } from './api-surface.ts';
+import type { CreditsByCommit } from './contributor-credits.ts';
 
 import { composeApiChangeLines } from './api-surface.ts';
 import { parseBranchSpec } from './branch-spec.ts';
@@ -128,7 +132,7 @@ const MERGE_SUBJECT_REG_EXP = /^Merge(?: branch| remote-tracking| pull request)?
 /**
  * The GitHub repository every link a section carries points into.
  */
-const REPOSITORY_URL = 'https://github.com/obsidian-typings/obsidian-typings';
+export const REPOSITORY_URL = 'https://github.com/obsidian-typings/obsidian-typings';
 
 /**
  * How many characters of a commit hash a section shows, which is git's own default abbreviation.
@@ -212,6 +216,12 @@ export interface ComposeChangelogSectionParams {
   readonly commitRange: CommitRange;
 
   /**
+   * The contributors to thank, by the landing that carries their pull request, as `readContributorCredits` read
+   * them. None when omitted.
+   */
+  readonly creditsByCommit?: CreditsByCommit;
+
+  /**
    * One line per landing, as {@link getChangelogEntries} collected them.
    */
   readonly entries: readonly ChangelogEntry[];
@@ -255,6 +265,8 @@ interface ReadCommitMessagesOptions {
  * said which branch or which commits it described -- while the release page itself named `main`, since the
  * action was given no `target_commitish`. Each line links its commit for the same reason.
  *
+ * A line that landed another person's pull request ends by linking it and thanking its author.
+ *
  * @param params - See {@link ComposeChangelogSectionParams}.
  * @returns The section, with no trailing newline.
  */
@@ -264,6 +276,7 @@ export function composeChangelogSection(params: ComposeChangelogSectionParams): 
     branchName,
     breakingChanges,
     commitRange,
+    creditsByCommit = new Map<string, readonly PullRequestCredit[]>(),
     entries,
     tagName,
     version
@@ -271,6 +284,15 @@ export function composeChangelogSection(params: ComposeChangelogSectionParams): 
 
   const breakingSet = new Set(breakingChanges.map((entry) => entry.subject));
   const otherEntries = entries.filter((entry) => !breakingSet.has(entry.subject));
+  // A breaking line stands for every entry with its subject, and its own commit may be a branch commit the credits
+  // do not know, so its credits are those of the entries it stands for.
+  const breakingLines = breakingChanges.map((breakingChange) =>
+    toBullet(
+      breakingChange,
+      entries.filter((entry) => entry.subject === breakingChange.subject).flatMap((entry) => creditsByCommit.get(entry.commitHash) ?? [])
+    )
+  );
+  const otherLines = otherEntries.map((entry) => toBullet(entry, creditsByCommit.get(entry.commitHash)));
   const lines = [`## ${version}`, '', ...composeSourceLines(branchName, commitRange, tagName), ''];
   const apiChangeLines = apiSurfaceDiff && commitRange.baseTagName !== null
     ? composeApiChangeLines(apiSurfaceDiff, commitRange.baseTagName)
@@ -279,13 +301,13 @@ export function composeChangelogSection(params: ComposeChangelogSectionParams): 
   if (entries.length === 0 && breakingChanges.length === 0) {
     lines.push('- No changes recorded since the previous release.');
   } else if (breakingChanges.length > 0) {
-    lines.push('### Breaking changes', '', ...toBulletList(breakingChanges));
+    lines.push('### Breaking changes', '', ...breakingLines);
 
     if (otherEntries.length > 0) {
-      lines.push('', '### Other changes', '', ...toBulletList(otherEntries));
+      lines.push('', '### Other changes', '', ...otherLines);
     }
   } else {
-    lines.push(...toBulletList(otherEntries));
+    lines.push(...otherLines);
   }
 
   if (apiChangeLines.length > 0) {
@@ -594,10 +616,11 @@ function resolveFromRoot(fileName: string): string {
 }
 
 /**
- * Renders entries as a markdown bullet list, each linking the commit it came from.
+ * Renders an entry as a markdown bullet linking the commit it came from, ending with its credits.
  */
-function toBulletList(entries: readonly ChangelogEntry[]): string[] {
-  return entries.map((entry) => `- ${entry.subject} ([\`${entry.commitHash.slice(0, SHORT_COMMIT_HASH_LENGTH)}\`](${REPOSITORY_URL}/commit/${entry.commitHash}))`);
+function toBullet(entry: ChangelogEntry, credits: readonly PullRequestCredit[] = []): string {
+  const commitLink = `[\`${entry.commitHash.slice(0, SHORT_COMMIT_HASH_LENGTH)}\`](${REPOSITORY_URL}/commit/${entry.commitHash})`;
+  return renderPullRequestCredits(`- ${entry.subject} (${commitLink})`, credits);
 }
 
 /**
