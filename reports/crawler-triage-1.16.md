@@ -76,6 +76,34 @@ What the server sends was typed from the fields that `app.js` reads. A response 
 
 A new member of a built-in tab goes on that tab's type, never on `SettingTab`. The crawler still reports the group, because it names every built-in tab `SettingTab` by path. To check a new version, look each reported name up in `internals/setting-tabs/`: on both harvests, every one is declared there.
 
+## Names that occur nowhere in the source
+
+A later pass on the same day looked up every declared member name in the 1.16.2 `app.js`, and read each name with no occurrence in its owning class. Both maintained branches model 1.16.2 by then, so both took the same change.
+
+| Type | Change |
+| --- | --- |
+| `Editor` | `afterIndent` and `insertMathJax` removed, `triggerWikiLink` renamed to `triggerWikilink` |
+| `Menu` | `submenuConfig`, `onMenuClick` and `onMouseOver` removed. `submenuConfigs` is the real field. |
+| `FileView`, `GetRecentFilesOptions` | `getSyncViewState` and `showCanvas` removed |
+| `PlatformEx` | `mobileDeviceHeight` and `mobileKeyboardHeight` removed |
+| `AppVaultConfig` | `emacsyKeys`, `fileSortOrder`, `legacyEditor` and `slidingSidebar` removed, `mobileNavbarCommands` and `mobileToolbarButtons` added |
+| `AbstractFileTreeItem` | `startRename` and `stopRename` removed, `isFullTimeShown` renamed to `isFullTitleShown` |
+| `Multiselect` | `onOptionContextmenu` and `setOptionContextmenuHandler` removed |
+| `CodeMirrorEditor`, `CodeMirrorEditorOperation` | `getDeletedText`, `mapPos`, `changes` and `deletedText` removed. The operation holds a linked list of changes in `change`. |
+| `WidgetType` | `become` and `noReuse` removed. They were hooks of Obsidian's own CodeMirror build. The base class has neither, and the editor reads neither. Four widgets of the app still define `noReuse`, with no effect. |
+| `MarkdownBaseView`, `IFramedMarkdownEditor` | `cleanupLivePreview` replaced by `cleanupFns`, `cleanup` and `onCleanup`. The iframe editor's own field is `styleRelayCleanup`. |
+| `BasesQuery` | `setGlobalFilters` and `setViewFilters` replaced by `setFilters` |
+| `ReleaseNotesView` | `fetchReleaseNotes` replaced by `renderReleaseNotes` |
+| `WebviewerOpenUrlEventDetail` | `newLeaf` replaced by `leaf` |
+| `Workspace` | The event `browser:update-history` renamed to `webviewer:update-history` |
+| The property widget combobox, `SearchQuotedTextMatcher`, `SearchTextMatcher` | Declared again from their classes |
+
+The name check has false hits and blind spots:
+
+1. A name can live outside `app.js`. `ElectronWindow.focusTime` is set by `main.js`, `_browserViews` and `devToolsWebContents` belong to Electron, and the Vim, Pixi, PDF.js, Prism and other library types come from files of their own.
+2. `SearchMatcherGuards` is a type of this repository.
+3. A stale name that some other class still uses is not reported. `WidgetType.noReuse` was found only by reading the class next to `become`.
+
 ## Only on catalyst
 
 These do not exist in 1.15.1, so the public branch does not declare them:
@@ -109,4 +137,4 @@ The 1.15.1 harvest found these. They are gone or already declared on catalyst:
 | `DisplayObject`, `Container`, `Application` | The standalone Pixi mirror declares only what Obsidian's graph uses. The `/pixi` subpath gives the full upstream types. |
 | `BasesViewConfig`, `FileValue`, `MarkdownView` fields not observed | They are set only once the option is stored, the getter has run or the backlinks are shown. |
 
-The crawler looks for stale members only on views and module exports. The two removed `WebviewerPluginInstance` members were found by searching `app.js` for every declared name, which catches the types the crawler names by path.
+The crawler looks for stale members only on views and module exports. The two removed `WebviewerPluginInstance` members were found by searching `app.js` for every declared name, which catches the types the crawler names by path. The same search over every type is recorded under [Names that occur nowhere in the source](#names-that-occur-nowhere-in-the-source).
