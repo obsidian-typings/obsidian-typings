@@ -391,6 +391,14 @@ async function main(): Promise<void> {
   await assertCanPublish(branchSpec, isLatest);
 
   await execFromRoot('npm install');
+
+  /*
+   * A step of its own rather than one of `npm run build`: `check-obsidian-package-update.ts` reads a failed build as
+   * "does not build with this `obsidian` version" and drops the bump, so an advisory would be blamed on Obsidian.
+   * After the install, because the check needs `node_modules` to see which install scripts npm blocked.
+   * `--if-present`, because the older release branches do not have the script.
+   */
+  await execFromRoot('npm run --if-present check:dependencies');
   await execFromRoot('npm run build');
 
   const {
