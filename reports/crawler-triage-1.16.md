@@ -15,7 +15,7 @@ The 1.16.1 harvest was used on the 1.16.2 branch on purpose, so that the change 
 
 ## Result
 
-The 1.16.1 harvest reported 69 declared types before the changes and 18 after them. The 1.15.1 harvest reported 64 before and the same 18 after. They are explained under [Findings left as they are](#findings-left-as-they-are). The Sync and Publish classes among them were declared later the same day, see [Sync and Publish](#sync-and-publish).
+The 1.16.1 harvest reported 69 declared types before the changes and 18 after them. The 1.15.1 harvest reported 64 before and the same 18 after. They are explained under [Findings left as they are](#findings-left-as-they-are). The Sync and Publish classes among them were declared later the same day, see [Sync and Publish](#sync-and-publish). So were the `MarkdownPreviewRenderer` fields and the settings tabs, see [Preview renderer and settings tabs](#preview-renderer-and-settings-tabs).
 
 ## Corrected
 
@@ -65,6 +65,17 @@ These two class families were declared in a change of their own:
 
 What the server sends was typed from the fields that `app.js` reads. A response that it ignores is `unknown`. On the same harvests the six types report nothing more, except the optional `SyncView.previousRefreshDate`, which is set only once the list has been built.
 
+## Preview renderer and settings tabs
+
+1. `MarkdownPreviewRenderer` has its 29 instance fields. `RendererSection` is complete, and the renderer's methods take it instead of `unknown`.
+2. `ReadViewRenderer` was removed. It declared `MarkdownPreviewRenderer` a second time, for `MarkdownPreviewView.renderer`.
+3. Each built-in settings tab has its own type in `internals/setting-tabs/`, and `BuiltInSettingTabsMapping` maps the tab ids to them. `AppSetting.openTabById` and `.findTabById` return that type for a literal id.
+4. A core plugin's tab is an `InternalPluginInstanceSettingTab<Instance>`, because it adds only `plugin` and `instance`. Sync has `SyncSettingTab`. These tabs extend `SettingTab`, not `PluginSettingTab`, so `InternalPlugin.addSettingTab` takes the former.
+5. `FootnoteSuggest` was added. `FileSuggest`, the `[[` suggest, already held `suggestManager`.
+6. These were removed, because neither version has them: `SettingTab.installedPluginsEl` and `HotkeysSettingTab.updateHotkeyVisibility`. `setQuery` or `renderHotkeyList` replaces the latter. `SettingTab.plugin` moved to the tabs that have it.
+
+A new member of a built-in tab goes on that tab's type, never on `SettingTab`. The crawler still reports the group, because it names every built-in tab `SettingTab` by path. To check a new version, look each reported name up in `internals/setting-tabs/`: on both harvests, every one is declared there.
+
 ## Only on catalyst
 
 These do not exist in 1.15.1, so the public branch does not declare them:
@@ -73,6 +84,8 @@ These do not exist in 1.15.1, so the public branch does not declare them:
 2. `FileSuggestModal.attachRowEvents`, the additions to `QuickSwitcherModal`, and `NativeResults` with its helper types
 3. `BasesPluginInstance.getViewIcon`, `PropertiesPluginInstance.onPropertyMenu` and `.revealProperty`, and the `onLeafMenu` of the linked views
 4. `SyncView.isSharedVault` and `.setHideMyChanges`, and `SyncServer.getSocket`
+5. The native search and the filter menu of `HotkeysSettingTab`, `KeychainSettingTab.addButtonEl` and `.nativeSearch`, and `buildButtonOrderItems`, `buildEditorCommandsPageDef` and `buildNavbarPageDef` of `InterfaceSettingTab`. `buildToolbarPageDef` is in both, but builds the page of toolbar commands in 1.15.1 and the page of native editor toolbar buttons in 1.16.2.
+6. The `animate` and `keepTab` parameters of the `AppSetting` navigation methods
 
 ## Only on public
 
@@ -87,9 +100,9 @@ The 1.15.1 harvest found these. They are gone or already declared on catalyst:
 
 | Finding | Why |
 | --- | --- |
-| The instance fields of `MarkdownPreviewRenderer` | Real, and not declared yet. |
-| `SettingTab` | False. The members belong to the built-in tabs, which are subclasses. |
-| `EditorSuggest.suggestManager`, `.runnable` | False. They belong to the link and footnote suggests, which are subclasses. |
+| `SettingTab` | False. The members belong to the built-in tabs, which are subclasses and have their own types. |
+| `InternalPluginSettingTab.instance` | False. It belongs to `InternalPluginInstanceSettingTab`. |
+| `EditorSuggest.suggestManager`, `.runnable` | False. They belong to the link and footnote suggests, `FileSuggest` and `FootnoteSuggest`, which are subclasses. |
 | `Events` | False. The group is `Commands`, the bookmarks and Sync instances and the metadata type manager, named by the event paths that reach them. |
 | `GrammarValue` | False. The group is the `RegExp` objects of i18next. |
 | `WorkspaceLeaf.setDimension` | False. The leaf inherits it from `WorkspaceItem`. |
