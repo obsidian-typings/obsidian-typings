@@ -12,7 +12,7 @@
 
 - fix(daily-notes): type getDailyNote's date as an optional Moment ([`00fd2e9`](https://github.com/obsidian-typings/obsidian-typings/commit/00fd2e970b4a94fcc663a733107405675b373ec2))
 - fix(plugins): type Plugins.installPlugin as resolving a boolean ([`207723f`](https://github.com/obsidian-typings/obsidian-typings/commit/207723fcf7eeb4be51d801f0052ecdfc5a254a21))
-- feat(mathjax): type the render options and mark detachable methods this: void (#154) ([`1d221e8`](https://github.com/obsidian-typings/obsidian-typings/commit/1d221e8fa047f76ca0416b45aa169eab7552d60a))
+- feat(mathjax): type the render options and mark detachable methods this: void ([`1d221e8`](https://github.com/obsidian-typings/obsidian-typings/commit/1d221e8fa047f76ca0416b45aa169eab7552d60a)) ([#154](https://github.com/obsidian-typings/obsidian-typings/pull/154), thanks @superle3)
 - feat!: bring the internals typings in line with Obsidian 1.16.1 ([`48cd126`](https://github.com/obsidian-typings/obsidian-typings/commit/48cd12639908c987a7347377d0d18369e1d9367b))
 - feat(plugins): declare the Plugins 'changed' and InternalPlugins 'change' events ([`33f3691`](https://github.com/obsidian-typings/obsidian-typings/commit/33f3691e490b527e4ef3e6d8ab8a5ab6750a3f3d))
 
