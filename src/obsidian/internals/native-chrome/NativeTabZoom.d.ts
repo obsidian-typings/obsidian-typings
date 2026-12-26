@@ -1,3 +1,4 @@
+import type { NativeMessageHandler } from './NativeMessageHandler.d.ts';
 import type { NativeTabZoomCover } from './NativeTabZoomCover.d.ts';
 import type { NativeTabZoomRun } from './NativeTabZoomRun.d.ts';
 
@@ -10,6 +11,9 @@ import type { NativeTabZoomRun } from './NativeTabZoomRun.d.ts';
 export interface NativeTabZoom {
   /** The animation that is running, or `null`. */
   currentRun: NativeTabZoomRun | null;
+
+  /** Posts to the native side. */
+  handler: NativeMessageHandler;
 
   /** The id of the next animation. */
   nextId: number;
