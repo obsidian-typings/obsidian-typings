@@ -9,6 +9,7 @@ await wrapCliTask(async () => {
     'lint',
     'format:check',
     'build:validate-augmentation-coverage',
+    'build:validate-official-tsdoc',
     'build:compile',
     'build:validate-types',
     'build:generate-index',

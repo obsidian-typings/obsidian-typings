@@ -94,6 +94,7 @@
     "package.json"
   ],
   "scripts": {
+    "accept:official-tsdoc": "node scripts/accept-official-tsdoc.ts",
     "build": "node scripts/build.ts",
     "build:bundle-types": "node scripts/build-bundle-types.ts",
     "build:clean": "node scripts/build-clean.ts",
@@ -109,6 +110,7 @@
     "build:validate-augmentation-coverage": "node scripts/build-validate-augmentation-coverage.ts",
     "build:validate-bundle": "node scripts/build-validate-bundle.ts",
     "build:validate-bundle-types": "node scripts/build-validate-bundle-types.ts",
+    "build:validate-official-tsdoc": "node scripts/build-validate-official-tsdoc.ts",
     "build:validate-types": "node scripts/build-validate-types.ts",
     "check:dependencies": "node scripts/check-dependencies.ts",
     "commit": "node scripts/commit.ts",
