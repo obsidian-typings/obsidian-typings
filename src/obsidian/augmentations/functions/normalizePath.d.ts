@@ -2,7 +2,8 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Normalizes a path replacing all invalid symbols.
+   * Normalizes a path: uses forward slashes, removes duplicate, leading and trailing slashes,
+   * replaces non-breaking spaces with regular spaces, and applies Unicode NFC normalization.
    *
    * @param path - The path to normalize.
    * @returns The normalized path.

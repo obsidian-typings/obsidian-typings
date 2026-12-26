@@ -223,7 +223,7 @@ declare module 'obsidian' {
      * To find the section IDs of an existing menu, inspect the DOM elements
      * to see their `data-section` attribute.
      *
-     * @param section - The section of the menu item.
+     * @param section - The section ID.
      * @returns The menu item instance.
      * @example
      * ```ts
@@ -266,7 +266,7 @@ declare module 'obsidian' {
      * @param warning - Whether the menu item should be styled as a warning.
      * If set to `true` the {@link obsidian#MenuItem}'s title and icon will become red. Or whatever color is applied to the class 'is-warning' by a theme.
      * @returns The menu item instance.
-     * @unofficial
+     * @official
      * @since 0.15.0
      */
     setWarning(warning: boolean): this;

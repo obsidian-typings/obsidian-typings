@@ -14,7 +14,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace mobile drawer.
+   * The mobile version of {@link WorkspaceSidedock}, shown as a drawer.
    *
    * @since 1.6.6
    */
@@ -167,7 +167,8 @@ declare module 'obsidian' {
     moreButton: ControlButton;
 
     /**
-     * The parent of the mobile drawer.
+     * The parent of this drawer.
+     * This is always `undefined`, because it is a top-level item.
      *
      * @official
      */
@@ -586,7 +587,7 @@ declare module 'obsidian' {
     swapsOther(): boolean;
 
     /**
-     * Toggle the mobile drawer.
+     * Expand the mobile drawer if it is collapsed, or collapse it otherwise.
      *
      * @official
      */

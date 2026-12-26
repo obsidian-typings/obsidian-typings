@@ -17,7 +17,7 @@ declare module 'obsidian' {
     defaultFormat?: string;
 
     /**
-     * The HTML element that represents the sample value.
+     * The element that shows a sample of the current date in the selected format.
      *
      * @official
      * @since 0.9.7
@@ -59,7 +59,7 @@ declare module 'obsidian' {
     setDefaultFormat(defaultFormat: string): this;
 
     /**
-     * Sets the sample HTML element.
+     * Sets the element that shows a sample of the current date in the selected format.
      *
      * @param sampleEl - The sample HTML element.
      * @returns The component instance.
@@ -73,9 +73,9 @@ declare module 'obsidian' {
     setSampleEl(sampleEl: HTMLElement): this;
 
     /**
-     * Sets the value of the component.
+     * Sets the format string and updates the sample.
      *
-     * @param value - The value of the component.
+     * @param value - The `Moment.js` format string.
      * @returns The component instance.
      * @example
      * ```ts
@@ -87,7 +87,7 @@ declare module 'obsidian' {
     setValue(value: string): this;
 
     /**
-     * Updates the sample value.
+     * Updates the sample element with the current date in the selected format.
      *
      * @official
      * @since 0.9.7

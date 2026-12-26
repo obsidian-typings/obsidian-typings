@@ -2,13 +2,13 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace container.
+   * A top-level split of the workspace, which belongs to a single window.
    *
    * @since 0.15.4
    */
   interface WorkspaceContainer extends WorkspaceSplit {
     /**
-     * The document object.
+     * The document this container is in.
      *
      * @official
      * @deprecated - Added only for typing purposes. Use {@link doc} instead.
@@ -17,7 +17,7 @@ declare module 'obsidian' {
     doc__?: Document;
 
     /**
-     * The window object.
+     * The window this container is in.
      *
      * @official
      * @deprecated - Added only for typing purposes. Use {@link win} instead.

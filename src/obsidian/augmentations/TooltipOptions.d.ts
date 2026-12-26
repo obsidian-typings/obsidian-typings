@@ -6,7 +6,7 @@ declare module 'obsidian' {
    */
   interface TooltipOptions {
     /**
-     * The classes of the tooltip.
+     * Extra CSS classes to add to the tooltip.
      *
      * @official
      * @since 1.8.7
@@ -22,7 +22,7 @@ declare module 'obsidian' {
     delay?: number;
 
     /**
-     * The gap of the tooltip in pixels.
+     * The gap between the tooltip and the element, in pixels.
      *
      * @official
      * @since 1.8.7

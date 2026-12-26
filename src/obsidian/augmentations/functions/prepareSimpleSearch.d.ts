@@ -6,8 +6,12 @@ declare module 'obsidian' {
   /**
    * Construct a simple search callback that runs on a target string.
    *
+   * The callback searches only the string you pass to it, not the vault. Every word of the query must appear
+   * in the text, in any order. Case and accents are ignored. See {@link SearchResult} for an example.
+   *
    * @param query - the space-separated words.
-   * @returns fn - the callback export function to apply the search on or `null` if the query is empty.
+   * @returns A function that runs the search on a text, returning the result or `null` if the text does not match.
+   * An empty query matches every text, with no matched ranges.
    *
    * @official
    */

@@ -6,7 +6,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Represents a autocomplete suggestion in the editor
+   * Provides autocomplete suggestions in the editor.
    *
    * @typeParam T - The type of the suggestion items.
    * @since 0.12.17
@@ -141,16 +141,20 @@ declare module 'obsidian' {
      *
      * @param cursor - The cursor position.
      * @param editor - The editor instance.
-     * @param file - The file instance.
+     * @param file - The file being edited.
      * @returns The trigger info or `null` if the suggestion is not supposed to be triggered.
      * @example
      * ```ts
      * class MyEditorSuggest extends EditorSuggest<string> {
      *     public override onTrigger(cursor: EditorPosition, editor: Editor, file: TFile | null): EditorSuggestTriggerInfo | null {
+     *         const match = editor.getLine(cursor.line).slice(0, cursor.ch).match(/@(\w*)$/);
+     *         if (!match) {
+     *             return null;
+     *         }
      *         return {
-     *             start: cursor,
+     *             start: { line: cursor.line, ch: cursor.ch - match[0].length },
      *             end: cursor,
-     *             query: file?.basename ?? ''
+     *             query: match[1] ?? '',
      *         };
      *     }
      * }

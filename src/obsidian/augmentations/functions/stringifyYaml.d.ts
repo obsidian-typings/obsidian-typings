@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Stringify a YAML object.
+   * Converts an object to a YAML string.
    *
    * @param obj - The object to stringify.
    * @returns The stringified object.

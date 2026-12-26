@@ -20,7 +20,7 @@ declare module 'obsidian' {
     app: App;
 
     /**
-     * The hover popover of the markdown renderer.
+     * The active hover popover, managed by the Workspace.
      *
      * @official
      */

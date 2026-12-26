@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Context of the keymap.
+   * The context passed to a keymap event listener.
    */
   interface KeymapContext extends KeymapInfo {
     /**

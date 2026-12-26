@@ -15,7 +15,7 @@ declare module 'obsidian' {
     editor: Editor;
 
     /**
-     * The file instance.
+     * The file being edited.
      *
      * @official
      */

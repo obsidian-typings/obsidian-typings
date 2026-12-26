@@ -2,7 +2,8 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A numeric input control.
+   * Numeric text input. Persists a number; falls back to `defaultValue` (or `0`) if the
+   * input cannot be parsed.
    *
    * @since 1.13.0
    */

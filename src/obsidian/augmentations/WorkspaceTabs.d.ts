@@ -4,7 +4,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace tabs.
+   * A tab group, which shows one of its leaves at a time.
    */
   interface WorkspaceTabs extends WorkspaceParent {
     /**

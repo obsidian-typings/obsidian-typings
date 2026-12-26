@@ -6,7 +6,7 @@ declare global {
    */
   interface HTMLElement extends Element {
     /**
-     * The event listeners of the element.
+     * The delegated event listeners added to the element with `on()`, grouped by event type.
      *
      * @official
      */
@@ -41,7 +41,7 @@ declare global {
     ): void;
 
     /**
-     * Hides the element using css `display` property.
+     * Hides the element by setting its CSS `display` property to `none`.
      *
      * @example
      * ```ts
@@ -70,17 +70,20 @@ declare global {
     isShown(): boolean;
 
     /**
-     * Removes an event listener from the element.
+     * Removes a delegated event listener that was added with `on()`.
+     * The arguments must match the ones that were passed to `on()`.
      *
      * @typeParam K - The type of the event to listen for.
      * @param this - The element to remove the event listener from.
      * @param type - The type of event to listen for.
      * @param selector - The selector of the event target.
      * @param listener - The listener to call when the event is triggered.
-     * @param options - The options of the event listener.
+     * @param options - The `addEventListener` options.
      * @example
      * ```ts
-     * document.body.off('click', 'div', document.body._EVENTS.click[0].listener);
+     * const listener = (ev: MouseEvent) => console.log(ev);
+     * document.body.on('click', 'div', listener);
+     * document.body.off('click', 'div', listener);
      * ```
      * @official
      */
@@ -93,14 +96,15 @@ declare global {
     ): void;
 
     /**
-     * Adds an event listener to the element.
+     * Adds a delegated event listener to the element. The listener is called when the event target,
+     * or one of its ancestors, matches the selector.
      *
      * @typeParam K - The type of the event to listen for.
      * @param this - The element to add the event listener to.
      * @param type - The type of event to listen for.
      * @param selector - The selector of the event target.
      * @param listener - The listener to call when the event is triggered.
-     * @param options - The options of the event listener.
+     * @param options - The `addEventListener` options.
      * @example
      * ```ts
      * document.body.on('click', 'div', (ev) => {
@@ -118,11 +122,11 @@ declare global {
     ): void;
 
     /**
-     * Adds a click event listener to the element.
+     * Adds a listener for both `click` and `auxclick` (for example, middle click) events to the element.
      *
      * @param this - The element to add the event listener to.
      * @param listener - The listener to call when the click event is triggered.
-     * @param options - The options of the click event listener.
+     * @param options - The `addEventListener` options.
      * @example
      * ```ts
      * document.body.onClickEvent((ev) => {
@@ -138,11 +142,11 @@ declare global {
     ): void;
 
     /**
-     * Adds an event listener to the element when it is inserted into the DOM.
+     * Registers a callback to be called when this element is inserted into the DOM.
      *
      * @param listener - the callback to call when this node is inserted into the DOM.
      * @param once - if `true`, this will only fire once and then unhook itself.
-     * @returns destroy - a function to remove the event handler to avoid memory leaks.
+     * @returns A function that unregisters the callback, to avoid memory leaks.
      * @example
      * ```ts
      * document.body.onNodeInserted(() => {
@@ -154,10 +158,10 @@ declare global {
     onNodeInserted(this: HTMLElement, listener: () => unknown, once?: boolean): () => void;
 
     /**
-     * Adds an event listener to the element when it is migrated to another window.
+     * Registers a callback to be called when this element is moved to another window.
      *
-     * @param listener - the callback to call when this node has been migrated to another window.
-     * @returns destroy - a function to remove the event handler to avoid memory leaks.
+     * @param listener - The callback, called with the new window.
+     * @returns A function that unregisters the callback, to avoid memory leaks.
      * @example
      * ```ts
      * document.body.onWindowMigrated((win) => {
@@ -195,7 +199,7 @@ declare global {
     setCssStyles(styles: Partial<CSSStyleDeclaration>): void;
 
     /**
-     * Shows the element using css `display` property.
+     * Shows the element by restoring its CSS `display` property, if it was hidden with `hide()`.
      *
      * @example
      * ```ts
@@ -232,7 +236,7 @@ declare global {
     toggleVisibility(visible: boolean): void;
 
     /**
-     * Triggers an event on the element.
+     * Dispatches a bubbling event of the given type on the element.
      *
      * @param eventType - the type of event to trigger.
      * @example

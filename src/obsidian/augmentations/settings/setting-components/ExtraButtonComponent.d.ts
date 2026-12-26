@@ -10,7 +10,7 @@ declare module 'obsidian' {
    */
   interface ExtraButtonComponent extends BaseComponent {
     /**
-     * The HTML element representation of the extra button.
+     * The button element.
      *
      * @official
      * @since 0.9.7
@@ -30,7 +30,7 @@ declare module 'obsidian' {
      *
      * To get the constructor instance, use {@link getExtraButtonComponentConstructor} from `obsidian-typings/implementations`.
      *
-     * @param containerEl - The container element.
+     * @param containerEl - The element to add the button to.
      * @returns The extra button component instance.
      * @official
      * @deprecated - Added only for typing purposes.

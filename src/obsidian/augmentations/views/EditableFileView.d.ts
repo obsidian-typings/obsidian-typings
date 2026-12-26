@@ -5,7 +5,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Editable file view
+   * A file view whose title can be edited to rename the file. Its content may be read-only, as in the image and PDF views.
    *
    * @since 0.9.7
    */

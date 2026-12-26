@@ -5,6 +5,7 @@ declare module 'obsidian' {
    * Converts an {@link ArrayBuffer} to a hex string.
    *
    * @param buffer - The {@link ArrayBuffer} to convert.
+   * @param data - The data.
    * @returns The hex string.
    *
    * @example

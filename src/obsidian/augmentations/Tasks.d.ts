@@ -4,7 +4,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A task manager.
+   * A collection of tasks to wait for, such as cleanup work before the app quits.
    *
    * @since 0.10.2
    */
@@ -12,14 +12,14 @@ declare module 'obsidian' {
     /**
      * Add a task.
      *
-     * @param callback - The callback to add the task.
+     * @param callback - A function that starts the task and returns its promise. It is called immediately.
      * @official
      * @since 0.10.2
      */
     add(callback: () => Promise<unknown>): void;
 
     /**
-     * Add a promise.
+     * Add a promise to wait for.
      *
      * @param promise - The promise to add.
      * @official
@@ -40,7 +40,7 @@ declare module 'obsidian' {
     constructor__?(): this;
 
     /**
-     * Check if the tasks are empty.
+     * Check if there are no tasks.
      *
      * @returns Whether the tasks are empty.
      * @official
@@ -49,10 +49,11 @@ declare module 'obsidian' {
     isEmpty(): boolean;
 
     /**
-     * Get the promise.
+     * Get a promise that resolves when all tasks have completed.
      *
      * @returns The promise.
      * @official
+     * @since 0.10.2
      */
     promise(): Promise<unknown>;
   }

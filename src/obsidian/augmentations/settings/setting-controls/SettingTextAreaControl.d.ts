@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A multi-line text input control. Persists a string.
+   * Multi-line text input. Persists a string.
    *
    * @since 1.13.0
    */

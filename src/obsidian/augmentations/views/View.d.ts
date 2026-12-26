@@ -19,7 +19,8 @@ declare module 'obsidian' {
     app: App;
 
     /**
-     * The container HTML element for the component.
+     * The element that holds the whole view. In an {@link ItemView}, it also holds the view header,
+     * so add your content to {@link ItemView.contentEl} instead.
      *
      * @official
      * @since 0.9.7
@@ -35,7 +36,7 @@ declare module 'obsidian' {
     icon: IconName;
 
     /**
-     * The leaf of the view.
+     * The leaf that owns this view.
      *
      * @official
      * @since 0.9.7
@@ -81,7 +82,7 @@ declare module 'obsidian' {
      *
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<View\>}.
      *
-     * @param leaf - The leaf of the view.
+     * @param leaf - The leaf that owns this view.
      * @returns The view instance.
      * @official
      * @since 0.9.7
@@ -135,7 +136,7 @@ declare module 'obsidian' {
     getState(): Record<string, unknown>;
 
     /**
-     * The type of the view.
+     * Get the type of the view.
      *
      * @returns The type of the view.
      * @official
@@ -188,7 +189,9 @@ declare module 'obsidian' {
     onHeaderMenu(e: unknown): void;
 
     /**
-     * Called when the view is opened.
+     * Called when the view is opened in its leaf, after `containerEl` is added to the leaf.
+     * Build the content of the view here. The state is not set yet: {@link View.setState} is called
+     * after the returned promise resolves.
      *
      * @returns A promise that resolves when the view is opened.
      * @official
@@ -203,7 +206,7 @@ declare module 'obsidian' {
      * (Replaces the previously removed {@link onHeaderMenu} and `onMoreOptionsMenu`)
      *
      * @param menu - The menu to populate.
-     * @param source - The source of the menu.
+     * @param source - Where the menu was opened from, such as `'more-options'` or `'tab-header'`.
      * @official
      * @since 0.15.3
      */
@@ -251,11 +254,17 @@ declare module 'obsidian' {
      * Set the state of the view.
      *
      * @param state - The state of the view.
-     * @param result - The result of the view.
+     * @param result - Set `result.history` to `true` to record the state change in the navigation history.
      * @returns A promise that resolves when the state is set.
      * @example
      * ```ts
-     * this.setState({ foo: 'bar' }, { history: true });
+     * class MyView extends ItemView {
+     *     public override async setState(state: any, result: ViewStateResult): Promise<void> {
+     *         this.foo = state.foo;
+     *         result.history = true;
+     *         await super.setState(state, result);
+     *     }
+     * }
      * ```
      * @official
      * @since 0.9.7

@@ -150,7 +150,7 @@ declare module 'obsidian' {
     /**
      * Adds a menu item. Only works when menu is not shown yet.
      *
-     * @param cb - The callback function.
+     * @param cb - Called with the new menu item.
      * @returns The menu instance.
      * To get the constructor instance, use {@link getMenuConstructor} from `obsidian-typings/implementations`.
      * @example
@@ -198,7 +198,7 @@ declare module 'obsidian' {
     beforeAction?(): void;
 
     /**
-     * Close the menu.
+     * An alias for {@link Menu.hide}. No longer used.
      *
      * @deprecated Previously existed to satisfy ClosableComponent.
      * @official
@@ -327,7 +327,7 @@ declare module 'obsidian' {
     onEnter(e: KeyboardEvent): boolean;
 
     /**
-     * Add a callback to be called when the menu is hidden.
+     * Set the callback to be called when the menu is hidden.
      *
      * @param callback - The callback function.
      * @returns The menu instance.
@@ -407,7 +407,7 @@ declare module 'obsidian' {
     selectElement(el: Node, immediate?: boolean): void;
 
     /**
-     * Set the menu to not use an icon.
+     * Remove the space reserved for icons from the menu.
      *
      * @returns The menu instance.
      * @official

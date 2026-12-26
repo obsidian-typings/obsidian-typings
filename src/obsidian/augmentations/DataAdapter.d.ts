@@ -61,7 +61,10 @@ declare module 'obsidian' {
      * @returns A promise that resolves to `true` if the file/folder exists, `false` otherwise.
      * @example
      * ```ts
-     * console.log(await app.vault.adapter.exists('foo/bar.md'));
+     * const path = normalizePath(`${plugin.manifest.dir}/cache.json`);
+     * if (await adapter.exists(path)) {
+     *     const cache = JSON.parse(await adapter.read(path));
+     * }
      * ```
      * @official
      */
@@ -82,7 +85,7 @@ declare module 'obsidian' {
      * @returns A URI for the browser engine to use.
      * @example
      * ```ts
-     * console.log(app.vault.adapter.getResourcePath('foo/bar.jpg'));
+     * createEl('img', { attr: { src: adapter.getResourcePath('foo/bar.jpg') } });
      * ```
      * @official
      */
@@ -95,7 +98,7 @@ declare module 'obsidian' {
      * @returns A promise that resolves to the list of files and folders inside the given folder.
      * @example
      * ```ts
-     * console.log(await app.vault.adapter.list('foo'));
+     * const { files, folders } = await adapter.list(`${vault.configDir}/snippets`);
      * ```
      * @official
      */
@@ -205,7 +208,10 @@ declare module 'obsidian' {
      * @returns A promise that resolves to the stats of the file/folder, or `null` if it does not exist.
      * @example
      * ```ts
-     * console.log(await app.vault.adapter.stat('foo/bar.md'));
+     * const stat = await adapter.stat(path);
+     * if (stat?.type === 'file') {
+     *     console.log(stat.size, stat.mtime);
+     * }
      * ```
      * @official
      * @since 0.12.2
@@ -233,7 +239,9 @@ declare module 'obsidian' {
      * @returns Returns a promise that resolves to `true` if succeeded. This can fail due to system trash being disabled.
      * @example
      * ```ts
-     * console.log(await app.vault.adapter.trashSystem('foo/bar.jpg'));
+     * if (!(await adapter.trashSystem(path))) {
+     *     await adapter.trashLocal(path);
+     * }
      * ```
      * @official
      */
@@ -265,7 +273,8 @@ declare module 'obsidian' {
      * @returns A promise that resolves when the file is written.
      * @example
      * ```ts
-     * await app.vault.adapter.writeBinary('foo/bar.jpg', new Uint8Array([1, 2, 3]).buffer);
+     * const response = await requestUrl('https://example.com/image.png');
+     * await adapter.writeBinary('image.png', response.arrayBuffer);
      * ```
      * @official
      */

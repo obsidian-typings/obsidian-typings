@@ -5,7 +5,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A setting.
+   * A single setting row, with a name, a description and controls.
    *
    * @since 0.9.7
    */
@@ -19,7 +19,7 @@ declare module 'obsidian' {
     components: BaseComponent[];
 
     /**
-     * The HTML element for the control.
+     * The element containing the controls.
      *
      * @official
      * @since 0.9.7
@@ -60,7 +60,7 @@ declare module 'obsidian' {
     iconEl: HTMLDivElement | null;
 
     /**
-     * The HTML element for the info.
+     * The element containing the name and description.
      *
      * @official
      * @since 0.9.7
@@ -94,13 +94,13 @@ declare module 'obsidian' {
     /**
      * Add a button to the setting.
      *
-     * @param cb - The callback to add the button.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * To get the constructor instance, use {@link getSettingConstructor} from `obsidian-typings/implementations`.
      * @example
      * ```ts
      * setting.addButton((button) => {
-     *     button.setText('foo');
+     *     button.setButtonText('foo');
      * });
      * ```
      * @official
@@ -111,7 +111,7 @@ declare module 'obsidian' {
     /**
      * Add a color picker component to the setting.
      *
-     * @param cb - The callback to add the color picker component.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -120,6 +120,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.16.0
      */
     addColorPicker(cb: (component: ColorComponent) => unknown): this;
 
@@ -160,7 +161,7 @@ declare module 'obsidian' {
     /**
      * Add a dropdown component to the setting.
      *
-     * @param cb - The callback to add the dropdown component.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -169,13 +170,14 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.7
      */
     addDropdown(cb: (component: DropdownComponent) => unknown): this;
 
     /**
      * Add an extra button to the setting.
      *
-     * @param cb - The callback to add the extra button.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -191,7 +193,7 @@ declare module 'obsidian' {
     /**
      * Add a moment format component to the setting.
      *
-     * @param cb - The callback to add the moment format component.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -207,7 +209,7 @@ declare module 'obsidian' {
     /**
      * Add a progress bar component to the setting.
      *
-     * @param cb - The callback to add the progress bar component.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -216,13 +218,14 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 1.4.4
      */
     addProgressBar(cb: (component: ProgressBarComponent) => unknown): this;
 
     /**
      * Add a search component to the setting.
      *
-     * @param cb - The callback to add the search component.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -238,7 +241,7 @@ declare module 'obsidian' {
     /**
      * Add a slider component to the setting.
      *
-     * @param cb - The callback to add the slider component.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -263,7 +266,7 @@ declare module 'obsidian' {
     /**
      * Add a text component to the setting.
      *
-     * @param cb - The callback to add the text component.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -279,7 +282,7 @@ declare module 'obsidian' {
     /**
      * Add a text area component to the setting.
      *
-     * @param cb - The callback to add the text area component.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -295,7 +298,7 @@ declare module 'obsidian' {
     /**
      * Add a toggle to the setting.
      *
-     * @param cb - The callback to add the toggle.
+     * @param cb - Called with the new component.
      * @returns The setting.
      * @example
      * ```ts
@@ -309,7 +312,7 @@ declare module 'obsidian' {
     addToggle(cb: (component: ToggleComponent) => unknown): this;
 
     /**
-     * Clear the setting.
+     * Remove all controls from the setting.
      *
      * @returns The setting.
      * @example
@@ -326,7 +329,7 @@ declare module 'obsidian' {
      *
      * To get the constructor instance, use {@link getSettingConstructor} from `obsidian-typings/implementations`.
      *
-     * @param containerEl - The container element.
+     * @param containerEl - The element to add the setting to.
      * @returns The setting instance.
      * @official
      * @deprecated - Added only for typing purposes.
@@ -343,9 +346,9 @@ declare module 'obsidian' {
     setAction(callback: () => void): this;
 
     /**
-     * Set the class of the setting.
+     * Add one or more CSS classes to the setting element.
      *
-     * @param cls - The class of the setting.
+     * @param cls - The classes, separated by spaces.
      * @returns The setting.
      * @example
      * ```ts
@@ -371,7 +374,7 @@ declare module 'obsidian' {
     setDesc(desc: DocumentFragment | string): this;
 
     /**
-     * Disable the setting.
+     * Set whether the setting is disabled.
      *
      * @param disabled - Whether to disable the setting.
      * @returns The setting.
@@ -428,7 +431,7 @@ declare module 'obsidian' {
     /**
      * Set the name of the setting.
      *
-     * @param name - The name of the setting.
+     * @param name - The name of the setting. A {@link DocumentFragment} is accepted since 0.12.16.
      * @returns The setting.
      * @example
      * ```ts
@@ -439,7 +442,7 @@ declare module 'obsidian' {
      * setting.setName(fragment);
      * ```
      * @official
-     * @since 0.12.16
+     * @since 0.9.7
      */
     setName(name: DocumentFragment | string): this;
 
@@ -478,7 +481,7 @@ declare module 'obsidian' {
     setRowClick(callback: () => void, role?: 'button' | 'link'): void;
 
     /**
-     * Set the tooltip of the setting.
+     * Set a tooltip on the name of the setting.
      *
      * @param tooltip - The tooltip of the setting.
      * @param options - The tooltip options.
@@ -504,7 +507,7 @@ declare module 'obsidian' {
     /**
      * Facilitates chaining.
      *
-     * @param cb - The callback to chain.
+     * @param cb - Called with this setting.
      * @returns The setting.
      * @example
      * ```ts

@@ -2,11 +2,11 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Returns `true` if the API version is equal or higher than the requested version.
-   * Use this to limit export functionality that require specific API versions to avoid
+   * Returns `true` if the API version is equal to or higher than the requested version.
+   * Use this to limit functionality that require specific API versions to avoid
    * crashing on older Obsidian builds.
    *
-   * @param version - The version to check against.
+   * @param version - The minimum version.
    * @returns `true` if the API version is equal or higher than the requested version.
    *
    * @example

@@ -56,7 +56,7 @@ declare module 'obsidian' {
     /**
      * The URL to request.
      *
-     * @example https://google.com
+     * @example https://obsidian.md
      * @official
      */
     url: string;

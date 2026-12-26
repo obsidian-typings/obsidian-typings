@@ -13,7 +13,7 @@ declare module 'obsidian' {
     active?: boolean;
 
     /**
-     * The leaf group of the view.
+     * A leaf to link this leaf with. See {@link WorkspaceLeaf.setGroupMember}.
      *
      * @official
      */
@@ -31,14 +31,14 @@ declare module 'obsidian' {
     icon?: IconName;
 
     /**
-     * Whether the view is pinned.
+     * Whether the leaf is pinned.
      *
      * @official
      */
     pinned?: boolean;
 
     /**
-     * The state of the view.
+     * The state of the view. This gets serialized to the workspace layout.
      *
      * @official
      */

@@ -608,9 +608,9 @@ declare global {
     mo(target: object, propertyNames: string[]): object;
 
     /**
-     * Waits for the next frame.
+     * Waits for the next animation frame.
      *
-     * @returns A promise that resolves after the next frame.
+     * @returns A promise that resolves on the next animation frame.
      * @example
      * ```ts
      * await nextFrame();

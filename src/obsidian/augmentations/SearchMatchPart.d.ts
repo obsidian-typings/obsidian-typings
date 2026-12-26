@@ -2,8 +2,8 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Text position offsets within text file. Represents
-   * a text range `[fromOffset, toOffset]`.
+   * A text range `[fromOffset, toOffset]`, as offsets in the text that was searched.
+   * `toOffset` is exclusive, so `text.slice(fromOffset, toOffset)` is the matched part.
    *
    * @deprecated - Added only for typing purposes. Use {@link SearchMatchPart} instead.
    */

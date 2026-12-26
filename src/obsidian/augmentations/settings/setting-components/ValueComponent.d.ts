@@ -4,7 +4,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A value component.
+   * The base class for components that hold a value.
    *
    * @typeParam T - The type of the value.
    * @since 0.9.7
@@ -32,18 +32,18 @@ declare module 'obsidian' {
     getValue__?(): T;
 
     /**
-     * Register an option listener.
+     * Adds a function to `listeners` under `key` that gets the value of this component.
+     * If the function is called with a value, the component's value is set first.
      *
      * @param listeners - The listeners to register.
      * @param key - The key of the option.
      * @returns The component.
      * @example
      * ```ts
-     * valueComponent.registerOptionListener({
-     *     'foo': (value) => {
-     *         console.log(value);
-     *     }
-     * }, 'foo');
+     * const listeners: Record<string, (value?: string) => string> = {};
+     * textComponent.registerOptionListener(listeners, 'foo');
+     * listeners.foo?.('bar');
+     * console.log(listeners.foo?.()); // bar
      * ```
      * @official
      * @since 0.9.7

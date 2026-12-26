@@ -50,7 +50,7 @@ declare module 'obsidian' {
     /**
      * Sets the callback to handle when the value of the input element changes.
      *
-     * @param callback - The callback to handle when the value of the input element changes.
+     * @param callback - Called with the new value.
      * @returns The text component.
      * @example
      * ```ts

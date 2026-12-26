@@ -4,7 +4,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace window.
+   * A popout window in the workspace.
    *
    * @since 0.15.4
    */
@@ -17,7 +17,7 @@ declare module 'obsidian' {
     childWindowCleanup?: (() => void) | null;
 
     /**
-     * The document object.
+     * The document of the popout.
      *
      * @official
      */
@@ -31,7 +31,7 @@ declare module 'obsidian' {
     size: Partial<Record<'height' | 'width' | 'x' | 'y', number>>;
 
     /**
-     * The window object.
+     * The window of the popout.
      *
      * @official
      */

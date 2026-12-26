@@ -34,6 +34,7 @@ declare module 'obsidian' {
      *
      * @param key - The key to get the value from.
      * @returns The {@link Value} associated with the provided key, or {@link NullValue}.
+     * If the referenced property in the object is not a Value, it will be wrapped before returning.
      * @official
      * @since 1.10.0
      */

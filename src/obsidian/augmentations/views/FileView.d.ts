@@ -4,7 +4,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * File view
+   * A view that works with a file. If the view displays the file, then it should use EditableFileView (or a descendant of it).
    */
   interface FileView extends ItemView {
     /**
@@ -15,14 +15,16 @@ declare module 'obsidian' {
     allowNoFile: boolean;
 
     /**
-     * The file that is currently being viewed.
+     * The file loaded in this view, or `null` if no file is loaded.
+     * It is already the new file when {@link FileView.onLoadFile} is called,
+     * and still the old file when {@link FileView.onUnloadFile} is called.
      *
      * @official
      */
     file: null | TFile;
 
     /**
-     * Whether the file view can be navigated.
+     * Whether the view should get replaced when following a link (`true` by default).
      *
      * @default `true`
      * @official
@@ -30,9 +32,9 @@ declare module 'obsidian' {
     navigation: boolean;
 
     /**
-     * Whether the file view can accept an extension.
+     * Whether this file view can open a file with a specified extension.
      *
-     * @param extension - The extension to check.
+     * @param extension - The file extension, without the leading dot.
      * @returns Whether the file view can accept the extension.
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<FileView\>}.
      * @example
@@ -107,9 +109,11 @@ declare module 'obsidian' {
     onload(): void;
 
     /**
-     * Called when the file is loaded.
+     * Called when a file is loaded in this view.
+     * The same view can load several files one after another, for example when the user follows a link.
+     * {@link FileView.onUnloadFile} is called for the old file first.
      *
-     * @param file - The file that is being loaded.
+     * @param file - The file that is loaded.
      * @returns A promise that resolves when the file is loaded.
      * @example
      * ```ts
@@ -143,9 +147,9 @@ declare module 'obsidian' {
     onRename(file: TFile): Promise<void>;
 
     /**
-     * Called when the file is unloaded.
+     * Called when the file is unloaded, before another file is loaded in this view or when the view is closed.
      *
-     * @param file - The file that is being unloaded.
+     * @param file - The file that is unloaded.
      * @returns A promise that resolves when the file is unloaded.
      * @example
      * ```ts

@@ -42,7 +42,7 @@ declare module 'obsidian' {
     getItems__?(): T[];
 
     /**
-     * Get the text to be used in the fuzzy search.
+     * Get the text of an item, which is used for the fuzzy search and displayed in the suggestion.
      *
      * @param item - The item to get the text for.
      * @returns The text to be displayed in the suggestion.
@@ -61,10 +61,10 @@ declare module 'obsidian' {
     getItemText__?(item: T): string;
 
     /**
-     * Get the suggestions for the fuzzy match.
+     * Get the suggestions by fuzzy matching the query against the text of each item from {@link FuzzySuggestModal.getItems}.
      *
      * @param query - The query to search for.
-     * @returns The suggestions for the fuzzy match.
+     * @returns The matching items, sorted by score.
      * @example
      * ```ts
      * class MyFuzzySuggestModal extends FuzzySuggestModal<string> {
@@ -82,7 +82,7 @@ declare module 'obsidian' {
      * Called when an item is chosen.
      *
      * @param item - The item that was chosen.
-     * @param evt - The event that occurred.
+     * @param evt - The event that triggered the choice.
      * @example
      * ```ts
      * class MyFuzzySuggestModal extends FuzzySuggestModal<string> {
@@ -100,8 +100,8 @@ declare module 'obsidian' {
     /**
      * Called when a suggestion is chosen.
      *
-     * @param item - The item that was chosen.
-     * @param evt - The event that occurred.
+     * @param item - The chosen match.
+     * @param evt - The event that triggered the choice.
      * @example
      * ```ts
      * class MyFuzzySuggestModal extends FuzzySuggestModal<string> {

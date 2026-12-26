@@ -202,13 +202,13 @@ declare module 'obsidian' {
     getBasePath(): string;
 
     /**
-     * Returns the file:// path of this file.
+     * Returns the `file://` URL of a file.
      *
      * @param normalizedPath - The path to get the file path for.
      * @returns The file path.
      * @example
      * ```ts
-     * console.log('foo/bar.md'); // file:///C:/Users/John/Documents/ObsidianVault/foo/bar.md
+     * console.log(adapter.getFilePath('foo/bar.md')); // file:///C:/Users/John/Documents/ObsidianVault/foo/bar.md
      * ```
      * @official
      * @since 0.14.3
@@ -216,7 +216,7 @@ declare module 'obsidian' {
     getFilePath(normalizedPath: string): string;
 
     /**
-     * Gets the full path for a file.
+     * Gets the absolute path of a file on disk.
      *
      * @param normalizedPath - The path to get the full path for.
      * @returns The full path for the file.
@@ -288,7 +288,7 @@ declare module 'obsidian' {
     listRecursiveChild(normalizedPath: string, child: string): Promise<void>;
 
     /**
-     * Creates a new directory.
+     * Create a new directory, including any missing parent directories.
      *
      * @param normalizedPath - The path to create the directory.
      * @returns A promise that resolves when the directory is created.
@@ -539,9 +539,9 @@ declare module 'obsidian' {
     function existsSync(path: string): boolean;
 
     /**
-     * Create a new directory.
+     * Create a new directory, including any missing parent directories.
      *
-     * @param path - The absolute path to create the directory at.
+     * @param path - The absolute path of the directory.
      * @returns A promise that resolves when the directory is created.
      *
      * @example

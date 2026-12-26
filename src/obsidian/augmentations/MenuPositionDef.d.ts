@@ -8,21 +8,21 @@ declare module 'obsidian' {
    */
   interface MenuPositionDef {
     /**
-     * Whether the menu should be aligned to the left.
+     * Whether to prefer opening the menu towards the left.
      *
      * @official
      */
     left?: boolean;
 
     /**
-     * Whether the menu should overlap the position.
+     * Whether the menu should overlap the element described by `x` and `width`, instead of opening beside it.
      *
      * @official
      */
     overlap?: boolean;
 
     /**
-     * The width of the menu.
+     * The width of the element the menu is shown next to, starting at `x`.
      *
      * @official
      */
