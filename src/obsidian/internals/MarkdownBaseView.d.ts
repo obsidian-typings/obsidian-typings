@@ -11,12 +11,15 @@ import type {
   Component,
   Editor,
   MarkdownFileInfo,
+  Point,
   TFile
 } from 'obsidian';
 
+import type { ClickableToken } from './ClickableToken.d.ts';
 import type { ClipboardManager } from './ClipboardManager.d.ts';
 import type { EditorSuggests } from './EditorSuggests.d.ts';
 import type { FoldInfo } from './FoldInfo.d.ts';
+import type { MarkdownScrollableEditView } from './MarkdownScrollableEditView.d.ts';
 import type { TableCell } from './TableCell.d.ts';
 import type { TableCellEditor } from './TableCellEditor.d.ts';
 import type { TableEditor } from './TableEditor.d.ts';
@@ -98,6 +101,11 @@ export interface MarkdownBaseView extends Component {
    * Controller of the editor view.
    */
   owner: MarkdownFileInfo;
+
+  /**
+   * Height of the scroller at the last {@link MarkdownBaseView.onResize}, in pixels. `0` before the first one.
+   */
+  scrollerHeight: number;
 
   /**
    * Whether live preview rendering is disabled.
@@ -190,6 +198,14 @@ export interface MarkdownBaseView extends Component {
   get(): string;
 
   /**
+   * Get the address a clickable token links to.
+   *
+   * @param token - The clickable token.
+   * @returns The address of an external link, or `null` for any other token and for a reference link that cannot be resolved.
+   */
+  getClickableTokenHref(token: ClickableToken): null | string;
+
+  /**
    * Constructs extensions for the editor based on user settings.
    *
    * @returns Array of dynamic CodeMirror extensions.
@@ -213,11 +229,25 @@ export interface MarkdownBaseView extends Component {
   getLocalExtensions(): unknown;
 
   /**
+   * Returns the largest width an image can be resized to, which is the width of the content.
+   *
+   * @returns The width in pixels.
+   */
+  get imageResizeMaxWidth(): number;
+
+  /**
    * Add a callback that runs at the next {@link MarkdownBaseView.cleanup}.
    *
    * @param callback - The callback to add.
    */
   onCleanup(callback: () => void): void;
+
+  /**
+   * Update the editor options when a setting they depend on changes.
+   *
+   * @param configKey - The key of the changed setting.
+   */
+  onConfigChanged(configKey: string): void;
 
   /**
    * Creates menu on right mouse click.
@@ -305,6 +335,21 @@ export interface MarkdownBaseView extends Component {
   saveHistory(): void;
 
   /**
+   * Returns the element that scrolls the editor. For a table cell, it is that of the editor holding the table.
+   *
+   * @returns The scroll container.
+   */
+  get scrollEl(): HTMLElement;
+
+  /**
+   * Select the line at a point and focus the editor. Runs on a triple tap on iOS.
+   *
+   * @param coords - The point, in screen coordinates.
+   * @returns Whether there is a line to select.
+   */
+  selectParagraphAt(coords: Point): boolean;
+
+  /**
    * Set the state of the editor.
    *
    * @param data - Document content to set.
@@ -329,6 +374,24 @@ export interface MarkdownBaseView extends Component {
    * @param newLeaf - Whether to open in a new leaf.
    */
   triggerClickableToken(token: Token, newLeaf: boolean): void;
+
+  /**
+   * Insert text that starts with a list marker into a list item that is still empty, without doubling the marker.
+   *
+   * @param view - The CodeMirror editor view.
+   * @param text - The text to insert.
+   * @returns Whether the text was inserted. Always `false` unless a subclass overrides it, as {@link MarkdownScrollableEditView} does.
+   */
+  tryCollapseListMarker(view: EditorView, text: string): boolean;
+
+  /**
+   * Turn the selected text into a link when the pasted text is an address.
+   *
+   * @param view - The CodeMirror editor view.
+   * @param text - The pasted text: one address for all selections, or one line with an address for each.
+   * @returns Whether the text was pasted as a link.
+   */
+  tryPasteUrl(view: EditorView, text: string): boolean;
 
   /**
    * Callback for onUpdate functionality added as an extension.
