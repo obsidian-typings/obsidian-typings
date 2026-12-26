@@ -53,6 +53,34 @@ interface someObject {
 
 See [docs](./README.md#tags) to understand the meaning of some used `TSDoc` tags.
 
+#### The comment of an `@official` member
+
+An editor shows our comment in place of the one in the `obsidian` package. So our comment says everything that the official
+one says: the description, each `@param`, `@returns`, `@throws`, `@example`, `@deprecated` and `@since`. It may say more, and it
+may use better words.
+
+`npm run build:validate-official-tsdoc`, a step of the release branches' `npm run build`, checks this. When it reports a part:
+
+1. If our comment does not say what the official part says, add it.
+2. If our comment says the same in other words, run `npm run accept:official-tsdoc`. It accepts **every** reported difference
+   in wording, so read them all first. The difference is reported again only when the official text changes.
+3. If our comment must not say it, add an entry to `exceptions` in `scripts/official-tsdoc-reviews.json` with the reason. The
+   known reasons are: the official text is wrong or describes another type, the official comment is only `@inheritDoc`, or our
+   typings split, merge or narrow the member.
+
+A wrong official text also gets a pull request on [`obsidian-api`](https://github.com/obsidianmd/obsidian-api). The exception
+ends when that pull request is released.
+
+A pull request on `obsidian-api` that changes a comment gets the same change here at once, without waiting for its release.
+Then record it, with the `obsidian.d.ts` of the pull request's head:
+
+```bash
+npm run accept:official-tsdoc -- --pull-request <url> --declarations <path to its obsidian.d.ts>
+```
+
+The build asks to remove the record once the package has the text. If the pull request is closed or ends with another text,
+its entry in `pendingPullRequests` lists the comments to look at again.
+
 ## Tutorial
 
 ### Adding new typings
