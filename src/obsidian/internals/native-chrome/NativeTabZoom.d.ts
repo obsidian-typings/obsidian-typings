@@ -1,5 +1,6 @@
 import type { NativeMessageHandler } from './NativeMessageHandler.d.ts';
 import type { NativeTabZoomCover } from './NativeTabZoomCover.d.ts';
+import type { NativeTabZoomOptions } from './NativeTabZoomOptions.d.ts';
 import type { NativeTabZoomRun } from './NativeTabZoomRun.d.ts';
 
 /**
@@ -61,7 +62,7 @@ export interface NativeTabZoom {
    * @param options - The rectangles and colors of the page and of the card.
    * @param onDone - Called at the end, with whether the animation finished.
    */
-  run(id: number, options: Record<string, unknown>, onDone: (isFinished: boolean) => void): void;
+  run(id: number, options: NativeTabZoomOptions, onDone: (isFinished: boolean) => void): void;
 
   /**
    * Stop an animation, and uncover the page.
