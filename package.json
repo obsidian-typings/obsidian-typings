@@ -31,22 +31,22 @@
   ],
   "type": "module",
   "scripts": {
-    "bootstrap-new-package": "jiti workflow-scripts/bootstrap-new-package.ts",
-    "check:dependencies": "jiti scripts/check-dependencies.ts",
-    "checkout": "jiti workflow-scripts/checkout.ts",
-    "commit": "jiti scripts/commit.ts",
-    "create-new-release-branch": "jiti workflow-scripts/create-new-release-branch.ts",
-    "format": "jiti scripts/format.ts",
-    "format:check": "jiti scripts/format-check.ts",
-    "install-workflow-scripts": "jiti scripts/install-workflow-scripts.ts",
-    "lint": "jiti scripts/lint.ts",
-    "lint:fix": "jiti scripts/lint-fix.ts",
-    "lint:md": "jiti scripts/lint-md.ts",
-    "lint:md:fix": "jiti scripts/lint-md-fix.ts",
-    "prepare": "jiti scripts/prepare.ts",
-    "spellcheck": "jiti scripts/spellcheck.ts",
-    "test": "jiti scripts/test.ts",
-    "typecheck": "jiti scripts/typecheck.ts"
+    "bootstrap-new-package": "node workflow-scripts/bootstrap-new-package.ts",
+    "check:dependencies": "node scripts/check-dependencies.ts",
+    "checkout": "node workflow-scripts/checkout.ts",
+    "commit": "node scripts/commit.ts",
+    "create-new-release-branch": "node workflow-scripts/create-new-release-branch.ts",
+    "format": "node scripts/format.ts",
+    "format:check": "node scripts/format-check.ts",
+    "install-workflow-scripts": "node scripts/install-workflow-scripts.ts",
+    "lint": "node scripts/lint.ts",
+    "lint:fix": "node scripts/lint-fix.ts",
+    "lint:md": "node scripts/lint-md.ts",
+    "lint:md:fix": "node scripts/lint-md-fix.ts",
+    "prepare": "node scripts/prepare.ts",
+    "spellcheck": "node scripts/spellcheck.ts",
+    "test": "node scripts/test.ts",
+    "typecheck": "node scripts/typecheck.ts"
   },
   "overrides": {
     "eslint": "$eslint",
@@ -57,12 +57,19 @@
     "type-fest": "$type-fest",
     "typescript": "$typescript"
   },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "onFail": "error",
+      "version": ">=24.12.0"
+    }
+  },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.2",
     "@commitlint/types": "^21.2.0",
-    "@mnaoumov/typescript-dev-toolkit": "^13.2.0",
-    "@mnaoumov/typescript-lib": "^1.0.0",
+    "@mnaoumov/typescript-dev-toolkit": "^16.1.1",
+    "@mnaoumov/typescript-lib": "^4.2.1",
     "@tsconfig/strictest": "^2.0.8",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.2",
@@ -72,7 +79,6 @@
     "eslint": "^10.11.0",
     "eslint-plugin-astro": "^3.2.1",
     "husky": "^9.1.7",
-    "jiti": "^2.7.0",
     "linkinator": "^8.1.0",
     "markdownlint": "^0.42.0",
     "markdownlint-cli2": "^0.24.0",

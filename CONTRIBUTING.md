@@ -17,6 +17,10 @@ If you are unsure about anything, don't hesitate to open an issue.
 >
 > Please base your PR on the [branch](./README.md#versioning-and-release-channels) matching the Obsidian versions you confirmed your changes are valid.
 
+### Node.js version
+
+Development needs [Node.js](https://nodejs.org/) 24.12 or newer, because the scripts are TypeScript files that Node runs directly. With an older version, `npm install` stops with an error. This applies only to working on this repository: installing the published typings has no such requirement.
+
 ### Conventional Commits
 
 The project is using [Conventional Commits](https://www.conventionalcommits.org/). All commit messages are validated to follow the conventions.

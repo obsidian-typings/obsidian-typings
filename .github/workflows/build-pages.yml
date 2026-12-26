@@ -89,7 +89,7 @@ jobs:
           done &
           MEMORY_SAMPLER_PID=$!
           trap 'kill "$MEMORY_SAMPLER_PID" 2>/dev/null || true' EXIT
-          npx -y jiti ./workflow-scripts/build-pages.ts
+          node ./workflow-scripts/build-pages.ts
         env:
           CHANNEL: ${{ matrix.channel }}
           OUTPUT_DIR: ./site
@@ -133,7 +133,7 @@ jobs:
           name: site-catalyst
           path: ./site/catalyst
       - name: Assemble site
-        run: npx -y jiti ./workflow-scripts/assemble-pages.ts
+        run: node ./workflow-scripts/assemble-pages.ts
         env:
           OUTPUT_DIR: ./site
       - name: Upload pages artifact

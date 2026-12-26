@@ -8,7 +8,7 @@
  * the syntax, and nothing reported it: the build was green. `remark-github-alerts.ts` is the conversion; this is the
  * check that holds whichever plugin does it.
  *
- * Usage: `jiti scripts/check-unrendered-alerts.ts [<outDir>]`, where `<outDir>` defaults to `dist`.
+ * Usage: `node scripts/check-unrendered-alerts.ts [<outDir>]`, where `<outDir>` defaults to `dist`.
  */
 
 import { toPosixPath } from '@mnaoumov/typescript-lib/path';

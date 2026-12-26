@@ -235,12 +235,10 @@ export function processModuleDeclaration(
 
   for (const iface of module_.getInterfaces()) {
     const name = iface.getName();
-    if (types.has(name)) {
-      const existing = types.get(name);
-      if (existing) {
-        mergeInterfaceIntoType(existing, iface, isOfficial);
-        updateNamespaceIfMoreSpecific(existing, namespace, isOfficial);
-      }
+    const existing = types.get(name);
+    if (existing) {
+      mergeInterfaceIntoType(existing, iface, isOfficial);
+      updateNamespaceIfMoreSpecific(existing, namespace, isOfficial);
     } else {
       types.set(name, extractInterfaceInfo(iface, isOfficial, namespace));
     }
@@ -250,12 +248,10 @@ export function processModuleDeclaration(
     if (!name) {
       continue;
     }
-    if (types.has(name)) {
-      const existing = types.get(name);
-      if (existing) {
-        mergeClassIntoType(existing, cls, isOfficial);
-        updateNamespaceIfMoreSpecific(existing, namespace, isOfficial);
-      }
+    const existing = types.get(name);
+    if (existing) {
+      mergeClassIntoType(existing, cls, isOfficial);
+      updateNamespaceIfMoreSpecific(existing, namespace, isOfficial);
     } else {
       types.set(name, extractClassInfo(cls, isOfficial, namespace));
     }
@@ -309,12 +305,10 @@ export function processSourceFile(src: SourceFile, types: Map<string, TypeInfo>,
 
   for (const iface of src.getInterfaces()) {
     const name = iface.getName();
-    if (types.has(name)) {
-      const existing = types.get(name);
-      if (existing) {
-        mergeInterfaceIntoType(existing, iface, isOfficial);
-        updateNamespaceIfMoreSpecific(existing, namespace, isOfficial);
-      }
+    const existing = types.get(name);
+    if (existing) {
+      mergeInterfaceIntoType(existing, iface, isOfficial);
+      updateNamespaceIfMoreSpecific(existing, namespace, isOfficial);
     } else {
       types.set(name, extractInterfaceInfo(iface, isOfficial, namespace));
     }
@@ -325,12 +319,10 @@ export function processSourceFile(src: SourceFile, types: Map<string, TypeInfo>,
     if (!name) {
       continue;
     }
-    if (types.has(name)) {
-      const existing = types.get(name);
-      if (existing) {
-        mergeClassIntoType(existing, cls, isOfficial);
-        updateNamespaceIfMoreSpecific(existing, namespace, isOfficial);
-      }
+    const existing = types.get(name);
+    if (existing) {
+      mergeClassIntoType(existing, cls, isOfficial);
+      updateNamespaceIfMoreSpecific(existing, namespace, isOfficial);
     } else {
       types.set(name, extractClassInfo(cls, isOfficial, namespace));
     }

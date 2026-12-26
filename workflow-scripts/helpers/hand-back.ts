@@ -166,7 +166,7 @@ async function isAnsweredYes(question: string): Promise<boolean> {
  * Puts the checkout on the release branch, with its `workflow-scripts` in place.
  *
  * Release branches `.gitignore` `/workflow-scripts`, so switching to one from `main` -- where the same tree is
- * tracked -- deletes it, and `npm run release` is `jiti workflow-scripts/release.ts`. The restore is what
+ * tracked -- deletes it, and `npm run release` is `node workflow-scripts/release.ts`. The restore is what
  * `create-new-release-branch.ts` and `check-obsidian-package-update.ts` already do after every such switch,
  * for the same reason.
  *

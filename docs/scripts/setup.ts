@@ -68,7 +68,7 @@ async function main(): Promise<void> {
     console.warn('Generating API docs...');
     process.env['TYPINGS_ROOT'] = temporaryDirectory;
     process.env['CURRENT_CHANNEL'] = channel;
-    await execFromRoot(['jiti', './scripts/generate-api-docs.ts'], { cwd: DOCS_DIR });
+    await execFromRoot(['node', './scripts/generate-api-docs.ts'], { cwd: DOCS_DIR });
   } finally {
     delete process.env['TYPINGS_ROOT'];
     console.warn('Cleaning up worktree...');

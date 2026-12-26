@@ -52,7 +52,7 @@ jobs:
         working-directory: ./workflow-scripts
       - name: Run script
         id: run-script
-        run: npx -y jiti ./workflow-scripts/publish-release.ts
+        run: node ./workflow-scripts/publish-release.ts
         env:
           # No NODE_AUTH_TOKEN: publishing authenticates through trusted publishing (OIDC), so there is no
           # long-lived npm credential in this repo at all. Every package published from here must have a
