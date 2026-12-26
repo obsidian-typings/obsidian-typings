@@ -37,6 +37,6 @@ jobs:
         working-directory: ./workflow-scripts
       - name: Run script
         id: run-script
-        run: npx -y jiti ./workflow-scripts/check-obsidian-package-update.ts
+        run: node ./workflow-scripts/check-obsidian-package-update.ts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

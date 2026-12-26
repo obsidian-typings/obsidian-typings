@@ -107,7 +107,7 @@ async function main(): Promise<void> {
   const channel = channelArgument as BranchSpec['channel'] | undefined;
 
   if (!obsidianVersion || !channel || !['catalyst', 'public'].includes(channel)) {
-    throw new Error('Usage: jiti ./workflow-scripts/bootstrap-new-package.ts <obsidianVersion> <public|catalyst>');
+    throw new Error('Usage: node ./workflow-scripts/bootstrap-new-package.ts <obsidianVersion> <public|catalyst>');
   }
 
   const packageName = getScopedPackageName({ channel, obsidianVersion });

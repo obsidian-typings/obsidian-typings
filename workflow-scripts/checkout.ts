@@ -6,7 +6,7 @@ async function main(): Promise<void> {
   const [, , targetBranch, withScriptsFlag] = process.argv;
   const shouldRestoreScripts = withScriptsFlag === '--with-scripts';
   if (!targetBranch) {
-    throw new Error('Usage: jiti ./workflow-scripts/checkout.ts <targetBranch> [--with-scripts]');
+    throw new Error('Usage: node ./workflow-scripts/checkout.ts <targetBranch> [--with-scripts]');
   }
 
   await checkout(targetBranch, shouldRestoreScripts);

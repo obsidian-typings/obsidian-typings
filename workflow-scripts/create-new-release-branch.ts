@@ -20,7 +20,7 @@ async function main(): Promise<void> {
 
   const newVersionChannel = newVersionChannelArgument as 'catalyst' | 'public' | undefined;
   if (!newVersion || !newVersionChannel || !['catalyst', 'public'].includes(newVersionChannel) || !changelogUrl) {
-    throw new Error('Usage: jiti ./workflow-scripts/create-new-release-branch.ts <newVersion> <public|catalyst> <changelogUrl>');
+    throw new Error('Usage: node ./workflow-scripts/create-new-release-branch.ts <newVersion> <public|catalyst> <changelogUrl>');
   }
 
   const newBranchSpec: BranchSpec = { channel: newVersionChannel, obsidianVersion: newVersion };

@@ -39,5 +39,5 @@ export async function runRelease(releaseKind: ReleaseKind): Promise<void> {
   // rejection rather than a failed release.
   await execFromRoot(`git -C ${projectRoot} restore --source=origin/main --worktree -- ./workflow-scripts`);
   await execFromRoot(`npm install -C ${projectRoot}/workflow-scripts`);
-  await execFromRoot(`jiti ${projectRoot}/workflow-scripts/release-impl.ts ${releaseKind}`);
+  await execFromRoot(`node ${projectRoot}/workflow-scripts/release-impl.ts ${releaseKind}`);
 }
