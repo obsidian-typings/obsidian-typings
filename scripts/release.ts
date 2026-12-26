@@ -1,12 +1,11 @@
 import { wrapCliTask } from '@mnaoumov/typescript-dev-toolkit/cli-utils';
 import { execFromRoot } from '@mnaoumov/typescript-dev-toolkit/root';
-import { createJiti } from 'jiti';
 
 await wrapCliTask(async () => {
-  const jiti = createJiti(import.meta.url);
-
   await execFromRoot('git fetch origin');
   await execFromRoot('git checkout origin/main -- workflow-scripts');
   await execFromRoot('git restore --staged workflow-scripts');
-  await jiti.import('../workflow-scripts/release.ts');
+
+  // The file exists only after the checkout above, so its path is built at run time: a literal one fails the type check.
+  await import(new URL('../workflow-scripts/release.ts', import.meta.url).href);
 });
