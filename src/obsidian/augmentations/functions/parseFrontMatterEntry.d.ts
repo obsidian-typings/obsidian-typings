@@ -5,7 +5,7 @@ declare module 'obsidian' {
    * Parses a frontmatter entry from the frontmatter object.
    *
    * @param frontmatter - The frontmatter object.
-   * @param key - The key to parse.
+   * @param key - The key, or a pattern to match keys against.
    * @returns The parsed entry or `null` if the key is not found.
    *
    * @example

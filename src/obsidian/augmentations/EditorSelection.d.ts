@@ -8,14 +8,14 @@ declare module 'obsidian' {
    */
   interface EditorSelection {
     /**
-     * The selection start position.
+     * The position where the selection started.
      *
      * @official
      */
     anchor: EditorPosition;
 
     /**
-     * The selection end position.
+     * The position of the cursor, where the selection ends.
      *
      * @official
      */

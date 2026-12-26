@@ -525,11 +525,9 @@ declare module 'obsidian' {
     setViewData(data: string, clear: boolean): void;
 
     /**
-     * Show the search modal.
+     * Show the search bar in the current mode.
      *
-     * @param replace - Whether to perform a search & replace.
-     * - `true` - Perform a search & replace.
-     * - `false` - Perform a search.
+     * @param replace - Whether to also show the replace field.
      * @example
      * ```ts
      * markdownView.showSearch(true);

@@ -2,9 +2,9 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A file-path input with a vault file suggester. Persists the selected
-   * file's full path including extension (e.g. `folder/note.md`). Resolve the
-   * saved path with `Vault.getFileByPath()`.
+   * File-path input with a vault file suggester. Persists the selected file's
+   * full path including extension (for example, `folder/note.md`). Resolve the saved
+   * path with `Vault.getFileByPath()`.
    *
    * @since 1.13.0
    */

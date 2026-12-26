@@ -2,16 +2,16 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Render the matches of a search.
+   * Render text with the given matches highlighted.
    *
-   * @param el - The element to render the matches to.
-   * @param text - The text to render the matches to.
+   * @param el - The element to append the rendered text to.
+   * @param text - The text that was searched.
    * @param matches - The matches to render.
-   * @param offset - The offset to render the matches to.
+   * @param offset - An offset to add to each match position before highlighting.
    *
    * @example
    * ```ts
-   * renderMatches(document.body, 'foo', [[0, 3]]);
+   * renderMatches(document.body, 'Hello, world', [[0, 5]]); // <span class="suggestion-highlight">Hello</span>, world
    * ```
    *
    * @official

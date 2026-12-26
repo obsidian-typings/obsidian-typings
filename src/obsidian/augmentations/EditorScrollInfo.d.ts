@@ -8,14 +8,14 @@ declare module 'obsidian' {
    */
   interface EditorScrollInfo {
     /**
-     * The width of the editor.
+     * The width of the visible area of the editor.
      *
      * @official
      */
     clientWidth: number;
 
     /**
-     * The height of the editor.
+     * The total height of the scrollable content.
      *
      * @official
      */

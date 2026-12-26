@@ -36,7 +36,7 @@ declare module 'obsidian' {
     /**
      * If there is any pending function call, clear the timer and call the function immediately.
      *
-     * @returns The return value of the function or `void` if the are no pending function calls.
+     * @returns The return value of the function, or `undefined` if there are no pending function calls.
      * @example
      * ```ts
      * debouncer.run();

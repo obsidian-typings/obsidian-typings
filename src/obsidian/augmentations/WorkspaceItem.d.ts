@@ -5,7 +5,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace item.
+   * An item in the workspace layout, such as a leaf or a parent containing other items.
    *
    * @since 0.10.2
    */
@@ -47,6 +47,8 @@ declare module 'obsidian' {
 
     /**
      * The direct parent of the leaf.
+     * This is `null` for a top-level item, such as {@link Workspace.rootSplit}.
+     * It is `undefined` for a {@link WorkspaceMobileDrawer}.
      *
      * @official
      * @deprecated - Added only for typing purposes. Use {@link WorkspaceItem.parent} instead.
@@ -115,7 +117,7 @@ declare module 'obsidian' {
     getIcon(): IconName;
 
     /**
-     * Get the root item.
+     * Get the root container that this item is in.
      *
      * @returns The root workspace item.
      * @official

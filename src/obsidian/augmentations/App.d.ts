@@ -150,7 +150,7 @@ declare module 'obsidian' {
      * Manages the gathering and updating of metadata for all files in the vault.
      *
      * @tutorial Use for finding tags and backlinks for specific files, grabbing frontmatter properties, ...
-     * @unofficial
+     * @official
      * @since 0.9.7
      */
     metadataCache: MetadataCache;
@@ -230,7 +230,7 @@ declare module 'obsidian' {
     renderContext: RenderContext;
 
     /**
-     * The scope object.
+     * The root keymap scope of the app.
      *
      * @official
      * @since 0.9.7
@@ -519,7 +519,7 @@ declare module 'obsidian' {
      * Retrieve value from `localStorage` for this vault.
      *
      * @param key - The key to retrieve.
-     * @returns The value from `localStorage`.
+     * @returns The value, or `null` if it is not set.
      * @remark This method is device *and* vault specific.
      * @tutorial Use load/saveLocalStorage for saving configuration data that needs to be unique to the current vault.
      * @official - Changed return type.

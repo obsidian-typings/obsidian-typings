@@ -34,7 +34,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A workspace.
+   * The workspace, which manages the splits, tab groups, sidedocks, and leaves of the app.
    *
    * @since 0.9.7
    */
@@ -185,7 +185,9 @@ declare module 'obsidian' {
     leftSidebarToggleButtonEl: HTMLElement;
 
     /**
-     * The left split of the workspace.
+     * The left sidedock.
+     * This is `null` until the layout is loaded, for example in {@link Plugin.onload} when the app starts.
+     * To wait for the layout, use {@link Workspace.onLayoutReady}.
      *
      * @official
      * @since 0.9.7
@@ -243,7 +245,7 @@ declare module 'obsidian' {
     requestSaveLayout: Debouncer<[], Promise<void>>;
 
     /**
-     * The right ribbon of the workspace.
+     * The right ribbon. No longer exists.
      *
      * @deprecated No longer used
      * @official
@@ -258,7 +260,9 @@ declare module 'obsidian' {
     rightSidebarToggleButtonEl: HTMLElement;
 
     /**
-     * The right split of the workspace.
+     * The right sidedock.
+     * This is `null` until the layout is loaded, for example in {@link Plugin.onload} when the app starts.
+     * To wait for the layout, use {@link Workspace.onLayoutReady}.
      *
      * @official
      * @since 0.9.7
@@ -266,7 +270,9 @@ declare module 'obsidian' {
     rightSplit: WorkspaceMobileDrawer | WorkspaceSidedock;
 
     /**
-     * The root split of the workspace.
+     * The root split, which contains the main area.
+     * This is `null` until the layout is loaded, for example in {@link Plugin.onload} when the app starts.
+     * To wait for the layout, use {@link Workspace.onLayoutReady}.
      *
      * @official
      * @since 0.9.7
@@ -335,7 +341,7 @@ declare module 'obsidian' {
     /**
      * Change the layout of the workspace.
      *
-     * @param workspace - The workspace to change the layout to.
+     * @param workspace - The layout to apply, as returned by {@link Workspace.getLayout}.
      * @returns A promise that resolves when the layout is changed.
      * To get the constructor instance, use {@link getWorkspaceConstructor} from `obsidian-typings/implementations`.
      * @official
@@ -373,10 +379,10 @@ declare module 'obsidian' {
     constructor2__?(app: App, containerEl: HTMLElement): this;
 
     /**
-     * Create a leaf by a split.
+     * Create a new leaf by splitting an existing leaf.
      *
      * @param leaf - The leaf to create the leaf by.
-     * @param direction - The direction to create the leaf in.
+     * @param direction - The direction to split in.
      * @param before - Whether to create the leaf before the current leaf.
      * @returns The leaf that was created.
      * @official
@@ -388,7 +394,7 @@ declare module 'obsidian' {
      * Create a leaf in a parent.
      *
      * @param parent - The parent to create the leaf in.
-     * @param index - The index to create the leaf in.
+     * @param index - The index to insert the leaf at.
      * @returns The leaf that was created.
      * @official
      * @since 0.9.11
@@ -427,7 +433,7 @@ declare module 'obsidian' {
      * Duplicate a leaf.
      *
      * @param leaf - The leaf to duplicate.
-     * @param direction - The direction to duplicate the leaf in.
+     * @param direction - The direction to split in.
      * @returns The promise that resolves to the leaf that was created.
      * @deprecated - Use the new form of this method instead
      * @official
@@ -439,10 +445,11 @@ declare module 'obsidian' {
      * Duplicate a leaf.
      *
      * @param leaf - The leaf to duplicate.
-     * @param leafType - The type of the leaf to duplicate.
-     * @param direction - The direction to duplicate the leaf in.
+     * @param leafType - Where to open the duplicate. See {@link Workspace.getLeaf}.
+     * @param direction - The direction to split in, if `leafType` is `'split'`.
      * @returns The promise that resolves to the leaf that was created.
      * @official
+     * @since 1.1.0
      */
     duplicateLeaf(
       leaf: WorkspaceLeaf,
@@ -453,9 +460,9 @@ declare module 'obsidian' {
     /**
      * Get side leaf or create one if one does not exist.
      *
-     * @param type - The type of the leaf to get or create.
-     * @param side - The side of the leaf to get or create.
-     * @param options - The options to pass to the leaf.
+     * @param type - The view type.
+     * @param side - The sidedock to create the leaf in, if one does not exist.
+     * @param options - Whether to make the leaf active, create it in a new tab group, or reveal it (default `true`), and the view state to set.
      * @returns The promise that is resolved to the leaf that was created.
      * @official - Changed signature.
      * @since 1.7.2
@@ -500,7 +507,7 @@ declare module 'obsidian' {
     /**
      * Get the currently active view of a given type.
      *
-     * @param type - The type of the view to get.
+     * @param type - The view class.
      * @returns The active view of the given type or `null` if no view of the given type is active.
      * @official
      * @since 0.9.16
@@ -606,9 +613,10 @@ declare module 'obsidian' {
      *
      * If newLeaf is `'window'` then a popout window will be created with a new leaf inside.
      *
-     * @param newLeaf - The type of the leaf to get or `true` to create a new leaf or `false` to get an existing leaf.
+     * @param newLeaf - Where to open a new leaf, `true` to open a new tab, or `false` to get an existing leaf.
      * @returns The leaf that was created.
      * @official
+     * @since 0.16.0
      */
     getLeaf(newLeaf?: boolean | PaneType): WorkspaceLeaf;
 
@@ -616,7 +624,7 @@ declare module 'obsidian' {
      * Retrieve a leaf by its id.
      *
      * @param id id of the leaf to retrieve.
-     * @returns The leaf that was retrieved.
+     * @returns The leaf, or `null` if no leaf has this ID.
      * @official
      * @since 1.5.1
      */
@@ -646,9 +654,9 @@ declare module 'obsidian' {
     getLeavesOfType(viewType: string): WorkspaceLeaf[];
 
     /**
-     * Create a new leaf inside the left sidebar.
+     * Create a new leaf inside the left sidedock.
      *
-     * @param split - Should the existing split be split up?.
+     * @param split - Whether to create the leaf in a new tab group instead of as a new tab in the existing one.
      * @returns The leaf that was created or `null` if the left sidebar is not open.
      * @official
      * @since 0.9.7
@@ -656,10 +664,10 @@ declare module 'obsidian' {
     getLeftLeaf(split: boolean): null | WorkspaceLeaf;
 
     /**
-     * Get the most recently active leaf in a given workspace root. Useful for interacting with the leaf in the root split while a sidebar leaf might be active.
+     * Get the most recently active leaf in a given workspace root. Useful for interacting with the leaf in the root split while a sidedock leaf might be active.
      *
      * @param root - The root to get the most recently active leaf from. If a root is not provided, the {@link rootSplit} and leaves within pop-outs will be searched.
-     * @returns The most recently active leaf.
+     * @returns The leaf, or `null` if there is none.
      * @official
      * @since 0.15.4
      */
@@ -675,9 +683,9 @@ declare module 'obsidian' {
     getRecentFiles(options?: GetRecentFilesOptions): string[];
 
     /**
-     * Create a new leaf inside the right sidebar.
+     * Create a new leaf inside the right sidedock.
      *
-     * @param split - Should the existing split be split up?.
+     * @param split - Whether to create the leaf in a new tab group instead of as a new tab in the existing one.
      * @returns The leaf that was created or `null` if the right sidebar is not open.
      * @official
      * @since 0.9.7
@@ -730,15 +738,15 @@ declare module 'obsidian' {
     handleExternalLinkContextMenu(menu: Menu, linkText: string): void;
 
     /**
-     * Handle the context menu for an internal link.
+     * Add the menu items for an internal link, such as "Open in new tab", to a context menu.
      *
-     * @param menu - The context menu.
-     * @param linkText - The internal link text.
-     * @param sourcePath - The source path of the link.
-     * @param leaf - The leaf to add context actions for.
+     * @param menu - The menu to add the items to.
+     * @param linkText - The link text, which can include a subpath, such as `Note#Heading`.
+     * @param sourcePath - The path of the file containing the link, used to resolve relative links.
+     * @param leaf - The leaf that contains the link.
      * @param source - The source passed on to the `file-menu` event, such as `'preview'`, `'pdf'` or `'plugin'`. Defaults to `'plugin'`.
-     * @returns Whether menu items were added.
-     * @unofficial
+     * @returns `true` if items were added to the menu, `false` otherwise.
+     * @official
      * @since 0.12.10
      */
     handleLinkContextMenu(menu: Menu, linkText: string, sourcePath: string, leaf?: WorkspaceLeaf, source?: string): boolean;
@@ -790,7 +798,7 @@ declare module 'obsidian' {
     isWorkspaceFocused(): boolean;
 
     /**
-     * Iterate through all leaves, including main area leaves, floating leaves, and sidebar leaves.
+     * Iterate through all leaves, including main area leaves, floating leaves, and sidedock leaves.
      *
      * @param callback - The callback to call for each leaf.
      * @official
@@ -856,9 +864,9 @@ declare module 'obsidian' {
      * Only works on the desktop app.
      *
      * @param leaf - The leaf to migrate to a popout window.
-     * @param data - The data to pass to the popout window.
+     * @param data - The size and position of the popout window.
      * @returns The popout window that was created.
-     * @throws Error if the app does not support popout windows (i.e. on mobile or if Electron version is too old).
+     * @throws Error if the app does not support popout windows (that is, on mobile or if Electron version is too old).
      * @official
      * @since 0.15.4
      */
@@ -975,11 +983,12 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.7
      */
     on(name: 'css-change', callback: () => unknown, ctx?: unknown): EventRef;
 
     /**
-     * Triggered when changes to an editor has been applied, either programmatically or from a user event.
+     * Triggered when changes to an editor have been applied, either programmatically or from a user event.
      *
      * @param name - Should be `'editor-change'`.
      * @param callback - The callback function.
@@ -992,6 +1001,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 1.1.1
      */
     on(
       name: 'editor-change',
@@ -1015,6 +1025,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 1.1.0
      */
     on(
       name: 'editor-drop',
@@ -1036,6 +1047,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 1.1.0
      */
     on(
       name: 'editor-menu',
@@ -1059,6 +1071,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 1.1.0
      */
     on(
       name: 'editor-paste',
@@ -1095,6 +1108,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.12
      */
     on(
       name: 'file-menu',
@@ -1123,6 +1137,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.10.9
      */
     on(name: 'file-open', callback: (file: null | TFile) => unknown, ctx?: unknown): EventRef;
 
@@ -1140,6 +1155,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 1.4.10
      */
     on(
       name: 'files-menu',
@@ -1169,6 +1185,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.20
      */
     on(name: 'layout-change', callback: () => unknown, ctx?: unknown): EventRef;
 
@@ -1247,11 +1264,16 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.7
      */
     on(name: 'quick-preview', callback: (file: TFile, data: string) => unknown, ctx?: unknown): EventRef;
 
     /**
      * Triggered when the user opens a menu for one or more frontmatter properties.
+     * `properties` holds the property names the menu acts on: one name when the menu is about one property,
+     * or every selected property when the menu opens on a selection.
+     * `source` names the menu: `'property-editor'` for a note's properties, `'bases-table-header'` for a
+     * Bases table column header and `'bases-edit-property'` for a property's options in a base.
      *
      * @param name - Should be `'property-menu'`.
      * @param callback - The callback function. `properties` holds the property names the menu acts on:
@@ -1287,6 +1309,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.10.2
      */
     on(name: 'quit', callback: (tasks: Tasks) => unknown, ctx?: unknown): EventRef;
 
@@ -1338,6 +1361,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.7
      */
     on(name: 'resize', callback: () => unknown, ctx?: unknown): EventRef;
 
@@ -1380,6 +1404,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 1.5.1
      */
     on(name: 'url-menu', callback: (menu: Menu, url: string) => unknown, ctx?: unknown): EventRef;
 
@@ -1408,6 +1433,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.15.3
      */
     on(name: 'window-close', callback: (win: WorkspaceWindow, window: Window) => unknown, ctx?: unknown): EventRef;
 
@@ -1425,6 +1451,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.15.3
      */
     on(name: 'window-open', callback: (win: WorkspaceWindow, window: Window) => unknown, ctx?: unknown): EventRef;
 
@@ -1486,12 +1513,13 @@ declare module 'obsidian' {
     onStartLink(leaf: WorkspaceLeaf): void;
 
     /**
-     * Open a link text.
+     * Open a link text. If the link points to a note that doesn't exist, it's created with
+     * {@link FileManager.createNewNote}, so it starts with the default template.
      *
      * @param linktext - The link text to open.
-     * @param sourcePath - The source path to open.
-     * @param newLeaf - The type of the leaf to open.
-     * @param openViewState - The view state to open.
+     * @param sourcePath - The path of the file containing the link, used to resolve relative links.
+     * @param newLeaf - Where to open the link. See {@link Workspace.getLeaf}.
+     * @param openViewState - The view state to open the file with.
      * @returns A promise that resolves when the link is opened.
      * @example
      * ```ts
@@ -1521,7 +1549,7 @@ declare module 'obsidian' {
      * Open a new popout window with a single new leaf and return that leaf.
      * Only works on the desktop app.
      *
-     * @param data - The data to pass to the popout window.
+     * @param data - The size and position of the popout window.
      * @returns The leaf that was created.
      * @official
      * @since 0.15.4
@@ -1635,7 +1663,7 @@ declare module 'obsidian' {
     requestUpdateLayout(): void;
 
     /**
-     * Bring a given leaf to the foreground. If the leaf is in a sidebar, the sidebar will be uncollapsed.
+     * Bring a given leaf to the foreground. If the leaf is in a sidedock, the sidedock will be uncollapsed.
      * `await` this function to ensure your view has been fully loaded and is not deferred.
      *
      * @param leaf - The leaf to bring to the foreground.
@@ -1679,7 +1707,7 @@ declare module 'obsidian' {
      * Sets the active leaf.
      *
      * @param leaf - The new active leaf.
-     * @param pushHistory - Whether to push the history.
+     * @param pushHistory - Whether to add the change to the navigation history.
      * @param focus - Whether to focus the leaf.
      * @example
      * ```ts
@@ -1702,7 +1730,7 @@ declare module 'obsidian' {
     /**
      * Split the active leaf.
      *
-     * @param direction - The direction to split the leaf in.
+     * @param direction - The direction to split in.
      * @returns The leaf that was created.
      * @deprecated - You should use {@link Workspace.getLeaf|getLeaf(true)} instead which does the same thing.
      * @official

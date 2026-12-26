@@ -211,14 +211,16 @@ declare module 'obsidian' {
      * Generate a Markdown link based on the user's preferences.
      *
      * @param file - the file to link to.
-     * @param sourcePath - where the link is stored in, used to compute relative links.
+     * @param sourcePath - The path of the file where the link will be inserted, used to generate relative paths.
      * @param subpath - A subpath, starting with `#`, used for linking to headings or blocks.
      * @param alias - The display text if it's to be different than the file name. Pass empty string to use file name.
      * @returns A markdown link.
      * @example
      * ```ts
-     * const file = app.vault.getFileByPath('foo/bar.md');
-     * console.log(app.fileManager.generateMarkdownLink(file, 'baz/qux.md', '#heading', 'Display text')); // [[bar#heading|Display text]]
+     * const file = vault.getFileByPath('foo/bar.md');
+     * if (file) {
+     *     fileManager.generateMarkdownLink(file, 'baz/qux.md', '#heading', 'Display text') // [[bar#heading|Display text]], depending on the user's link settings
+     * }
      * ```
      * @official
      * @since 0.12.0
@@ -463,8 +465,10 @@ declare module 'obsidian' {
      * @returns A promise that resolves when the file or folder is renamed.
      * @example
      * ```ts
-     * const file = app.vault.getFileByPath('foo/bar.md');
-     * await app.fileManager.renameFile(file, 'baz/qux.md');
+     * const file = vault.getFileByPath('foo/bar.md');
+     * if (file) {
+     *     await fileManager.renameFile(file, 'baz/qux.md');
+     * }
      * ```
      * @official
      * @since 0.11.0
@@ -544,15 +548,17 @@ declare module 'obsidian' {
     storeTextFileBackup(path: string, data: string): void;
 
     /**
-     * Remove a file or a folder from the vault according the user's preferred 'trash'
+     * Remove a file or a folder from the vault according to the user's preferred 'trash'
      * options (either moving the file to .trash/ or the OS trash bin).
      *
      * @param file - the file or folder to trash.
      * @returns A promise that resolves to `true` if the file or folder was removed.
      * @example
      * ```ts
-     * const file = app.vault.getFileByPath('foo/bar.md');
-     * await app.fileManager.trashFile(file);
+     * const file = vault.getFileByPath('foo/bar.md');
+     * if (file) {
+     *     await fileManager.trashFile(file);
+     * }
      * ```
      * @official
      * @since 1.6.6

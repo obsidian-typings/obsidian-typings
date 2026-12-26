@@ -68,6 +68,7 @@ declare module 'obsidian' {
      * and any caches/indexes associated with the previous file contents.
      *
      * @official
+     * @since 0.10.12
      * @deprecated - Added only for typing purposes. Use {@link clear} instead.
      */
     clear__?(): void;
@@ -106,7 +107,7 @@ declare module 'obsidian' {
     loadFileInternal(file: TFile, clear: boolean): Promise<unknown>;
 
     /**
-     * On load file.
+     * Called when the file is loaded. Reads the file and passes its contents to {@link TextFileView.setViewData}.
      *
      * @param file - The file to load.
      * @returns The promise that resolves when the file is loaded.
@@ -124,7 +125,7 @@ declare module 'obsidian' {
     onModify(file: TFile): void;
 
     /**
-     * On unload file.
+     * Called when the file is unloaded. Saves any unsaved changes first.
      *
      * @param file - The file to unload.
      * @returns The promise that resolves when the file is unloaded.
@@ -134,7 +135,7 @@ declare module 'obsidian' {
     onUnloadFile(file: TFile): Promise<void>;
 
     /**
-     * Debounced save in 2 seconds from now.
+     * Request a save, debounced by 2 seconds.
      *
      * @official
      * @deprecated - Added only for typing purposes. Use {@link requestSave} instead.
@@ -145,7 +146,7 @@ declare module 'obsidian' {
     /**
      * Save the file.
      *
-     * @param clear - Whether to clear the file.
+     * @param clear - Whether to clear the view after saving.
      * @returns The promise that resolves when the file is saved.
      * @official
      * @since 0.10.12
@@ -176,7 +177,7 @@ declare module 'obsidian' {
      * clearing mechanism given the new data to be set.
      *
      * @param data - The data to set.
-     * @param clear - Whether to clear the file.
+     * @param clear - Whether a different file is being opened.
      * @official
      * @deprecated - Added only for typing purposes. Use {@link setViewData} instead.
      * @since 0.10.12

@@ -6,7 +6,7 @@ declare module 'obsidian' {
    */
   interface MarkdownPostProcessorContext {
     /**
-     * The ID of the document.
+     * A random ID given to a specific rendering of this entire document, to uniquely identify it within the current running app instance.
      *
      * @official
      */

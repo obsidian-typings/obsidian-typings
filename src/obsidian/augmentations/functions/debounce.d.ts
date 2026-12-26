@@ -2,15 +2,15 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A standard debounce export function.
-   * Use this to have a time-delayed export function only be called once in a given timeframe.
+   * A standard debounce function.
+   * Use this to have a time-delayed function only be called once in a given timeframe.
    *
    * @typeParam T - The type of the arguments of the export function to debounce.
    * @typeParam V - The type of the return value of the export function to debounce.
-   * @param cb - The export function to call.
+   * @param cb - The function to call.
    * @param timeout - The timeout to wait, in milliseconds.
-   * @param resetTimer - Whether to reset the timeout when the debounce export function is called again.
-   * @returns a debounced export function that takes the same parameter as the original export function.
+   * @param resetTimer - Whether to reset the timeout when the debounce function is called again.
+   * @returns A debounced function that takes the same parameter as the original function.
    *
    * @example
    * ```ts

@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * The pane type of the leaf.
+   * Where to open a new leaf: in a new tab, a new split, or a new popout window.
    *
    * @deprecated - Added only for typing purposes. Use {@link PaneType} instead.
    */

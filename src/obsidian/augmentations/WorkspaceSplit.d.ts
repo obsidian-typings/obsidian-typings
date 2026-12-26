@@ -5,7 +5,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace split.
+   * A workspace item that lays out its children side by side, either horizontally or vertically.
    *
    * @since 0.9.7
    */
@@ -32,7 +32,8 @@ declare module 'obsidian' {
     originalSizes: null | number[];
 
     /**
-     * The parent of the split.
+     * The parent of this split.
+     * This is `null` for a top-level split, such as {@link Workspace.rootSplit}.
      *
      * @official
      */

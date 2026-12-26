@@ -2,8 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * The cache of the block in the note.
-   *
+   * A block with an ID in the note.
    * ```markdown
    * foo ^bar
    * ```

@@ -5,6 +5,8 @@ export {};
 declare module 'obsidian' {
   /**
    * A component that can be loaded and unloaded.
+   *
+   * @since 0.9.7
    */
   interface Component {
     /**
@@ -227,7 +229,7 @@ declare module 'obsidian' {
     removeChild<T extends Component>(component: T): T;
 
     /**
-     * Override this to unload your component.
+     * Unload this component and its children.
      *
      * @example
      * ```ts

@@ -6,14 +6,14 @@ declare module 'obsidian' {
    */
   interface ListedFiles {
     /**
-     * List of files in the folder.
+     * The vault absolute paths of the files directly in the folder.
      *
      * @official
      */
     files: string[];
 
     /**
-     * List of subfolders in the folder.
+     * The vault absolute paths of the folders directly in the folder.
      *
      * @official
      */

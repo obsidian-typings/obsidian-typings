@@ -5,7 +5,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace sidedock.
+   * A collapsible split on the left or right side of the workspace.
    *
    * @since 0.15.4
    */
@@ -151,7 +151,7 @@ declare module 'obsidian' {
     setSize(size: number): void;
 
     /**
-     * Toggle the sidedock.
+     * Expand the sidedock if it is collapsed, or collapse it otherwise.
      *
      * @official
      * @since 0.12.11

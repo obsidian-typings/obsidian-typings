@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * The placement of the tooltip.
+   * Where to show a tooltip relative to its element.
    *
    * @deprecated - Added only for typing purposes. Use {@link TooltipPlacement} instead.
    */

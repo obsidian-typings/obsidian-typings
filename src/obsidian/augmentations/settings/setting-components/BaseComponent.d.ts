@@ -45,7 +45,7 @@ declare module 'obsidian' {
     /**
      * Facilitates chaining.
      *
-     * @param cb - The callback to execute.
+     * @param cb - Called with this component.
      * @returns The component instance.
      * @example
      * ```ts

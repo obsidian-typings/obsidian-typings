@@ -10,7 +10,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A view that displays an item.
+   * A view with a header and a content area. Most custom views should extend this class.
    *
    * @since 0.9.7
    */
@@ -44,7 +44,8 @@ declare module 'obsidian' {
     canDropAnywhere: boolean;
 
     /**
-     * The parent element of the content.
+     * The element for the content of the view, below the view header.
+     * Add your content as children of this element.
      *
      * @official
      */
@@ -144,7 +145,7 @@ declare module 'obsidian' {
      * Add an action to the item view.
      *
      * @param icon - The icon of the action.
-     * @param title - The title of the action.
+     * @param title - The title, shown in a tooltip.
      * @param callback - The callback to call when the action is clicked.
      * @returns The DOM element of the action.
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<ItemView\>}.

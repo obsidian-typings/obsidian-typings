@@ -13,7 +13,7 @@ declare module 'obsidian' {
    */
   interface FrontmatterLinkCache extends Reference {
     /**
-     * The key of the link.
+     * The frontmatter property that contains the link.
      *
      * @example
      * ```ts

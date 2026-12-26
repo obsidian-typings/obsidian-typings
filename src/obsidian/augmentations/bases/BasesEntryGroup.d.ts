@@ -43,7 +43,7 @@ declare module 'obsidian' {
     /**
      * Whether this entry group has a non-null key.
      *
-     * @returns `true` iff this entry group has a non-null key.
+     * @returns `true` if this entry group has a non-null key, `false` otherwise.
      * @official
      * @since 1.10.0
      */

@@ -9,9 +9,8 @@ declare module 'obsidian' {
    *
    * @example
    * ```ts
-   * console.log(parseFrontMatterTags({ tags: ['foo', 'bar'] })); // ['#foo', '#bar']
-   * console.log(parseFrontMatterTags({ tag: ['foo', 'bar'] })); // ['#foo', '#bar']
-   * console.log(parseFrontMatterTags({ tags: 'foo bar' })); // ['#foo', '#bar']
+   * console.log(parseFrontMatterTags({ tags: ['foo', '#bar'] })); // ['#foo', '#bar']
+   * console.log(parseFrontMatterTags({ tags: 'baz' })); // ['#baz']
    * ```
    *
    * @official

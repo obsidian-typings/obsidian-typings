@@ -6,14 +6,14 @@ declare global {
    */
   interface Element extends Node {
     /**
-     * Adds a class to the element.
+     * Adds one or more classes to the element.
      *
-     * @param classes - The class to add.
+     * @param classes - The classes to add.
      * @example
      * ```ts
      * const element = createEl('p');
      * element.addClass('foo', 'bar');
-     * console.log(element.className); // foo
+     * console.log(element.className); // foo bar
      * ```
      * @official
      */
@@ -34,7 +34,7 @@ declare global {
     addClasses(classes: string[]): void;
 
     /**
-     * Finds the first descendant element that matches the selector.
+     * Finds the first descendant element that matches the selector, or `null` if none match.
      *
      * @param selector - The selector to find the element with.
      * @returns The first descendant element that matches the selector, or `null` if no match is found.
@@ -71,7 +71,7 @@ declare global {
      * Finds all descendant elements or self that match the selector.
      *
      * @param selector - The selector to find the elements with.
-     * @returns An array of all descendant elements or self that match the selector.
+     * @returns The matching elements, starting with this element if it matches.
      * @example
      * ```ts
      * const element = createEl('p', { cls: 'foo' });
@@ -88,7 +88,7 @@ declare global {
      * Gets an attribute from the element.
      *
      * @param qualifiedName - The name of the attribute to get.
-     * @returns The value of the attribute.
+     * @returns The value, or `null` if the element does not have the attribute.
      * @example
      * ```ts
      * const element = createEl('p');
@@ -100,10 +100,10 @@ declare global {
     getAttr(qualifiedName: string): null | string;
 
     /**
-     * Gets the value of a CSS property of the element.
+     * Gets the computed value of a CSS property of the element.
      *
      * @param property - The property to get the value of.
-     * @param pseudoElement - The pseudo-element to get the value of.
+     * @param pseudoElement - The pseudo-element, for example, `'::after'`.
      * @returns The value of the CSS property.
      * @example
      * ```ts
@@ -148,7 +148,7 @@ declare global {
     hasClass(cls: string): boolean;
 
     /**
-     * Checks if the element is the active element.
+     * Checks if the element is focused, taking iframes and the active window into account.
      *
      * @returns `true` if the element is the active element, `false` otherwise.
      * @example
@@ -162,10 +162,10 @@ declare global {
     isActiveElement(): boolean;
 
     /**
-     * Matches the selector recursively up the DOM tree.
+     * Returns the closest element that matches the selector, starting with this element and walking up the DOM tree.
      *
      * @param selector - The selector to match the parent with.
-     * @param lastParent - The last parent to stop matching against.
+     * @param lastParent - The ancestor to stop at. It is still checked against the selector.
      * @returns The matched element or `null` if no match is found.
      * @example
      * ```ts
@@ -183,9 +183,9 @@ declare global {
     matchParent(selector: string, lastParent?: Element): Element | null;
 
     /**
-     * Removes a class from the element.
+     * Removes one or more classes from the element.
      *
-     * @param classes - The class to remove.
+     * @param classes - The classes to remove.
      * @example
      * ```ts
      * const element = createEl('p');
@@ -216,7 +216,7 @@ declare global {
      * Sets an attribute on the element.
      *
      * @param qualifiedName - The name of the attribute to set.
-     * @param value - The value to set the attribute to.
+     * @param value - The value, or `null` to remove the attribute.
      * @example
      * ```ts
      * const element = createEl('p');
@@ -230,7 +230,7 @@ declare global {
     /**
      * Sets multiple attributes on the element.
      *
-     * @param obj - The attributes to set.
+     * @param obj - The attributes. A `null` value removes the attribute.
      * @example
      * ```ts
      * const element = createEl('p');
@@ -248,7 +248,7 @@ declare global {
     /**
      * Sets the text content of the element.
      *
-     * @param val - The text content to set.
+     * @param val - The text, or a node to replace the content with.
      * @example
      * ```ts
      * const element = createEl('p');
@@ -264,10 +264,10 @@ declare global {
     setText(val: DocumentFragment | string): void;
 
     /**
-     * Toggles a class on the element.
+     * Adds or removes one or more classes on the element.
      *
-     * @param classes - The class to toggle.
-     * @param value - If `true`, the class will be added, if `false`, the class will be removed.
+     * @param classes - The class or classes.
+     * @param value - If `true`, the classes will be added. If `false`, they will be removed.
      * @example
      * ```ts
      * const element = createEl('p');

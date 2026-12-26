@@ -2,7 +2,7 @@ export {};
 
 declare global {
   /**
-   * Executes a function when the DOM is ready.
+   * Executes a function when the DOM is ready, or immediately if it already is.
    *
    * @param fn - The function to execute when the DOM is ready.
    * @example

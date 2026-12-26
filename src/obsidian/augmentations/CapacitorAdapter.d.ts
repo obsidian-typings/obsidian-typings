@@ -109,9 +109,9 @@ declare module 'obsidian' {
     exportTextFile(text: string, filename: string): Promise<void>;
 
     /**
-     * Gets the full path for a file.
+     * Gets the absolute path of a file on the device.
      *
-     * @param normalizedPath - The path to get the full path for.
+     * @param normalizedPath - The path of the file in the vault.
      * @returns The full path for the file.
      * @example
      * ```ts

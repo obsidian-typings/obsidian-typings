@@ -24,7 +24,7 @@ declare module 'obsidian' {
     instant: boolean;
 
     /**
-     * The HTML element that represents the slider.
+     * The slider `<input>` element.
      *
      * @official
      */
@@ -67,7 +67,7 @@ declare module 'obsidian' {
     getValue(): number;
 
     /**
-     * Get the pretty value of the slider.
+     * Get the value of the slider, formatted for display.
      *
      * @returns The pretty value of the slider.
      * @official
@@ -78,7 +78,7 @@ declare module 'obsidian' {
     /**
      * Set the callback to be called when the slider value changes.
      *
-     * @param callback - The callback to be called when the slider value changes.
+     * @param callback - Called with the new value.
      * @returns The slider.
      * @example
      * ```ts
@@ -92,7 +92,7 @@ declare module 'obsidian' {
     onChange(callback: (value: number) => unknown): this;
 
     /**
-     * Disable the slider.
+     * Set whether the slider is disabled.
      *
      * @param disabled - Whether to disable the slider.
      * @returns The slider.

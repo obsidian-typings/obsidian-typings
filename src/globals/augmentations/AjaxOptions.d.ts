@@ -6,7 +6,7 @@ declare global {
    */
   interface AjaxOptions {
     /**
-     * The data of the AJAX request.
+     * The request body. Objects are sent as JSON.
      *
      * @official
      */
@@ -20,14 +20,14 @@ declare global {
     headers?: Record<string, string>;
 
     /**
-     * The method of the AJAX request.
+     * The HTTP method. Defaults to `'GET'`.
      *
      * @official
      */
     method?: 'GET' | 'POST';
 
     /**
-     * The XMLHttpRequest object.
+     * Set to the underlying `XMLHttpRequest` once the request is sent.
      *
      * @official
      */
@@ -41,14 +41,15 @@ declare global {
     url: string;
 
     /**
-     * Whether to send credentials with the AJAX request.
+     * Whether to send credentials.
+     * Defaults to `true` if `data` is set, `false` otherwise.
      *
      * @official
      */
     withCredentials?: boolean;
 
     /**
-     * The error callback of the AJAX request.
+     * Called when the request fails or completes with any other status code.
      *
      * @official
      * @deprecated - Added only for typing purposes. Use {@link error} instead.
@@ -57,7 +58,7 @@ declare global {
     error__?(error: any, req: XMLHttpRequest): any;
 
     /**
-     * The success callback of the AJAX request.
+     * Called when the request completes with a status code from 200 to 399.
      *
      * @official
      * @deprecated - Added only for typing purposes. Use {@link success} instead.

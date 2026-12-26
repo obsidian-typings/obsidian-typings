@@ -5,7 +5,7 @@ declare global {
    * Sends an AJAX request and returns a promise.
    *
    * @param options - The options for the AJAX request.
-   * @returns A promise that resolves to the response.
+   * @returns A promise that resolves to the response. Rejects with the `XMLHttpRequest` if the request fails.
    * @example
    * ```ts
    * const response = await ajaxPromise({ url: 'https://example.com' });

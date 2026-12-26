@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A data object for `obsidian://` URLs.
+   * A parsed data object for `obsidian://` URLs.
    *
    * @example
    * `obsidian://foo?bar=baz&qux=true`

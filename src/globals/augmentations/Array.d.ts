@@ -23,7 +23,7 @@ declare global {
     contains(target: T): boolean;
 
     /**
-     * Returns the index of the last element that satisfies the provided predicate.
+     * Returns the index of the last element that satisfies the predicate, or `-1` if there is none.
      *
      * @param predicate - The predicate to test each element.
      * @returns The index of the last element that satisfies the predicate, or `-1` if no such element is found.
@@ -38,7 +38,7 @@ declare global {
     findLastIndex(predicate: (value: T) => boolean): number;
 
     /**
-     * Returns the first element of the array.
+     * Returns the first element of the array, or `undefined` if the array is empty.
      *
      * @returns The first element of the array, or `undefined` if the array is empty.
      * @example
@@ -51,7 +51,7 @@ declare global {
     first(): T | undefined;
 
     /**
-     * Returns the last element of the array.
+     * Returns the last element of the array, or `undefined` if the array is empty.
      *
      * @returns The last element of the array, or `undefined` if the array is empty.
      * @example
@@ -64,9 +64,11 @@ declare global {
     last(): T | undefined;
 
     /**
-     * Removes an element from the array, if it exists, otherwise returns the array unchanged.
+     * Removes all occurrences of an element from the array, in place.
      *
      * @param target - The element to remove.
+     * @remark The original version had return type `this`.
+     * See bug: {@link https://forum.obsidian.md/t/bug-array-remove-definition/98101}.
      * @example
      * ```ts
      * let arr = [1, 2, 3];

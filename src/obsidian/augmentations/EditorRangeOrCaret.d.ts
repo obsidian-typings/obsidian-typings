@@ -15,7 +15,7 @@ declare module 'obsidian' {
     from: EditorPosition;
 
     /**
-     * The end position. If not provided, the caret is used.
+     * The end position. If omitted, this represents a caret at `from`.
      *
      * @official
      */

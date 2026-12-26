@@ -2,11 +2,11 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Event handler for the keymap.
+   * A keymap event handler registered with {@link Scope.register}.
    */
   interface KeymapEventHandler extends KeymapInfo {
     /**
-     * The scope of the keymap.
+     * The scope that the handler is registered in.
      *
      * @official
      */

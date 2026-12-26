@@ -5,7 +5,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Event emitter implementation
+   * A base class for any module that emits events for components to listen to. Emitters fire events with `trigger()` and consumers listen for events with `on()`.
    *
    * @since 0.9.7
    */
@@ -88,7 +88,7 @@ declare module 'obsidian' {
     trigger(name: string, ...data: unknown[]): void;
 
     /**
-     * Try to trigger an event, executing all the listeners in order even if some of them throw an error.
+     * Call a single event listener. If the listener throws, the error is rethrown asynchronously so it doesn't interrupt the caller.
      *
      * @param evt - The event reference.
      * @param args - The data to pass to the event listeners.

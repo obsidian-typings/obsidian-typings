@@ -18,7 +18,7 @@ declare module 'obsidian' {
     basename: string;
 
     /**
-     * The extension of the file.
+     * The extension, without the leading dot.
      *
      * @official
      * @since 0.9.7

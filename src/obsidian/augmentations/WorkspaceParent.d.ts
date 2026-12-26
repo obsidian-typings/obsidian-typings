@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace parent.
+   * A workspace item that contains other items.
    *
    * @since 0.9.7
    */

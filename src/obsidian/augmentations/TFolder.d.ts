@@ -10,7 +10,7 @@ declare module 'obsidian' {
    */
   interface TFolder extends TAbstractFile {
     /**
-     * The children of the folder.
+     * The files and folders directly inside this folder.
      *
      * @official
      * @since 0.9.7

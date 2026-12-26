@@ -55,9 +55,9 @@ declare module 'obsidian' {
     getValue(): boolean;
 
     /**
-     * Handle the change event of the toggle.
+     * Set the callback to be called when the value changes.
      *
-     * @param callback - The callback to handle the change event.
+     * @param callback - Called with the new value.
      * @returns The toggle.
      * @example
      * ```ts
@@ -71,7 +71,7 @@ declare module 'obsidian' {
     onChange(callback: (value: boolean) => unknown): this;
 
     /**
-     * Handle the click event of the toggle.
+     * Toggle the value, unless the toggle is disabled.
      *
      * @official
      * @since 0.9.7
@@ -79,7 +79,7 @@ declare module 'obsidian' {
     onClick(): void;
 
     /**
-     * Disable the toggle.
+     * Set whether the toggle is disabled.
      *
      * @param disabled - Whether to disable the toggle.
      * @returns The toggle.

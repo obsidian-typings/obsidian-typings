@@ -39,6 +39,8 @@ declare module 'obsidian' {
     /**
      * Constructor.
      *
+     * The array passed in will be modified!
+     *
      * To get the constructor instance, use {@link getListValueConstructor} from `obsidian-typings/implementations`.
      *
      * @param value - Contents of the list.

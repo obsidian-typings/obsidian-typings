@@ -18,7 +18,7 @@ declare module 'obsidian' {
    */
   interface TagCache extends CacheItem {
     /**
-     * The tag.
+     * The tag, including the `#`.
      *
      * @example #foo
      * @official

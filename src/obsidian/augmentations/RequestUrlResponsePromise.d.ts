@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * The promise of the {@link requestUrl} function.
+   * The promise returned by the {@link requestUrl} function, with shortcuts to the body of the response.
    */
   interface RequestUrlResponsePromise extends Promise<RequestUrlResponse> {
     /**

@@ -16,7 +16,7 @@ declare module 'obsidian' {
     key: null | string;
 
     /**
-     * The modifiers of the keymap.
+     * The modifier keys of the key combination, separated by commas, such as `'Mod,Shift'`.
      *
      * @official
      * @since 0.10.4

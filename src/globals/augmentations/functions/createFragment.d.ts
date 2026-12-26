@@ -4,7 +4,7 @@ declare global {
   /**
    * Creates a new document fragment.
    *
-   * @param callback - A callback function to be called when the element is created.
+   * @param callback - Called with the new fragment.
    * @returns The created element.
    * @example
    * ```ts
