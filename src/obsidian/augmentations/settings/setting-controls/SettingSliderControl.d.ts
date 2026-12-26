@@ -40,7 +40,8 @@ declare module 'obsidian' {
     type: 'slider';
 
     /**
-     * Formats the value shown inline next to the slider.
+     * Formats the value shown inline next to the slider. Return an empty
+     * string to hide the inline value entirely.
      *
      * @param value - The slider value to format.
      * @returns The formatted value shown inline next to the slider. Return an empty string to hide the inline value entirely.

@@ -74,7 +74,7 @@ declare module 'obsidian' {
     /**
      * Set the callback to be called when the color picker value changes.
      *
-     * @param callback - The callback to be called when the color picker value changes.
+     * @param callback - Called with the new value.
      * @returns The color picker.
      * @example
      * ```ts
@@ -88,7 +88,7 @@ declare module 'obsidian' {
     onChange(callback: (value: string) => unknown): this;
 
     /**
-     * Disable the color picker.
+     * Set whether the color picker is disabled.
      *
      * @param disabled - Whether to disable the color picker.
      * @returns The color picker.
@@ -104,7 +104,7 @@ declare module 'obsidian' {
     /**
      * Set the current value of the color picker.
      *
-     * @param value - The value to set the color picker to.
+     * @param value - The color, as a hex string.
      * @returns The color picker.
      * @example
      * ```ts

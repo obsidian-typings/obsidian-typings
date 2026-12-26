@@ -11,7 +11,7 @@ declare global {
      * @param props - The properties to set.
      * @example
      * ```ts
-     * const element = document.body.createEl('svg');
+     * const element = document.body.createSvg('svg');
      * element.setCssProps({ color: 'red', 'font-size': '16px' });
      * ```
      * @official
@@ -24,7 +24,7 @@ declare global {
      * @param styles - The styles to set.
      * @example
      * ```ts
-     * const element = document.body.createEl('svg');
+     * const element = document.body.createSvg('svg');
      * element.setCssStyles({ color: 'red', fontSize: '16px' });
      * ```
      * @official

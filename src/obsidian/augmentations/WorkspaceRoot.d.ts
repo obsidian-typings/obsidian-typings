@@ -4,20 +4,20 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace root.
+   * The root split of the workspace in the main window, which contains the main area.
    *
    * @since 0.15.2
    */
   interface WorkspaceRoot extends WorkspaceContainer {
     /**
-     * The document object.
+     * The document this container is in.
      *
      * @official
      */
     doc: Document;
 
     /**
-     * The window object.
+     * The window this container is in.
      *
      * @official
      */

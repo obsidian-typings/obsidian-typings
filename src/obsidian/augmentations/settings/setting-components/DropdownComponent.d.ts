@@ -24,7 +24,7 @@ declare module 'obsidian' {
     measureOptionEl: HTMLOptionElement;
 
     /**
-     * The HTML element representation of the dropdown.
+     * The `<select>` element.
      *
      * @official
      * @since 0.9.7
@@ -35,7 +35,7 @@ declare module 'obsidian' {
      * Add an option to the dropdown.
      *
      * @param value - The value of the option.
-     * @param display - The display of the option.
+     * @param display - The display text.
      * @returns The dropdown component.
      * To get the constructor instance, use {@link getDropdownComponentConstructor} from `obsidian-typings/implementations`.
      * @example
@@ -50,7 +50,7 @@ declare module 'obsidian' {
     /**
      * Add multiple options to the dropdown.
      *
-     * @param options - The options to add.
+     * @param options - A map from option value to display text.
      * @returns The dropdown component.
      * @example
      * ```ts
@@ -93,7 +93,7 @@ declare module 'obsidian' {
     /**
      * Set the callback function to be called when the dropdown value changes.
      *
-     * @param callback - The callback function.
+     * @param callback - Called with the new value.
      * @returns The dropdown component.
      * @example
      * ```ts

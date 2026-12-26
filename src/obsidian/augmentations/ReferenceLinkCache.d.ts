@@ -25,7 +25,7 @@ declare module 'obsidian' {
     id: string;
 
     /**
-     * The link of the reference link.
+     * The link destination.
      *
      * @example
      * ```ts

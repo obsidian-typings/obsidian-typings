@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Transaction for the editor
+   * A set of changes to apply to the editor in one transaction.
    */
   interface EditorTransaction {
     /**
@@ -13,14 +13,14 @@ declare module 'obsidian' {
     changes?: EditorChange[];
 
     /**
-     * The replacement text.
+     * Text to replace the current selection with.
      *
      * @official
      */
     replaceSelection?: string;
 
     /**
-     * The main selection.
+     * The new selection.
      *
      * @official
      */

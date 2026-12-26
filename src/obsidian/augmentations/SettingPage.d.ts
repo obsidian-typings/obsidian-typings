@@ -4,7 +4,13 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Base class for sub-pages of a {@link SettingTab}.
+   * Base class for a sub-page within a {@link SettingTab}. Use with the `page`
+   * factory on {@link SettingDefinitionPage} to render a sub-page imperatively
+   * — useful when the page's content is dynamic or doesn't fit cleanly into a
+   * list of definitions.
+   *
+   * For declarative sub-pages, use the `items` field on
+   * {@link SettingDefinitionPage} instead.
    *
    * @since 1.13.0
    */

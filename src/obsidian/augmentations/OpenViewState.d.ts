@@ -2,11 +2,11 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * View state for the `open` action.
+   * Options for opening a file in a leaf.
    */
   interface OpenViewState {
     /**
-     * Whether the view is active.
+     * Whether to make the leaf active. Omit to follow the user's preference.
      *
      * @official
      */
@@ -20,7 +20,7 @@ declare module 'obsidian' {
     eState?: Record<string, unknown>;
 
     /**
-     * The group leaf of the view.
+     * A leaf to link this leaf with. See {@link WorkspaceLeaf.setGroupMember}.
      *
      * @official
      */

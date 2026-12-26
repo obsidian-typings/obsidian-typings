@@ -2,11 +2,11 @@ export {};
 
 declare global {
   /**
-   * Information about HTMLElement event listener.
+   * Information about a delegated event listener added with `on()`.
    */
   interface EventListenerInfo {
     /**
-     * Wrapper function of the event listener.
+     * The wrapper function registered with `addEventListener`, which calls the listener when the selector matches.
      *
      * @official
      */
@@ -14,7 +14,7 @@ declare global {
     callback: Function;
 
     /**
-     * The listener of the event.
+     * The listener passed to `on()`.
      *
      * @official
      */
@@ -22,14 +22,14 @@ declare global {
     listener: Function;
 
     /**
-     * The options of the event listener.
+     * The options passed to `on()`.
      *
      * @official
      */
     options?: AddEventListenerOptions | boolean;
 
     /**
-     * The selector of the event target.
+     * The selector that the event target, or one of its ancestors, must match.
      *
      * @official
      */

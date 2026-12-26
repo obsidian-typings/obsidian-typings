@@ -4,7 +4,9 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A confirmation button used in a {@link ConfirmationModal}.
+   * A button inside a {@link ConfirmationModal}'s button row. Clicking the button
+   * closes the modal after the click handler resolves; return a truthy value from
+   * the handler to keep the modal open (for example, to surface a validation error).
    *
    * @since 1.13.0
    */
@@ -86,7 +88,7 @@ declare module 'obsidian' {
     setInitialFocus(): this;
 
     /**
-     * Place the button separately from the main button group (e.g. for a
+     * Place the button separately from the main button group (for example, for a
      * tertiary action that shouldn't sit next to the primary/cancel pair).
      *
      * @returns The confirmation button.

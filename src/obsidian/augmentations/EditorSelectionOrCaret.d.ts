@@ -8,14 +8,14 @@ declare module 'obsidian' {
    */
   interface EditorSelectionOrCaret {
     /**
-     * The selection start position.
+     * The position where the selection started.
      *
      * @official
      */
     anchor: EditorPosition;
 
     /**
-     * The selection end position. If not provided, the caret is used.
+     * The position of the cursor, where the selection ends. If omitted, this represents a caret at `anchor`.
      *
      * @official
      */

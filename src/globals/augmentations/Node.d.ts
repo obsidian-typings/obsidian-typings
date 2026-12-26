@@ -8,7 +8,8 @@ declare global {
    */
   interface Node {
     /**
-     * Global window object.
+     * The window whose constructors were used to create this node.
+     * Usually the same as `win`, but can differ after the node is moved to another window.
      *
      * @official
      */
@@ -44,10 +45,10 @@ declare global {
     appendText(val: string): void;
 
     /**
-     * Creates a new `<div>` element.
+     * Create a `<div>` element and append it to this node.
      *
-     * @param o - The options object.
-     * @param callback - A callback function to be called when the element is created.
+     * @param o - The options, or a CSS class to add.
+     * @param callback - Called with the new element before it is appended.
      * @returns The created element.
      * @example
      * ```ts
@@ -64,13 +65,13 @@ declare global {
      *
      * @typeParam K - The type of the element to create.
      * @param tag - The tag name of the element to create.
-     * @param o - The options object.
-     * @param callback - A callback function to be called when the element is created.
+     * @param o - The options, or a CSS class to add.
+     * @param callback - Called with the new element before it is appended.
      * @returns The created element.
      * @example
      * ```ts
-     * document.body.createEl('p', { text: 'foo' }, (div) => {
-     *     div.createEl('strong', { text: 'bar' });
+     * document.body.createEl('p', { text: 'foo' }, (p) => {
+     *     p.createEl('strong', { text: 'bar' });
      * });
      * ```
      * @official
@@ -82,10 +83,10 @@ declare global {
     ): HTMLElementTagNameMap[K];
 
     /**
-     * Creates a new `<span>` element.
+     * Create a `<span>` element and append it to this node.
      *
-     * @param o - The options object.
-     * @param callback - A callback function to be called when the element is created.
+     * @param o - The options, or a CSS class to add.
+     * @param callback - Called with the new element before it is appended.
      * @returns The created element.
      * @example
      * ```ts
@@ -98,12 +99,12 @@ declare global {
     createSpan(o?: DomElementInfo | string, callback?: (el: HTMLSpanElement) => void): HTMLSpanElement;
 
     /**
-     * Creates a new svg element such as `<svg>`, `<circle>`, `<rect>`, etc.
+     * Create an SVG element such as `<svg>`, `<circle>` or `<rect>` and append it to this node.
      *
      * @typeParam K - The type of the element to create.
      * @param tag - The tag name of the element to create.
-     * @param o - The options object.
-     * @param callback - A callback function to be called when the element is created.
+     * @param o - The options, or a CSS class to add.
+     * @param callback - Called with the new element before it is appended.
      * @returns The created element.
      * @example
      * ```ts
@@ -134,7 +135,7 @@ declare global {
     detach(): void;
 
     /**
-     * Empties the node.
+     * Removes all children of the node.
      *
      * @example
      * ```ts
@@ -149,7 +150,7 @@ declare global {
     empty(): void;
 
     /**
-     * Returns the index of the node or `-1` if the node is not found.
+     * Returns the index of a child node within this node's child nodes, or `-1` if it is not a child.
      *
      * @param other - The node to find.
      * @returns The index of the node or `-1` if the node is not found.
@@ -158,11 +159,11 @@ declare global {
     indexOf(other: Node): number;
 
     /**
-     * Inserts a child node after the current node.
+     * Inserts a node as a child of this node, right after the given child.
      *
      * @typeParam T - The type of the node to insert.
      * @param node - The node to insert.
-     * @param child - The child node to insert after.
+     * @param child - The child to insert after, or `null` to insert at the start.
      * @returns The inserted node.
      * @example
      * ```ts
@@ -198,9 +199,9 @@ declare global {
     instanceOf<T>(type: NodeConstructor<T>): this is T;
 
     /**
-     * Sets the children of the node.
+     * Replaces the children of this node with the given nodes, keeping existing children in place where possible.
      *
-     * @param children - The children to set.
+     * @param children - The new children, in order.
      * @example
      * ```ts
      * const parent = createEl('p');

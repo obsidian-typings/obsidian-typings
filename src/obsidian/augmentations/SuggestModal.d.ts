@@ -9,9 +9,10 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A suggest modal.
+   * A modal that lets the user choose from a list of suggestions.
    *
    * @typeParam T - The type of the suggestion items.
+   * @since 0.9.20
    */
   interface SuggestModal<T> extends Modal, ISuggestOwner<T> {
     /**
@@ -61,6 +62,7 @@ declare module 'obsidian' {
      * The input element.
      *
      * @official
+     * @since 0.9.20
      */
     inputEl: HTMLInputElement;
 
@@ -79,9 +81,10 @@ declare module 'obsidian' {
     isOpen: boolean;
 
     /**
-     * The limit of the number of suggestions.
+     * The maximum number of suggestions to show.
      *
      * @official
+     * @since 0.9.20
      */
     limit: number;
 
@@ -128,7 +131,7 @@ declare module 'obsidian' {
      *
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<SuggestModal\>}.
      *
-     * @param app - The Obsidian app instance .
+     * @param app - The app instance.
      * @returns The suggest modal instance.
      * @official
      * @deprecated - Added only for typing purposes.
@@ -171,9 +174,9 @@ declare module 'obsidian' {
     getSuggestions__?(query: string): Promise<T[]> | T[];
 
     /**
-     * Choose a suggestion.
+     * Called when the user chooses a suggestion.
      *
-     * @param item - The item to choose.
+     * @param item - The chosen suggestion.
      * @param evt - The event that triggered the choice.
      * @example
      * ```ts
@@ -197,7 +200,7 @@ declare module 'obsidian' {
     onInput(): void;
 
     /**
-     * Set the callback to be called when there are no suggestions.
+     * Called when there are no suggestions to show. By default, this shows the {@link SuggestModal.emptyStateText}.
      *
      * @official
      * @since 0.9.20

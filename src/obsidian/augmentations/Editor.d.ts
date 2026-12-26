@@ -25,6 +25,8 @@ export {};
 declare module 'obsidian' {
   /**
    * A common interface that bridges the gap between CodeMirror 5 and CodeMirror 6.
+   *
+   * @since 0.11.11
    */
   interface Editor {
     /**
@@ -311,7 +313,7 @@ declare module 'obsidian' {
     /**
      * Get the cursor position.
      *
-     * @param $string - The type of cursor to get.
+     * @param $string - Which end of the main selection to get. Defaults to `'head'`.
      * @returns The cursor position.
      * @example
      * ```ts
@@ -402,7 +404,7 @@ declare module 'obsidian' {
     getPendingHighlight(position: number): EditorPendingFormat | undefined;
 
     /**
-     * Get the range between two positions.
+     * Get the text between two positions.
      *
      * @param from - The start position.
      * @param to - The end position.
@@ -427,7 +429,7 @@ declare module 'obsidian' {
     getScrollInfo__?(): CoordsLeftTop;
 
     /**
-     * Get the selection.
+     * Get the selected text.
      *
      * @returns The selection.
      * @official
@@ -744,19 +746,19 @@ declare module 'obsidian' {
     posToOffset__?(pos: EditorPosition): number;
 
     /**
-     * Process lines.
+     * Process every line covered by the current selections.
+     * `read` is called for each line first, then `write` is called for each line to produce its change.
      *
      * @typeParam T - The type of the value to process.
-     * @param read - The function to convert the line to a value.
-     * @param write - The function to convert the line with a value to the editor change.
-     * @param ignoreEmpty - Whether to ignore empty lines.
+     * @param read - Computes a value for a line.
+     * @param write - Computes the change for a line, given its value. Return nothing to leave the line unchanged.
+     * @param ignoreEmpty - Whether to skip empty lines when multiple lines are selected.
      * @example
      * ```ts
-     * editor.processLines((line, lineText) => {
-     *     return lineText.length;
-     * }, (line, lineText, value) => {
-     *     return { text: line + value, from: { line, ch: 0 }, to: { line, ch: lineText.length } };
-     * }, true);
+     * editor.processLines(
+     *     (line, lineText) => lineText.startsWith('- '),
+     *     (line, lineText, isListItem) => isListItem ? undefined : { from: { line, ch: 0 }, text: '- ' },
+     * );
      * ```
      * @official
      * @since 0.13.26
@@ -799,7 +801,7 @@ declare module 'obsidian' {
     redo__?(): void;
 
     /**
-     * Refresh the editor.
+     * Force the editor to refresh and remeasure its content.
      *
      * @example
      * ```ts
@@ -820,11 +822,11 @@ declare module 'obsidian' {
     removeHighlights(style: string): void;
 
     /**
-     * Replace the range between two positions.
+     * Replace the text between two positions.
      *
      * @param replacement - The replacement text.
      * @param from - The start position.
-     * @param to - The end position.
+     * @param to - The end position. If omitted, the text is inserted at `from`.
      * @param origin - The user event that triggered the replacement.
      * @example
      * ```ts
@@ -848,7 +850,7 @@ declare module 'obsidian' {
     replaceSelection__?(replacement: string, origin?: string): void;
 
     /**
-     * Scroll into view.
+     * Scroll a range into view.
      *
      * @param range - The range to scroll into view.
      * @param center - Whether to center the range.
@@ -905,8 +907,8 @@ declare module 'obsidian' {
     /**
      * Set the cursor position.
      *
-     * @param pos - The position to set the cursor to.
-     * @param ch - The character index to set the cursor to (0-based).
+     * @param pos - The position to set the cursor to, or a line number (0-based).
+     * @param ch - The character index (0-based), if `pos` is a line number.
      * @example
      * ```ts
      * editor.setCursor({ line: 12, ch: 3 });
@@ -942,8 +944,8 @@ declare module 'obsidian' {
     /**
      * Set the selection.
      *
-     * @param anchor - The start selection position.
-     * @param head - The end selection position.
+     * @param anchor - The position where the selection starts.
+     * @param head - The position of the cursor. If omitted, the selection is a caret at `anchor`.
      * @example
      * ```ts
      * editor.setSelection({ line: 12, ch: 3 }, { line: 23, ch: 4 });
@@ -958,7 +960,7 @@ declare module 'obsidian' {
      * Set the selections.
      *
      * @param ranges - The ranges to set the selections to.
-     * @param main - The main selection index.
+     * @param main - The index of the main selection.
      * @example
      * ```ts
      * editor.setSelections([

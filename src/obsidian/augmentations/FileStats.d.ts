@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * File stats
+   * Metadata about the file on disk.
    */
   interface FileStats {
     /**

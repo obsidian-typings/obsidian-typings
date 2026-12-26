@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * The result of the view state.
+   * The result of {@link View.setState}, which the view fills in.
    */
   interface ViewStateResult {
     /**

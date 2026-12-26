@@ -4,7 +4,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * The markdown file info.
+   * Information about a Markdown editor, such as its file and its editor.
    */
   interface MarkdownFileInfo extends HoverParent {
     /**
@@ -15,7 +15,7 @@ declare module 'obsidian' {
     app: App;
 
     /**
-     * The editor associated with the markdown edit view.
+     * The editor, if there is one.
      *
      * @example
      * ```ts

@@ -20,6 +20,7 @@ declare module 'obsidian' {
      * Search result of the fuzzy match.
      *
      * @official
+     * @since 0.9.20
      */
     match: SearchResult;
   }

@@ -8,7 +8,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace leaf.
+   * A leaf in the workspace, which holds a single view.
    */
   interface WorkspaceLeaf extends WorkspaceItem, HoverParent {
     /**
@@ -205,7 +205,7 @@ declare module 'obsidian' {
     constructor3__?(app: App, id?: string): this;
 
     /**
-     * Detach this leaf from its parent.
+     * Close this leaf and remove it from the workspace.
      *
      * @official
      */
@@ -307,7 +307,7 @@ declare module 'obsidian' {
     loadIfDeferred(): Promise<void>;
 
     /**
-     * Handle the group-change event.
+     * Triggered when the group of the leaf changes.
      *
      * @param name - Should be `'group-change'`.
      * @param callback - The callback function.
@@ -346,7 +346,7 @@ declare module 'obsidian' {
     on(name: 'leaf-menu', callback: (menu: Menu, leaf: WorkspaceLeaf) => void, ctx?: unknown): EventRef;
 
     /**
-     * Handle the pinned-change event.
+     * Triggered when the pinned state of the leaf changes.
      *
      * @param name - Should be `'pinned-change'`.
      * @param callback - The callback function.
@@ -381,7 +381,7 @@ declare module 'obsidian' {
     onOpenTabHeaderMenu(evt: MouseEvent, parentEl: HTMLElement): void;
 
     /**
-     * Handle the resize event.
+     * Called when the leaf is resized.
      *
      * @official
      */
@@ -400,7 +400,7 @@ declare module 'obsidian' {
      * Open a file in this leaf.
      *
      * @param file - The file to open.
-     * @param openState - The open state of the file.
+     * @param openState - Options for opening the file.
      * @returns A promise that resolves when the file is opened.
      * @official
      */
@@ -456,13 +456,14 @@ declare module 'obsidian' {
     /**
      * Set the group of this leaf.
      *
-     * @param group - The group to set.
+     * @param group - The ID of the group, or `null` to remove the leaf from its group.
      * @official
      */
     setGroup(group: string): void;
 
     /**
-     * Set another leaf as a group member of this leaf.
+     * Link this leaf with another leaf. Reuses `other`'s group, if it exists. When two {@link FileView} instances are linked, they keep their `file` in sync.
+     * Pass `null` to remove this leaf from its group.
      *
      * @param other - The other leaf to add to the group.
      * @official

@@ -50,8 +50,7 @@ declare module 'obsidian' {
     autoReposition(): void;
 
     /**
-     * Constructor.
-     *
+     * Accepts an `<input>` text box or a contenteditable div.
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<AbstractInputSuggest\>}.
      *
      * @param app - The app instance.

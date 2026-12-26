@@ -10,7 +10,6 @@ declare module 'obsidian' {
    * @example
    * ```ts
    * console.log(parseFrontMatterAliases({ aliases: ['foo', 'bar'] })); // ['foo', 'bar']
-   * console.log(parseFrontMatterAliases({ alias: ['foo', 'bar'] })); // ['foo', 'bar']
    * console.log(parseFrontMatterAliases({ aliases: 'baz' })); // ['baz']
    * ```
    *

@@ -42,7 +42,7 @@ declare global {
     /**
      * Formats a string using the indexed placeholders.
      *
-     * @param args - The arguments to format the string with.
+     * @param args - The values for the `{0}`, `{1}`, ... placeholders.
      * @returns The formatted string.
      * @example
      * ```ts

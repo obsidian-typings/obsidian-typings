@@ -25,7 +25,7 @@ declare module 'obsidian' {
     required?: boolean;
 
     /**
-     * Value placeholder (e.g., '<filename>', '<path>'). Omit for boolean flags.
+     * Value placeholder (for example, '<filename>', '<path>'). Omit for boolean flags.
      *
      * @official
      * @since 1.12.2

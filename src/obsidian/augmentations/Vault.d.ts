@@ -18,7 +18,7 @@ declare module 'obsidian' {
    */
   interface Vault extends Events {
     /**
-     * The low-level adapter of the vault.
+     * The low-level adapter for working with the files directly.
      *
      * @official
      * @since 0.9.7
@@ -210,6 +210,7 @@ declare module 'obsidian' {
      * @param data - Text content for the new file.
      * @param options - Write options.
      * @returns The promise that resolves to the new file.
+     * @throws Error if file already exists.
      * @example
      * ```ts
      * await vault.create('foo.md', 'bar');
@@ -223,7 +224,7 @@ declare module 'obsidian' {
      * Create a new binary file inside the vault.
      *
      * @param path - {@link obsidian#Vault} absolute path for the new file, with extension.
-     * @param data - Content for the new file.
+     * @param data - The binary content.
      * @param options - Write options.
      * @returns The promise that resolves to the new file.
      * @throws Error if file already exists.
@@ -296,7 +297,7 @@ declare module 'obsidian' {
      * a file, use `instanceof TFile`. To check if it is a folder, use `instanceof TFolder`.
      *
      * @param path - vault absolute path to the folder or file, with extension, case sensitive.
-     * @returns the abstract file, if it's found.
+     * @returns The file or folder, or `null` if it's not found.
      * @example
      * ```ts
      * console.log(vault.getAbstractFileByPath('existent-file.md')); // TFile
@@ -551,6 +552,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.7
      */
     on(name: 'create', callback: (file: TAbstractFile) => unknown, ctx?: unknown): EventRef;
 
@@ -568,6 +570,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.7
      */
     on(name: 'delete', callback: (file: TAbstractFile) => unknown, ctx?: unknown): EventRef;
 
@@ -585,6 +588,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.7
      */
     on(name: 'modify', callback: (file: TAbstractFile) => unknown, ctx?: unknown): EventRef;
 
@@ -613,6 +617,7 @@ declare module 'obsidian' {
      * });
      * ```
      * @official
+     * @since 0.9.7
      */
     on(name: 'rename', callback: (file: TAbstractFile, oldPath: string) => unknown, ctx?: unknown): EventRef;
 
@@ -729,7 +734,7 @@ declare module 'obsidian' {
      * {@link FileManager.renameFile} moves it the same way and then updates the links,
      * asking the user first when the "Automatically update internal links" setting is off.
      *
-     * @param file - The file to rename/move.
+     * @param file - The file or folder.
      * @param newPath - {@link obsidian#Vault} absolute path to move file to.
      * @returns The promise that resolves when the file is renamed.
      * @official
@@ -853,10 +858,10 @@ declare module 'obsidian' {
 
   namespace Vault {
     /**
-     * Recursively iterate over all files and folders in the vault.
+     * Recursively iterate over a folder and all files and folders inside it.
      *
-     * @param root - The root folder to iterate over.
-     * @param cb - A callback function that will be called for each file and folder.
+     * @param root - The folder to start from.
+     * @param cb - Called for each file and folder, including `root`.
      *
      * @example
      * ```ts

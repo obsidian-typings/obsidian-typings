@@ -106,10 +106,10 @@ declare module 'obsidian' {
      *
      * To get the constructor instance, use {@link getHoverPopoverConstructor} from `obsidian-typings/implementations`.
      *
-     * @param parent - The parent of the hover popover.
-     * @param targetEl - The target element of the hover popover.
-     * @param waitTime - The wait time of the hover popover.
-     * @param staticPos - The static position of the hover popover.
+     * @param parent - The parent that owns the hover popover.
+     * @param targetEl - The element that the hover popover is shown for.
+     * @param waitTime - How long to wait before showing the hover popover, in milliseconds.
+     * @param staticPos - A fixed position to show the hover popover at, instead of next to the target element.
      * @official
      * @deprecated - Added only for typing purposes.
      */

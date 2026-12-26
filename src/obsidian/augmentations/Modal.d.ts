@@ -30,7 +30,7 @@ declare module 'obsidian' {
     bgOpacity: string;
 
     /**
-     * The container HTML element for the modal.
+     * The outermost element of the modal. Contains the modal (`.modal`) and the modal background element (`.modal-bg`).
      *
      * @official
      */
@@ -79,14 +79,14 @@ declare module 'obsidian' {
     isOpen: boolean;
 
     /**
-     * The HTML element that represents the modal.
+     * The outermost element of the popup itself.
      *
      * @official
      */
     modalEl: HTMLElement;
 
     /**
-     * The scope for the keymaps.
+     * The keymap scope that is active while the modal is open.
      *
      * @official
      */
@@ -107,7 +107,7 @@ declare module 'obsidian' {
     shouldAnimateOpen: boolean;
 
     /**
-     * Whether the modal should restore the selection when it is opened or closed.
+     * Whether to save the text selection when the modal is opened, and restore it when the modal is closed.
      *
      * @official
      * @since 0.9.16
@@ -272,7 +272,7 @@ declare module 'obsidian' {
     onWindowClose(): void;
 
     /**
-     * Show the modal on the the active window. On phones, the modal will animate on screen.
+     * Show the modal on the active window. On phones, the modal will animate on screen.
      *
      * @official
      */

@@ -34,7 +34,7 @@ declare module 'obsidian' {
     popover: Popover;
 
     /**
-     * The scope for the keymaps.
+     * The keymap scope that is active while the popover is open.
      *
      * @official
      */
@@ -95,7 +95,7 @@ declare module 'obsidian' {
      * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<PopoverSuggest\>}.
      *
      * @param app - The Obsidian app instance.
-     * @param scope - The scope for the keymaps.
+     * @param scope - The parent keymap scope. Defaults to the app scope.
      * @returns The popover suggest instance.
      * @official
      * @deprecated - Added only for typing purposes.

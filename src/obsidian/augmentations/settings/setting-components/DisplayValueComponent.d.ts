@@ -36,6 +36,7 @@ declare module 'obsidian' {
      * Show a status indicator on the row. Use `'warning'` when the value needs
      * the user's attention; the explanation itself belongs on the page this
      * row leads to, while this only signals that there is something to look at.
+     * Pass `null` to clear it.
      *
      * @param status - The status to show, or `null` to clear it.
      * @returns The display value component.
@@ -45,7 +46,7 @@ declare module 'obsidian' {
     setStatus(status: 'warning' | null): this;
 
     /**
-     * Set the value label text.
+     * Set the value label text. Pass an empty string or `null` to clear it.
      *
      * @param value - The value label text, or an empty string or `null` to clear it.
      * @returns The display value component.

@@ -5,8 +5,9 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A modal with a configurable button row used to confirm a destructive or
-   * otherwise irreversible action.
+   * A modal that asks the user to confirm an action. Use {@link ConfirmationModal.addButton}
+   * to add each option to the button row, and {@link ConfirmationModal.addCancelButton} for
+   * the dismissal button. Buttons auto-close the modal on click unless the handler returns truthy.
    *
    * @since 1.13.0
    */

@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * The direction of the leaf split.
+   * The direction to split a leaf in.
    *
    * @deprecated - Added only for typing purposes. Use {@link SplitDirection} instead.
    */

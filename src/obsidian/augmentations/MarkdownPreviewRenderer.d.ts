@@ -695,7 +695,7 @@ declare module 'obsidian' {
      * Create a code block post processor.
      *
      * @param language - The language of the code block.
-     * @param handler - The handler of the code block.
+     * @param handler - Renders the code block, given its source, the element to render into, and the context.
      * @returns The code block post processor.
      *
      * @official
@@ -740,7 +740,7 @@ declare module 'obsidian' {
      * Register a post processor.
      *
      * @param postProcessor - The post processor to register.
-     * @param sortOrder - The sort order of the post processor.
+     * @param sortOrder - The sort order. Determines when this post processor runs with respect to other post processors registered by the core and plugins.
      *
      * @official
      * @deprecated - Added only for typing purposes. Use {@link registerPostProcessor} instead.

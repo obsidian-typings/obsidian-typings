@@ -4,7 +4,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * The markdown preview view.
+   * The reading mode of a {@link MarkdownView}.
    */
   interface MarkdownPreviewView extends MarkdownRenderer, MarkdownSubView, MarkdownPreviewEvents {
     /**

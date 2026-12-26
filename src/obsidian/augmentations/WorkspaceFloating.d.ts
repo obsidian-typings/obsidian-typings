@@ -4,13 +4,14 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace floating.
+   * The workspace item that contains all popout windows.
    *
    * @since 0.15.2
    */
   interface WorkspaceFloating extends WorkspaceParent {
     /**
-     * The parent of the floating.
+     * The parent of this item.
+     * This is always `null`, because it is a top-level item.
      *
      * @official
      * @since 0.15.2

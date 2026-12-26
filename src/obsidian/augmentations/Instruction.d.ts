@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * An instruction for the modal.
+   * An instruction shown in a suggestion modal.
    *
    * @example
    * ```ts

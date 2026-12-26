@@ -4,7 +4,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Sort search results.
+   * Sort search results by score, with the best match first. The array is sorted in place.
    *
    * @param results - The search results to sort.
    *

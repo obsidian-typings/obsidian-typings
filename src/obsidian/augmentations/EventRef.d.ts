@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Event reference
+   * A reference to an event listener, returned by {@link Events.on}.
    */
   interface EventRef {
     /**

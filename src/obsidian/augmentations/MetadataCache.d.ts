@@ -16,7 +16,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * A cached metadata for a note.
+   * Provides access to the cached metadata of the files in the vault.
    *
    * Linktext is any internal link that is composed of a path and a subpath, such as 'My note#Heading'
    * Linkpath (or path) is the path part of a linktext
@@ -265,7 +265,7 @@ declare module 'obsidian' {
      * If not unique, use full path.
      *
      * @param file - The file to generate a linktext for.
-     * @param sourcePath - The source path to generate a linktext for.
+     * @param sourcePath - The path of the file where the link will be inserted, used to generate relative paths.
      * @param omitMdExtension - Whether to omit the `.md` extension from the linktext.
      * @returns The linktext for the file.
      * @example
@@ -344,11 +344,11 @@ declare module 'obsidian' {
      * Get the best match for a linkpath.
      *
      * @param linkpath - The linkpath to get the best match for.
-     * @param sourcePath - The source path to get the best match for.
+     * @param sourcePath - The path of the file containing the link, used to resolve relative links.
      * @returns The best match for the linkpath or `null` if the linkpath is not found.
      * @example
      * ```ts
-     * console.log(app.metadataCache.getFirstLinkpathDest('foo/bar', 'baz/qux.md'); // TFile with path: 'baz/foo/bar.md' or 'some/other/path/foo/bar.md'
+     * console.log(metadataCache.getFirstLinkpathDest('foo/bar', 'baz/qux.md')); // `TFile` with path: 'baz/foo/bar.md' or 'some/other/path/foo/bar.md'
      * ```
      * @official
      * @since 0.12.5
@@ -486,6 +486,9 @@ declare module 'obsidian' {
     /**
      * Called when a file has been indexed, and its (updated) cache is now available.
      *
+     * Note: This is not called when a file is renamed for performance reasons.
+     * You must hook the {@link Vault.on | Vault.on(name: 'rename')} event for those.
+     *
      * @param name - Should be `'changed'`.
      * @param callback - The callback function.
      * @param ctx - The context passed as `this` to the `callback` function.
@@ -565,7 +568,7 @@ declare module 'obsidian' {
     on(name: 'resolve', callback: (file: TFile) => unknown, ctx?: unknown): EventRef;
 
     /**
-     * Called when all files has been resolved. This will be fired each time files get modified after the initial load.
+     * Called when all files have been resolved. This will be fired each time files get modified after the initial load.
      *
      * @param name - Should be `'resolved'`.
      * @param callback - The callback function.

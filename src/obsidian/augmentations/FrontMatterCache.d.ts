@@ -7,7 +7,7 @@ declare module 'obsidian' {
    *
    * ```markdown
    * ---
-   * key1: "value1",
+   * key1: "value1"
    * key2: 42
    * ---
    * ```

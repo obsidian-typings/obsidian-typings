@@ -6,17 +6,17 @@ declare global {
    */
   interface ObjectConstructor {
     /**
-     * Check if all properties in an object satisfy a condition.
+     * Iterates over the own properties of an object, stopping early if the callback returns `false`.
      *
      * @typeParam T - The type of the properties in the object.
      * @param $object - The object to check.
-     * @param callback - The condition to check.
+     * @param callback - Called for each property. Return `false` to stop iterating.
      * @param context - The context passed as `this` to the `callback`.
-     * @returns `true` if all properties satisfy the condition, `false` otherwise.
+     * @returns `false` if the callback returned `false`, `true` otherwise.
      * @example
      * ```ts
-     * console.log(Object.each({ a: 1, b: 2 }, function(value) { return value > this.min }, { min: 0 })); // true
-     * console.log(Object.each({ a: 1, b: 2 }, function(value) { return value > this.min }, { min: 1 }); // false
+     * console.log(Object.each({ a: 1, b: 2 }, function(this: { min: number }, value) { return value > this.min }, { min: 0 })); // true
+     * console.log(Object.each({ a: 1, b: 2 }, function(this: { min: number }, value) { return value > this.min }, { min: 1 })); // false
      * ```
      * @official
      */

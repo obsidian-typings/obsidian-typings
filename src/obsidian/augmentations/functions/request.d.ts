@@ -4,7 +4,7 @@ declare module 'obsidian' {
   /**
    * Similar to {@link fetch}, request a URL using HTTP/HTTPS, without any CORS restrictions.
    *
-   * @param request - The request parameters.
+   * @param request - The request parameters, or the URL to request.
    * @returns The promise that resolves to the text value of the response.
    *
    * @example

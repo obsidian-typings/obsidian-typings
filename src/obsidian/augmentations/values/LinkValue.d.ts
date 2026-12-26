@@ -92,9 +92,9 @@ declare module 'obsidian' {
      * Create a new {@link obsidian#LinkValue} from wikilink syntax.
      *
      * @param app - The app instance.
-     * @param input - The wikilink syntax.
-     * @param sourcePath - The source path.
-     * @returns The new {@link obsidian#LinkValue}.
+     * @param input - The wikilink, including the brackets.
+     * @param sourcePath - The path of the file containing the link, used to resolve relative links.
+     * @returns The link, or `null` if `input` does not start with `[[` and end with `]]`.
      *
      * @example
      * ```typescript

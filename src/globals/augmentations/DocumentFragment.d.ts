@@ -6,7 +6,8 @@ declare global {
    */
   interface DocumentFragment extends Node, NonElementParentNode, ParentNode {
     /**
-     * Finds the first descendant element that matches the selector.
+     * Finds the first descendant element that matches the selector, or `null` if none match.
+     * See bug {@link https://forum.obsidian.md/t/bug-find-findall-findallself/98108}.
      *
      * @param selector - The selector to find the element with.
      * @returns The first descendant element that matches the selector, or `null` if no match is found.

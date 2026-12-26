@@ -76,11 +76,11 @@ declare module 'obsidian' {
 
     /**
      * Register a command globally.
-     * Registered commands will be available from the {@link https://help.obsidian.md/Plugins/Command+palette Command palette}.
+     * Registered commands will be available from the {@link https://obsidian.md/help/plugins/command-palette Command palette}.
      * The command id and name will be automatically prefixed with this plugin's id and name.
      *
      * @param command - The command to register.
-     * @returns The command object.
+     * @returns The command, with its ID and name prefixed.
      * @example
      * ```ts
      * plugin.addCommand({
@@ -170,7 +170,7 @@ declare module 'obsidian' {
      * Data is stored in `data.json` in the plugin folder.
      *
      * @see {@link https://docs.obsidian.md/Plugins/User+interface/Settings}.
-     * @returns The promise that resolves to the settings data.
+     * @returns A promise that resolves to the settings data, or `null` if no data has been saved yet.
      * @official
      * @since 0.9.7
      */
@@ -199,8 +199,8 @@ declare module 'obsidian' {
     onload(): Promise<void> | void;
 
     /**
-     * Perform any initial setup code. The user has explicitly interacted with the plugin
-     * so its safe to engage with the user. If your plugin registers a custom view,
+     * Perform any initial setup code. The user has explicitly interacted with the plugin,
+     * so it's safe to engage with the user. If your plugin registers a custom view,
      * you can open it here.
      *
      * @official
@@ -251,7 +251,7 @@ declare module 'obsidian' {
      * @example
      * ```ts
      * const myViewPlugin = ViewPlugin.fromClass(MyViewPlugin);
-     * const myStateField = StateField.define<DecorationSet>(myStateField);
+     * const myStateField = StateField.define<DecorationSet>(myStateFieldConfig);
      * plugin.registerEditorExtension([myViewPlugin, myStateField]);
      * ```
      * @official
@@ -275,8 +275,8 @@ declare module 'obsidian' {
     /**
      * Register a set of extensions for a view type.
      *
-     * @param extensions - The extensions to register.
-     * @param viewType - The type of the view to register.
+     * @param extensions - The file extensions to register, without the leading dot.
+     * @param viewType - The view type to open these files in.
      * @example
      * ```ts
      * plugin.registerExtensions(['foo', 'bar'], 'baz');
@@ -298,8 +298,8 @@ declare module 'obsidian' {
     /**
      * Registers a view with the 'Page preview' core plugin as an emitter of the 'hover-link' event.
      *
-     * @param id - The id of the view to register.
-     * @param info - The info of the view to register.
+     * @param id - The ID of the hover link source, usually the plugin ID.
+     * @param info - How the source is shown in the 'Page preview' plugin settings.
      * @example
      * ```ts
      * plugin.registerHoverLinkSource('foo', {
@@ -329,7 +329,7 @@ declare module 'obsidian' {
      *
      * @see {@link https://docs.obsidian.md/Plugins/Editor/Markdown+post+processing#Post-process+Markdown+code+blocks}.
      * @param language - The language of the code block to register.
-     * @param handler - The handler to register.
+     * @param handler - Renders the code block, given its source, the element to render into, and the context.
      * @param sortOrder - The sort order of the post processor.
      * @returns The code block processor.
      * @example
@@ -400,7 +400,7 @@ declare module 'obsidian' {
      * Register a custom view.
      *
      * @param type - The type of the view to register.
-     * @param viewCreator - The view creator to register.
+     * @param viewCreator - A function that creates the view for a given leaf.
      * @example
      * ```ts
      * plugin.registerView('my-view', (leaf) => {
@@ -416,7 +416,7 @@ declare module 'obsidian' {
      * Manually remove a command from the list of global commands.
      * This should not be needed unless your plugin registers commands dynamically.
      *
-     * @param commandId - The id of the command to remove.
+     * @param commandId - The ID you passed to {@link Plugin.addCommand}, without the plugin ID prefix.
      * @example
      * ```ts
      * plugin.removeCommand('foo');

@@ -11,7 +11,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * This is the editor for Obsidian Mobile as well as the upcoming WYSIWYG editor.
+   * This is the editor for Obsidian Mobile as well as the WYSIWYG editor.
    */
   interface MarkdownEditView extends MarkdownSubView, HoverParent, MarkdownFileInfo, MarkdownScrollableEditView {
     /**
@@ -100,7 +100,7 @@ declare module 'obsidian' {
     destroy(): void;
 
     /**
-     * Get the file associated with the edit view.
+     * The file being edited.
      *
      * @example
      * ```ts
@@ -154,7 +154,7 @@ declare module 'obsidian' {
     getScroll(): number;
 
     /**
-     * Get the selection of the edit view.
+     * Get the selected text.
      *
      * @returns The selected text.
      * @official

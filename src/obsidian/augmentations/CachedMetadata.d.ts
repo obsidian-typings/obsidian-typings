@@ -6,8 +6,7 @@ declare module 'obsidian' {
    */
   interface CachedMetadata {
     /**
-     * The cache of the blocks in the note.
-     *
+     * The blocks with IDs in the note, keyed by ID.
      * ```markdown
      * foo ^bar
      * ```
@@ -71,7 +70,7 @@ declare module 'obsidian' {
      *
      * ```markdown
      * ---
-     * key1: "value1",
+     * key1: "value1"
      * key2: 42
      * ---
      * ```

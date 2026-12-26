@@ -10,7 +10,7 @@ declare module 'obsidian' {
    */
   interface ButtonComponent extends BaseComponent {
     /**
-     * The HTML element representation of the button.
+     * The `<button>` element.
      *
      * @official
      * @since 0.9.7
@@ -37,7 +37,7 @@ declare module 'obsidian' {
      *
      * To get the constructor instance, use {@link getButtonComponentConstructor} from `obsidian-typings/implementations`.
      *
-     * @param containerEl - The container element.
+     * @param containerEl - The element to add the button to.
      * @returns The button component instance.
      * @official
      * @deprecated - Added only for typing purposes.
@@ -82,7 +82,7 @@ declare module 'obsidian' {
     /**
      * Sets the text for the button component.
      *
-     * @param name - The name to set.
+     * @param name - The text.
      * @returns The button component.
      * @example
      * ```ts
@@ -94,7 +94,7 @@ declare module 'obsidian' {
     setButtonText(name: string): this;
 
     /**
-     * Sets the class for the button component.
+     * Adds a CSS class to the button.
      *
      * @param cls - The class to set.
      * @returns The button component.
@@ -121,7 +121,7 @@ declare module 'obsidian' {
     setCta(): this;
 
     /**
-     * Style the button as destructive (e.g. for actions that delete data or are
+     * Style the button as destructive (for example, for actions that delete data or are
      * otherwise hard to undo). Compose with {@link setCta} for a destructive
      * primary action.
      *
@@ -148,7 +148,7 @@ declare module 'obsidian' {
     /**
      * Sets the icon for the button component.
      *
-     * @param icon - The icon to set.
+     * @param icon - The icon ID.
      * @returns The button component.
      * @example
      * ```ts

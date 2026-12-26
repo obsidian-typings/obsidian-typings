@@ -4,7 +4,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * Workspace ribbon.
+   * The ribbon, which shows action icons along the side of the workspace.
    */
   interface WorkspaceRibbon {
     /**

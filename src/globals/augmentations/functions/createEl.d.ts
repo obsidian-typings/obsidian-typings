@@ -6,8 +6,8 @@ declare global {
    *
    * @typeParam K - The type of the element to create.
    * @param tag - The tag name of the element to create.
-   * @param o - The options object.
-   * @param callback - A callback function to be called when the element is created.
+   * @param o - The options, or a CSS class to add.
+   * @param callback - Called with the new element before it is appended to the parent.
    * @returns The created element.
    * @example
    * ```ts

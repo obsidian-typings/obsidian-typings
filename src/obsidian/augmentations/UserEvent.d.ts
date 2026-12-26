@@ -2,7 +2,7 @@ export {};
 
 declare module 'obsidian' {
   /**
-   * The user event.
+   * An event triggered by the user, such as a mouse or keyboard event.
    *
    * @deprecated - Added only for typing purposes. Use {@link UserEvent} instead.
    */

@@ -27,7 +27,7 @@ declare module 'obsidian' {
     size: number;
 
     /**
-     * The type of the stat.
+     * Whether this is a file or a folder.
      *
      * @official
      */
