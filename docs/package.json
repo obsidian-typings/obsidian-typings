@@ -21,7 +21,8 @@
       "minimatch": "^11.0.8"
     },
     "typescript": "$typescript",
-    "yaml": "$yaml"
+    "yaml": "$yaml",
+    "css-select": "^7.0.0"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
