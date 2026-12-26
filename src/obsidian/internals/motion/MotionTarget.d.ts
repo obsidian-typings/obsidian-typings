@@ -8,6 +8,9 @@ export interface MotionTarget {
   /** The element. */
   el: HTMLElement;
 
+  /** The values between the ends of an animation that need a keyframe of their own, because the styles do not change evenly over them. */
+  stops?: number[];
+
   /**
    * Get the styles at rest. Defaults to those of {@link MotionTarget.style}.
    *
