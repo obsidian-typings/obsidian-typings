@@ -15,6 +15,8 @@ import type { LeafEntry } from '../internals/LeafEntry.d.ts';
 import type { LinkTarget } from '../internals/LinkTarget.d.ts';
 import type { LiteralStringUnion } from '../internals/LiteralStringUnion.d.ts';
 import type { MarkdownScrollableEditView } from '../internals/MarkdownScrollableEditView.d.ts';
+import type { MobileLeftDrawer } from '../internals/mobile-drawer/MobileLeftDrawer.d.ts';
+import type { MobileRightDrawer } from '../internals/mobile-drawer/MobileRightDrawer.d.ts';
 import type { ObsidianTouchEvent } from '../internals/ObsidianTouchEvent.d.ts';
 import type { PageSnapshots } from '../internals/page-snapshots/PageSnapshots.d.ts';
 import type { RecentFileTracker } from '../internals/RecentFileTracker.d.ts';
@@ -188,6 +190,7 @@ declare module 'obsidian' {
      * The left sidedock.
      * This is `null` until the layout is loaded, for example in {@link Plugin.onload} when the app starts.
      * To wait for the layout, use {@link Workspace.onLayoutReady}.
+     * On mobile, it is a {@link MobileLeftDrawer}.
      *
      * @official
      * @since 0.9.7
@@ -263,6 +266,7 @@ declare module 'obsidian' {
      * The right sidedock.
      * This is `null` until the layout is loaded, for example in {@link Plugin.onload} when the app starts.
      * To wait for the layout, use {@link Workspace.onLayoutReady}.
+     * On mobile, it is a {@link MobileRightDrawer}.
      *
      * @official
      * @since 0.9.7

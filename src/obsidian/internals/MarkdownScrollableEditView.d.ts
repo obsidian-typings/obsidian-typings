@@ -28,6 +28,11 @@ export interface MarkdownScrollableEditView extends MarkdownBaseView {
   isScrolling: boolean;
 
   /**
+   * Whether frontmatter at the start of the text is handled as properties, so that it can be folded.
+   */
+  parseFrontmatter: boolean;
+
+  /**
    * {@link obsidian#Scope} for the search component, if exists.
    */
   scope: Scope | undefined;
