@@ -1357,7 +1357,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    on(name: 'swipe', callback: (touchEvents: ObsidianTouchEvent[]) => void, ctx?: unknown): EventRef;
+    on(name: 'swipe', callback: (touchEvent: ObsidianTouchEvent) => void, ctx?: unknown): EventRef;
 
     /**
      * Called whenever user opens tab group menu (contains e.g. stacked tabs button)
