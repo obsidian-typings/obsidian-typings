@@ -289,10 +289,10 @@ declare module 'obsidian' {
      * Get a clickable link - if it exists - at specified position.
      *
      * @param pos - The position to check.
-     * @returns The clickable token or `null`.
+     * @returns The clickable token, `null` when the position holds none, or `undefined` when the line is empty.
      * @unofficial
      */
-    getClickableTokenAt(pos: EditorPosition): ClickableToken | null;
+    getClickableTokenAt(pos: EditorPosition): ClickableToken | null | undefined;
 
     /**
      * Get the language of the code block at the cursor.
