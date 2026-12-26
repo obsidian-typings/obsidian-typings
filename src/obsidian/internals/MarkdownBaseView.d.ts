@@ -11,6 +11,7 @@ import type {
   Component,
   Editor,
   MarkdownFileInfo,
+  PaneType,
   Point,
   TFile
 } from 'obsidian';
@@ -23,7 +24,6 @@ import type { MarkdownScrollableEditView } from './MarkdownScrollableEditView.d.
 import type { TableCell } from './TableCell.d.ts';
 import type { TableCellEditor } from './TableCellEditor.d.ts';
 import type { TableEditor } from './TableEditor.d.ts';
-import type { Token } from './Token.d.ts';
 
 /**
  * Base interface for markdown editor views, providing CodeMirror integration and editing capabilities.
@@ -370,10 +370,12 @@ export interface MarkdownBaseView extends Component {
   /**
    * Execute functionality of token (open external link, open internal link in leaf, ...).
    *
+   * A `blockid` or `footref` token does nothing.
+   *
    * @param token - The clickable token.
-   * @param newLeaf - Whether to open in a new leaf.
+   * @param newLeaf - Whether to open a link in a new leaf, or the kind of leaf to open it in.
    */
-  triggerClickableToken(token: Token, newLeaf: boolean): void;
+  triggerClickableToken(token: ClickableToken, newLeaf: boolean | PaneType): void;
 
   /**
    * Insert text that starts with a list marker into a list item that is still empty, without doubling the marker.

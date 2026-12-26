@@ -1,5 +1,6 @@
 import type { ViewType } from '../../implementations/constants/ViewType.d.ts';
 import type { getMarkdownViewConstructor } from '../../implementations/constructors/augmentations/views/getMarkdownViewConstructor.d.ts';
+import type { ClickableToken } from '../../internals/ClickableToken.d.ts';
 import type { InlineTitleHistory } from '../../internals/InlineTitleHistory.d.ts';
 import type { BacklinkComponent } from '../../internals/internal-plugins/backlink/BacklinkComponent.d.ts';
 import type { LiteralStringUnion } from '../../internals/LiteralStringUnion.d.ts';
@@ -10,7 +11,6 @@ import type { MarkdownViewSourceMode } from '../../internals/MarkdownViewSourceM
 import type { MarkdownViewState } from '../../internals/MarkdownViewState.d.ts';
 import type { MetadataEditor } from '../../internals/MetadataEditor.d.ts';
 import type { PropertiesDisplay } from '../../internals/PropertiesDisplay.d.ts';
-import type { Token } from '../../internals/Token.d.ts';
 
 export {};
 
@@ -584,11 +584,13 @@ declare module 'obsidian' {
     /**
      * Execute functionality of token (open external link, open internal link in leaf, ...).
      *
+     * An `external-ref-link`, `blockid` or `footref` token does nothing here.
+     *
      * @param token - The token to trigger.
-     * @param newLeaf - Whether to open in a new leaf.
+     * @param newLeaf - Whether to open an internal link in a new leaf, or the kind of leaf to open it in.
      * @unofficial
      */
-    triggerClickableToken(token: Token, newLeaf: boolean): void;
+    triggerClickableToken(token: ClickableToken, newLeaf: boolean | PaneType): void;
 
     /**
      * Undo action of source mode editor.
