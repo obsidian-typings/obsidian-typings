@@ -23,9 +23,9 @@ export interface ObsidianTouchEvent {
   points: number;
 
   /**
-   * Callbacks for managing the touch gesture lifecycle.
+   * The innermost element under the touch that scrolls vertically, or `null`.
    */
-  registerCallback: ObsidianTouchEventRegisterCallback;
+  scrollEl: HTMLElement | null;
 
   /**
    * Starting X coordinate of the touch.
@@ -56,4 +56,11 @@ export interface ObsidianTouchEvent {
    * Current Y coordinate of the touch.
    */
   y: number;
+
+  /**
+   * Follow the rest of the gesture. A gesture that nobody follows is left to the browser.
+   *
+   * @param callbacks - The callbacks for managing the gesture lifecycle.
+   */
+  registerCallback(callbacks: ObsidianTouchEventRegisterCallback): void;
 }

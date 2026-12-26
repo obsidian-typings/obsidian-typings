@@ -7,7 +7,12 @@ import type {
   WorkspaceLeaf
 } from 'obsidian';
 
+import type { ControlButton } from './controls/ControlButton.d.ts';
+import type { ControlButtonGroup } from './controls/ControlButtonGroup.d.ts';
 import type { RibbonItem } from './internal-plugins/RibbonItem.d.ts';
+import type { MobileTabSwipe } from './mobile-navbar/MobileTabSwipe.d.ts';
+import type { MobileVerticalBarMenuItem } from './mobile-navbar/MobileVerticalBarMenuItem.d.ts';
+import type { NativeMessageHandler } from './native-chrome/NativeMessageHandler.d.ts';
 
 /**
  * Navigation bar component for the mobile interface.
@@ -21,10 +26,19 @@ export interface MobileNavbar {
    */
   app: App;
 
+  /** The button that goes back in the history. */
+  backButton: ControlButton;
+
+  /** The buttons of the navigation bar. */
+  buttons: ControlButtonGroup;
+
   /**
    * The navigation bar's own element (`.mobile-navbar`), holding the action buttons.
    */
   containerEl: HTMLDivElement;
+
+  /** The button that goes forward in the history. */
+  forwardButton: ControlButton;
 
   /**
    * Whether the navigation bar is hidden because the soft keyboard is open in landscape.
@@ -66,10 +80,16 @@ export interface MobileNavbar {
    */
   tabButtonEl: HTMLDivElement;
 
+  /** Switches between tabs with a swipe over the navigation bar. */
+  tabSwipe: MobileTabSwipe;
+
   /**
    * Debounced function to send the current state to the native vertical bar.
    */
   updateVerticalBar: Debouncer<[], Promise<void>>;
+
+  /** Posts to the native vertical bar, or `null` when the app has none. */
+  verticalBar: NativeMessageHandler | null;
 
   /**
    * Menu items registered with the native vertical bar, keyed by menu id.
@@ -85,6 +105,9 @@ export interface MobileNavbar {
    * Event references registered on the watched leaf.
    */
   watchedRefs: EventRef[];
+
+  /** Connect to the native vertical bar. */
+  connectVerticalBar(): void;
 
   /**
    * Create the menu of the new tab button.
@@ -162,6 +185,15 @@ export interface MobileNavbar {
    * Open the quick switcher.
    */
   openQuickSwitcher(): void;
+
+  /**
+   * Remember the items of a menu, so that {@link MobileNavbar.runAction} can run them.
+   *
+   * @param id - The id of the menu.
+   * @param menu - The menu.
+   * @returns A promise that resolves to the items as the native vertical bar takes them.
+   */
+  registerNativeMenu(id: string, menu: Menu): Promise<MobileVerticalBarMenuItem[]>;
 
   /**
    * Restore the hidden navigation.
