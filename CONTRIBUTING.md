@@ -21,6 +21,10 @@ If you are unsure about anything, don't hesitate to open an issue.
 
 Development needs [Node.js](https://nodejs.org/) 24.12 or newer, because the scripts are TypeScript files that Node runs directly. With an older version, `npm install` stops with an error. This applies only to working on this repository: installing the published typings has no such requirement.
 
+### Settings in `.env`
+
+To change a setting of the scripts, copy `.env.example` to `.env` and fill in what you need. Every key in it is optional, and `git` ignores `.env`.
+
 ### Conventional Commits
 
 The project is using [Conventional Commits](https://www.conventionalcommits.org/). All commit messages are validated to follow the conventions.
