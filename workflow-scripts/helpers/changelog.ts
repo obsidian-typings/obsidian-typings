@@ -318,6 +318,20 @@ export function composeChangelogSection(params: ComposeChangelogSectionParams): 
 }
 
 /**
+ * Composes the body of a GitHub release: the changelog section, then the `**Full Changelog**` line every GitHub
+ * release of this project ends with, which compares the release with the one its section starts from.
+ *
+ * @param section - The section, as {@link composeChangelogSection} produced it.
+ * @param baseTagName - The tag the section's range starts at, or `null` when it has none.
+ * @param tagName - The tag being released.
+ * @returns The body.
+ */
+export function composeReleaseNotes(section: string, baseTagName: null | string, tagName: string): string {
+  const path = baseTagName === null ? `commits/${tagName}` : `compare/${baseTagName}...${tagName}`;
+  return `${section.trimEnd()}\n\n**Full Changelog**: ${REPOSITORY_URL}/${path}`;
+}
+
+/**
  * The initial `CHANGELOG.md` a freshly cut release branch starts from.
  *
  * A new branch mints a package name npm has never seen and resets its version, so it inherits none of the
@@ -482,11 +496,11 @@ export async function writeChangelog(content: string): Promise<void> {
 /**
  * Writes the release notes the GitHub release reads through `body_path`.
  *
- * @param section - The section, as {@link composeChangelogSection} produced it.
+ * @param releaseNotes - The notes, as {@link composeReleaseNotes} produced them.
  * @returns A {@link Promise} that resolves when the file has been written.
  */
-export async function writeReleaseNotes(section: string): Promise<void> {
-  await writeFile(resolveFromRoot(RELEASE_NOTES_FILE_NAME), `${section}\n`, 'utf-8');
+export async function writeReleaseNotes(releaseNotes: string): Promise<void> {
+  await writeFile(resolveFromRoot(RELEASE_NOTES_FILE_NAME), `${releaseNotes}\n`, 'utf-8');
 }
 
 /**

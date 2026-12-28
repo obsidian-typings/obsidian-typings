@@ -19,6 +19,7 @@ import { parseBranchSpec } from './helpers/branch-spec.ts';
 import {
   CHANGELOG_FILE_NAME,
   composeChangelogSection,
+  composeReleaseNotes,
   getBreakingChanges,
   getChangelogEntries,
   prependChangelogSection,
@@ -616,7 +617,7 @@ async function updateChangelog(branchName: string, branchSpec: BranchSpec, curre
 
   assertContributorsCredited(section, creditsByCommit);
 
-  await writeReleaseNotes(section);
+  await writeReleaseNotes(composeReleaseNotes(section, commitRange.baseTagName, buildScopedTagName(branchSpec, nextVersion)));
   await writeChangelog(prependChangelogSection(await readChangelog(), section));
   return breakingChanges.map((entry) => entry.subject);
 }
