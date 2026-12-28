@@ -13,7 +13,11 @@ async function main(): Promise<void> {
 
 async function spellcheck(paths: string[] = []): Promise<void> {
   if (paths.length === 0) {
-    paths = ['.'];
+    /*
+     * `cspell` does not enter a folder whose name starts with a dot unless it is named, and the topic files that
+     * `AGENTS.md` points to stand in one.
+     */
+    paths = ['.', '.agents'];
   }
 
   const rootFolder = getRootFolder();

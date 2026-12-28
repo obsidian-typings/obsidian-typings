@@ -56,7 +56,7 @@ jobs:
         env:
           # No NODE_AUTH_TOKEN: publishing authenticates through trusted publishing (OIDC), so there is no
           # long-lived npm credential in this repo at all. Every package published from here must have a
-          # trusted publisher configured on npmjs.com pointing at this workflow file -- see AGENTS.md.
+          # trusted publisher configured on npmjs.com pointing at this workflow file -- see .agents/docs/publishing.md.
           IS_BETA: ${{ inputs.isBeta }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Create Release

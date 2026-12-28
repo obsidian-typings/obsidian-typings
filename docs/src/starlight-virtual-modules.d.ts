@@ -8,7 +8,7 @@
  * `Sidebar.astro` and `SiteTitle.astro` import exactly these five specifiers too.
  *
  * Every shape below is REFERENCED from a public entry point rather than copied, which is what keeps this
- * from being the hand-copy `AGENTS.md` argues against: `StarlightConfig` comes from
+ * from being the hand-copy `.agents/docs/docs-site.md` argues against: `StarlightConfig` comes from
  * `@astrojs/starlight/types`, the component type from the `./components/*` subpath, and the rest from
  * `astro`'s own `AstroConfig` / `ImageMetadata`. A rename or removal in any of them fails `npm run
  * typecheck` here rather than going stale in silence. What a type reference CANNOT see is a virtual module
