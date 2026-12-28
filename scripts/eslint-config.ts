@@ -159,7 +159,7 @@ export const config: Linter.Config[] = defineEslintConfigs({
       {
         /*
          * Declarations of the `virtual:starlight/*` modules the Starlight component overrides import, which Starlight
-         * 0.42 stopped shipping (see `AGENTS.md`). The file mirrors a module surface it does not own: those modules
+         * 0.42 stopped shipping (see `.agents/docs/docs-site.md`). The file mirrors a module surface it does not own: those modules
          * export defaults, so `import-x/no-default-export` has nothing to offer -- an ambient declaration cannot
          * rename an export that already exists, and declaring a named one would describe a module that is not there.
          */

@@ -16,8 +16,8 @@
  * Every branch here lands a task as a real commit plus an empty `--no-ff` merge carrying a subject of its
  * own, so a generator walking the plain log emits most landings **twice**. Measured on the live branches the
  * day this was written: `obsidian-catalyst-1.14.2-v1.3.0..release/obsidian-catalyst/1.14.2` is 5 commits
- * under `--first-parent` and 10 without it, each subject appearing exactly twice. `AGENTS.md`'s
- * *"Reading a branch's history"* section carries the whole measurement and the decision behind it -- the
+ * under `--first-parent` and 10 without it, each subject appearing exactly twice.
+ * `.agents/docs/branch-history.md` carries the whole measurement and the decision behind it -- the
  * merges stay, because on a multi-commit landing the merge subject is the only statement of what the task
  * did, and `--no-merges` is the wrong traversal for that same reason read backwards.
  *
