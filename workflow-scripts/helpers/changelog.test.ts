@@ -28,6 +28,7 @@ import type {
 
 import {
   composeChangelogSection,
+  composeReleaseNotes,
   createInitialChangelog,
   prependChangelogSection,
   toBreakingChanges,
@@ -346,5 +347,15 @@ describe('prependChangelogSection', () => {
     const existing = '# CHANGELOG\n\n## 4.110.0 (obsidian-public-1.12.4)\n\n-   docs: add more tsdocs\n';
     expect(prependChangelogSection(existing, '## 1.11.0\n\n- fix: a correction'))
       .toContain('-   docs: add more tsdocs');
+  });
+});
+
+describe('composeReleaseNotes', () => {
+  it('ends the release body with a link comparing the release with the one before it', () => {
+    expect(composeReleaseNotes('## Section\n', PREVIOUS_TAG, TAG)).toBe(`## Section\n\n**Full Changelog**: ${REPO}/compare/${PREVIOUS_TAG}...${TAG}`);
+  });
+
+  it('links the commits of a release with nothing to compare with', () => {
+    expect(composeReleaseNotes('## Section', null, TAG)).toBe(`## Section\n\n**Full Changelog**: ${REPO}/commits/${TAG}`);
   });
 });
