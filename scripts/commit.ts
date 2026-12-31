@@ -3,5 +3,5 @@ import { resolveToolCommand } from '@mnaoumov/typescript-dev-toolkit/package-man
 import { execFromRoot } from '@mnaoumov/typescript-dev-toolkit/root';
 
 await wrapCliTask(async () => {
-  await execFromRoot(resolveToolCommand({ tool: 'czg' }));
+  await execFromRoot(resolveToolCommand({ tool: 'czg' }), { isInteractive: true });
 });
