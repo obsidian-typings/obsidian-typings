@@ -250,7 +250,8 @@
   ],
   "ignoreRegExpList": [
     "/GHSA(-[0-9a-z]{4}){3}/g",
-    "/thanks @[0-9a-z-]+(, @[0-9a-z-]+)*/gi"
+    "/thanks @[0-9a-z-]+(, @[0-9a-z-]+)*/gi",
+    "/^- `[^`\\s]+`$/gm"
   ],
   "ignoreWords": [],
   "import": [],
