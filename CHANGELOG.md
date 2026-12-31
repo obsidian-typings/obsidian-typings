@@ -1,1 +1,341 @@
 # CHANGELOG
+
+## 1.1.0
+
+**Models:** Obsidian `1.16.3` (`catalyst` channel). Internal members can differ in other app versions, so guard the ones you use when your `minAppVersion` is older.
+
+**Branch:** [`release/obsidian-catalyst/1.16.3`](https://github.com/obsidian-typings/obsidian-typings/tree/release/obsidian-catalyst/1.16.3)
+
+**Commits:** [`obsidian-public-1.16.2-v1.2.0...obsidian-catalyst-1.16.3-v1.1.0`](https://github.com/obsidian-typings/obsidian-typings/compare/obsidian-public-1.16.2-v1.2.0...obsidian-catalyst-1.16.3-v1.1.0) -- the first release from this branch, so the range opens at `obsidian-public-1.16.2-v1.2.0`, the nearest earlier release it was cut from
+
+### Breaking changes
+
+- fix(clickable-token)!: type the token and the leaf of `triggerClickableToken` ([`2807ba3`](https://github.com/obsidian-typings/obsidian-typings/commit/2807ba374d9be04ab3dd1e039d62986906d71061))
+- fix(workspace)!: type the event and the callbacks of `swipe` ([`a1d6b58`](https://github.com/obsidian-typings/obsidian-typings/commit/a1d6b583c2cd15d6ba6005c3215796d42d25a36f))
+- feat(mobile)!: declare the members of the mobile toolbar, navbar, tab switcher and drawers ([`b825fc7`](https://github.com/obsidian-typings/obsidian-typings/commit/b825fc7db0904312c9ba6cf65599b7562d1251a1))
+- feat(native-chrome)!: declare the members of the native mobile interface ([`16fda08`](https://github.com/obsidian-typings/obsidian-typings/commit/16fda08c19da9022006a0bb9df55fef31bf3e43d))
+
+### Other changes
+
+- build: re #157 ([`0262e26`](https://github.com/obsidian-typings/obsidian-typings/commit/0262e265c90262e892319d43578014c43447e201))
+- chore: generate README.md from template ([`6c1198a`](https://github.com/obsidian-typings/obsidian-typings/commit/6c1198a3096fccaed1313c21e2e3f3bc69c715eb))
+- chore(deps): update `minimatch` and clear the new audit advisories ([`f7668f8`](https://github.com/obsidian-typings/obsidian-typings/commit/f7668f8e088929ea16f9b2769a6bee8d986f5fb1))
+- feat(mobile): declare the two mobile drawers and the editor members the Android crawl lists ([`4092efc`](https://github.com/obsidian-typings/obsidian-typings/commit/4092efcb8ddc629cb931318218b9221671d30e4f))
+- fix(tsdoc): keep our comments a superset of the official ones ([`2526cab`](https://github.com/obsidian-typings/obsidian-typings/commit/2526cab4cb3c911c7e891ed535111bfb9378a78c))
+- build: run the scripts with `node` instead of `jiti` ([`e6d6c87`](https://github.com/obsidian-typings/obsidian-typings/commit/e6d6c878992d0e8165e12648c824038e602eac0e))
+- build(deps): check the dependencies, and drop bun ([`daad6e1`](https://github.com/obsidian-typings/obsidian-typings/commit/daad6e1cb901b03b36746ccd19ceb68cba5b332b))
+- build(spellcheck): ignore the contributor credits in the changelog ([`76d37da`](https://github.com/obsidian-typings/obsidian-typings/commit/76d37da5905744c7ec54aee3524fac0fe310e7f8))
+
+### Declared API changes
+
+Names only, compared with `obsidian-public-1.16.2-v1.2.0`.
+
+**Added (884):**
+
+- `ClickableToken.displayText`
+- `ControlButtonChoice`
+- `ControlButtonChoice.icon`
+- `ControlButtonChoice.id`
+- `ControlButtonChoice.section`
+- `ControlButtonChoice.selected`
+- `ControlButtonChoice.subtitle`
+- `ControlButtonChoice.title`
+- `ControlButtonMenu.title`
+- `MarkdownBaseView.getClickableTokenHref`
+- `MarkdownBaseView.imageResizeMaxWidth`
+- `MarkdownBaseView.onConfigChanged`
+- `MarkdownBaseView.scrollEl`
+- `MarkdownBaseView.scrollerHeight`
+- `MarkdownBaseView.selectParagraphAt`
+- `MarkdownBaseView.tryCollapseListMarker`
+- `MarkdownBaseView.tryPasteUrl`
+- `MarkdownScrollableEditView.parseFrontmatter`
+- `MobileAttachSheetKind`
+- `MobileCodeLanguage`
+- `MobileCodeLanguage.id`
+- `MobileCodeLanguage.title`
+- `MobileCodeLanguageMenuItems`
+- `MobileCodeLanguageMenuItems.items`
+- `MobileCodeLanguageMenuItems.more`
+- `MobileCodeLanguages`
+- `MobileCodeLanguages.items`
+- `MobileCodeLanguages.more`
+- `MobileCustomKeyboard`
+- `MobileCustomKeyboard.app`
+- `MobileCustomKeyboard.attachPickerOpen`
+- `MobileCustomKeyboard.attachSheet`
+- `MobileCustomKeyboard.calloutType`
+- `MobileCustomKeyboard.canDraw`
+- `MobileCustomKeyboard.canScanDocument`
+- `MobileCustomKeyboard.codeLanguage`
+- `MobileCustomKeyboard.editorViews`
+- `MobileCustomKeyboard.getActiveCommands`
+- `MobileCustomKeyboard.getAttachMenuItems`
+- `MobileCustomKeyboard.getAttachTitles`
+- `MobileCustomKeyboard.getCalloutTypeMenuItems`
+- `MobileCustomKeyboard.getCodeLanguageItems`
+- `MobileCustomKeyboard.getCodeLanguageMenuItems`
+- `MobileCustomKeyboard.getNextSelectAll`
+- `MobileCustomKeyboard.getOtherCodeLanguages`
+- `MobileCustomKeyboard.getSelectAllTitle`
+- `MobileCustomKeyboard.highlightColor`
+- `MobileCustomKeyboard.insertPickedFiles`
+- `MobileCustomKeyboard.insertReturn`
+- `MobileCustomKeyboard.isAttaching`
+- `MobileCustomKeyboard.isCommandEnabled`
+- `MobileCustomKeyboard.isSelecting`
+- `MobileCustomKeyboard.keepsKeys`
+- `MobileCustomKeyboard.lastState`
+- `MobileCustomKeyboard.loadOtherCodeLanguages`
+- `MobileCustomKeyboard.loadingPrism`
+- `MobileCustomKeyboard.mode`
+- `MobileCustomKeyboard.onChange`
+- `MobileCustomKeyboard.otherCodeLanguages`
+- `MobileCustomKeyboard.pickCalloutType`
+- `MobileCustomKeyboard.pickCodeLanguage`
+- `MobileCustomKeyboard.pickPhotos`
+- `MobileCustomKeyboard.pickedPhotoCount`
+- `MobileCustomKeyboard.preloadCodeLanguages`
+- `MobileCustomKeyboard.pressKey`
+- `MobileCustomKeyboard.runKey`
+- `MobileCustomKeyboard.scanDocument`
+- `MobileCustomKeyboard.secondPage`
+- `MobileCustomKeyboard.selectAllStep`
+- `MobileCustomKeyboard.setKeyboardPolicy`
+- `MobileCustomKeyboard.setMode`
+- `MobileCustomKeyboard.showAttachSheet`
+- `MobileCustomKeyboard.startDrawing`
+- `MobileCustomKeyboard.toggle`
+- `MobileCustomKeyboard.toggleSelectAll`
+- `MobileCustomKeyboard.update`
+- `MobileCustomKeyboard.updateAndroidCaret`
+- `MobileDrawerDockOptions`
+- `MobileDrawerDockOptions.bringsBackOther`
+- `MobileDrawerFloatingMotion`
+- `MobileDrawerFloatingMotion.clear`
+- `MobileDrawerFloatingMotion.drag`
+- `MobileDrawerFloatingMotion.drawer`
+- `MobileDrawerFloatingMotion.fade`
+- `MobileDrawerFloatingMotion.getTargets`
+- `MobileDrawerFloatingMotion.motion`
+- `MobileDrawerFloatingMotion.settle`
+- `MobileDrawerFloatingMotion.stop`
+- `MobileDrawerFloatingMotion.take`
+- `MobileDrawerPinOptions`
+- `MobileDrawerPinOptions.force`
+- `MobileDrawerSlide`
+- `MobileDrawerSlide.backdropEl`
+- `MobileDrawerSlide.contentFade`
+- `MobileDrawerSlide.drag`
+- `MobileDrawerSlide.drawer`
+- `MobileDrawerSlide.els`
+- `MobileDrawerSlide.end`
+- `MobileDrawerSlide.fade`
+- `MobileDrawerSlide.fit`
+- `MobileDrawerSlide.getTargets`
+- `MobileDrawerSlide.motion`
+- `MobileDrawerSlide.navbarBackdropEl`
+- `MobileDrawerSlide.openX`
+- `MobileDrawerSlide.refit`
+- `MobileDrawerSlide.reset`
+- `MobileDrawerSlide.settle`
+- `MobileDrawerSlide.sidebarView`
+- `MobileDrawerSlide.slideAcross`
+- `MobileDrawerSlide.stop`
+- `MobileDrawerSlide.take`
+- `MobileDrawerSlide.workspace`
+- `MobileFileInfoRenderer`
+- `MobileFileInfoRenderer.el`
+- `MobileFileInfoRenderer.renderer`
+- `MobileKeyboardCommandEvent`
+- `MobileKeyboardCommandEvent.commandId`
+- `MobileKeyboardCommandEvent.edge`
+- `MobileKeyboardCommandEvent.on`
+- `MobileKeyboardMode`
+- `MobileKeyboardPage`
+- `MobileLeftDrawer`
+- `MobileLeftDrawer.constructor4__`
+- `MobileLeftDrawer.fileCountEl`
+- `MobileLeftDrawer.requestUpdateInfo`
+- `MobileLeftDrawer.updateInfo`
+- `MobileLeftDrawer.vaultButton`
+- `MobileLeftDrawer.vaultOptions`
+- `MobileLeftDrawer.vaults`
+- `MobileNavbar.backButton`
+- `MobileNavbar.buttons`
+- `MobileNavbar.connectVerticalBar`
+- `MobileNavbar.forwardButton`
+- `MobileNavbar.registerNativeMenu`
+- `MobileNavbar.tabSwipe`
+- `MobileNavbar.verticalBar`
+- `MobileOtherCodeLanguages`
+- `MobileOtherCodeLanguages.languages`
+- `MobileOtherCodeLanguages.names`
+- `MobilePickedFile`
+- `MobilePickedFile.invert`
+- `MobilePickedFile.name`
+- `MobilePickedFile.url`
+- `MobileRightDrawer`
+- `MobileRightDrawer.constructor4__`
+- `MobileRightDrawer.fileInfoElToRenderer`
+- `MobileRightDrawer.fileNameEl`
+- `MobileRightDrawer.onFileOpen`
+- `MobileRightDrawer.onQuickPreview`
+- `MobileRightDrawer.updateInfo`
+- `MobileRightDrawer.updateName`
+- `MobileSelectAllCursor`
+- `MobileSelectAllCursor.cursor`
+- `MobileSelectAllRange`
+- `MobileSelectAllRange.from`
+- `MobileSelectAllRange.head`
+- `MobileSelectAllRange.step`
+- `MobileSelectAllRange.to`
+- `MobileSelectAllStep`
+- `MobileSelectAllStep.doc`
+- `MobileSidebarColors`
+- `MobileSidebarColors.background`
+- `MobileSidebarColors.dim`
+- `MobileSidebarWebView`
+- `MobileSidebarWebView.animate`
+- `MobileSidebarWebView.getColors`
+- `MobileSidebarWebView.getDrawer`
+- `MobileSidebarWebView.handler`
+- `MobileSidebarWebView.isGone`
+- `MobileSidebarWebView.isOpen`
+- `MobileSidebarWebView.lifted`
+- `MobileSidebarWebView.releaseActiveWindow`
+- `MobileSidebarWebView.side`
+- `MobileSidebarWebView.slide`
+- `MobileSidebarWebView.takeActiveWindow`
+- `MobileSidebarWebView.updateActiveWindow`
+- `MobileSidebarWebView.win`
+- `MobileSidebarWebView.workspace`
+- `MobileSidebarWebView.workspaceEl`
+- `MobileTabDropTarget`
+- `MobileTabDropTarget.index`
+- `MobileTabDropTarget.listEl`
+- `MobileTabNativeZoomRun`
+- `MobileTabNativeZoomRun.complete`
+- `MobileTabNativeZoomRun.id`
+- `MobileTabNativeZoomRun.isStarted`
+- `MobileTabNativeZoomRun.kind`
+- `MobileTabNativeZoomRun.leaf`
+- `MobileTabNativeZoomRun.opening`
+- `MobileTabPreview.cancelRestoreScroll`
+- `MobileTabPreview.clearSnapshot`
+- `MobileTabPreview.needsScrollRestore`
+- `MobileTabPreview.renderSnapshot`
+- `MobileTabPreview.restoreScroll`
+- `MobileTabPreview.scrollObserver`
+- `MobileTabPreview.shownSnapshot`
+- `MobileTabPreview.snapshotEl`
+- `MobileTabSwipe`
+- `MobileTabSwipe.app`
+- `MobileTabSwipe.begin`
+- `MobileTabSwipe.cancel`
+- `MobileTabSwipe.isShowingStart`
+- `MobileTabSwipe.isStretched`
+- `MobileTabSwipe.land`
+- `MobileTabSwipe.motion`
+- `MobileTabSwipe.move`
+- `MobileTabSwipe.release`
+- `MobileTabSwipe.settle`
+- `MobileTabSwipe.state`
+- `MobileTabSwipe.tabAt`
+- `MobileTabSwipeState`
+- `MobileTabSwipeState.active`
+- `MobileTabSwipeState.distance`
+- `MobileTabSwipeState.leaf`
+- `MobileTabSwipeState.left`
+- `MobileTabSwipeState.right`
+- `MobileTabSwipeState.start`
+- `MobileTabSwipeState.tabs`
+- `MobileTabSwipeState.target`
+- `MobileTabSwitcher.addTabManagementItems`
+- `MobileTabSwitcher.buttons`
+- `MobileTabSwitcher.closeTab`
+- `MobileTabSwitcher.finishNativeZoom`
+- `MobileTabSwitcher.getTabGroup`
+- `MobileTabSwitcher.groupContainers`
+- `MobileTabSwitcher.menuBarEl`
+- `MobileTabSwitcher.moveTab`
+- `MobileTabSwitcher.nativeZoom`
+- `MobileTabSwitcher.onHistoryBack`
+- `MobileTabSwitcher.openNewTab`
+- `MobileTabSwitcher.runNativeZoom`
+- `MobileTabSwitcher.scope`
+- `MobileTabSwitcher.showRaised`
+- `MobileTabSwitcher.snapshotsFrame`
+- `MobileTabSwitcher.tabCountEl`
+- `MobileTabSwitcher.tabsButton`
+- `MobileTabSwitcher.webZoom`
+- `MobileTabSwitcher.zoomRun`
+- `MobileTabWebZoomRun`
+- `MobileTabWebZoomRun.kind`
+- `MobileTabWebZoomRun.leaf`
+- `MobileTabWebZoomRun.motion`
+- `MobileTabZoomRun`
+- `MobileToolbar.animateToKeyboardHeight`
+- `MobileToolbar.app`
+- `MobileToolbar.attachMenu`
+- `MobileToolbar.bar`
+- `MobileToolbar.barEl`
+- `MobileToolbar.barListButton`
+- `MobileToolbar.barListEl`
+- `MobileToolbar.buttons`
+- `MobileToolbar.closeBarList`
+- `MobileToolbar.closeBarListFor`
+- `MobileToolbar.closeBarListOnTap`
+- `MobileToolbar.commandButton`
+- `MobileToolbar.compileToolbar`
+- `MobileToolbar.containerEl`
+- `MobileToolbar.coversNote`
+- `MobileToolbar.createBar`
+- `MobileToolbar.createBarButton`
+- `MobileToolbar.getNoteHeaderField`
+- `MobileToolbar.getNoteScroller`
+- `MobileToolbar.getNoteTitleView`
+- `MobileToolbar.getScrollMargin`
+- `MobileToolbar.getToolbarEditor`
+- `MobileToolbar.hasFocusedList`
+- `MobileToolbar.hasKeyboardVisible`
+- `MobileToolbar.hide`
+- `MobileToolbar.isMultiWindowMode`
+- `MobileToolbar.isSelectingNearToolbar`
+- `MobileToolbar.isVisible`
+- `MobileToolbar.keyboard`
+- `MobileToolbar.keyboardAndToolbarHeight`
+- `MobileToolbar.keyboardButton`
+- `MobileToolbar.keyboardHeight`
+- `MobileToolbar.keyboardRiseTime`
+- `MobileToolbar.lastCommandInputs`
+- `MobileToolbar.lastKeyboardHeight`
+- `MobileToolbar.layOutBar`
+- `MobileToolbar.layout`
+- `MobileToolbar.optionCommands`
+- `MobileToolbar.optionsContainerListEl`
+- `MobileToolbar.optionsListEl`
+- `MobileToolbar.rebuildBar`
+- `MobileToolbar.requestActiveStyles`
+- `MobileToolbar.requestCompileToolbar`
+- `MobileToolbar.scrollerEl`
+- `MobileToolbar.setSelectingNearToolbar`
+- `MobileToolbar.show`
+- `MobileToolbar.showAttachMenu`
+- `MobileToolbar.showToolbarMenu`
+- `MobileToolbar.slideWithKeyboard`
+- `MobileToolbar.spacerEl`
+- `MobileToolbar.toggleBarList`
+- `MobileToolbar.toggleCommandList`
+- `MobileToolbar.trackSelection`
+- `MobileToolbar.update`
+- `MobileToolbar.updateActiveStyles`
+- `MobileToolbar.updateBar`
+- `MobileToolbar.updateLayout`
+- ...and 584 more
+
+**Removed (3):**
+
+- `Token`
+- `Token.text`
+- `Token.type`
