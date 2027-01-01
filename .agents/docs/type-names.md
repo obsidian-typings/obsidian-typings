@@ -29,6 +29,12 @@ Leave these out of a name of ours, and say what the thing is instead: `Custom`, 
 
 A map with no members of its own needs no type. Write `Record<string, Command>` at the member, and say in the comment of the member what the keys are. A map with known keys, such as the built-in file extensions, is a type.
 
+**A map that consumers extend is a type too.** `PluginsPluginsRecord` looks like a map with no members of its own, but the `README.md`, the usage page and four `bundle-compat` scenarios tell a consumer to merge its own plugin into it. Before you remove or rename a type, search `main` for its name as well: the release branches do not hold those files.
+
+## The lint rule
+
+`obsidian-typings/internal-type-name` on the release branches reports the words above in a name, and a word said twice. It cannot know whose name it is, so the names where Obsidian says the word are on a list in `scripts/eslint-config.ts`, `reviewedInternalTypeNames`. Add a name there only after the check in the first section.
+
 ## Renaming
 
-A rename breaks every consumer that imports the name, so it needs the yes of the maintainer, unlike a [correction](supported-surfaces.md). Do it on both maintained branches. The name of the file follows the name of the type.
+A rename breaks every consumer that imports the name, so it needs the yes of the maintainer, unlike a [correction](supported-surfaces.md). Do it on both maintained branches. The name of the file follows the name of the type. Add the old and the new name to the table in [`MIGRATION.md`](../../MIGRATION.md), and name the table in the `BREAKING CHANGE:` footer. When a `bundle-compat` scenario uses the old name, push its change on `main` and the two branches right after each other: a build on a release branch takes the scenarios from `origin/main`, so it fails in between.

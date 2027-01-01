@@ -15,10 +15,10 @@ import type {
   TFile
 } from 'obsidian';
 import type {
-  InternalPluginNameInstancesMapping,
-  InternalPluginNamePluginsMapping,
-  MetadataCacheBlockCache,
-  MetadataCacheBlockCacheFileEntry,
+  InternalPluginInstancesById,
+  InternalPluginsById,
+  NoteBlocks,
+  NoteBlocksCache,
   Runnable
 } from 'obsidian-typings';
 
@@ -31,14 +31,14 @@ declare const runnable: Runnable;
 declare const file: TFile;
 
 // === The suggestion cache has its own type ===
-const blockCache: MetadataCacheBlockCache = metadataCache.blockCache;
+const blockCache: NoteBlocksCache = metadataCache.blockCache;
 // @ts-expect-error -- the suggestion cache is not a block's cache entry.
 const _notABlock: BlockCache = metadataCache.blockCache;
 // @ts-expect-error -- `id` belongs to a block's cache entry.
 void blockCache.id;
 void _notABlock;
 
-const _cached: Record<string, MetadataCacheBlockCacheFileEntry> = blockCache.cache;
+const _cached: Record<string, NoteBlocks> = blockCache.cache;
 void _cached;
 blockCache.clear();
 
@@ -82,8 +82,8 @@ void block.getForFile(runnable, file);
 // @ts-expect-error -- not registered by Obsidian 1.14.2 and later.
 void InternalPluginName.MarkdownImporter;
 
-type HasMarkdownImporterPlugin = 'markdown-importer' extends keyof InternalPluginNamePluginsMapping ? true : false;
-type HasMarkdownImporterInstance = 'markdown-importer' extends keyof InternalPluginNameInstancesMapping ? true : false;
+type HasMarkdownImporterPlugin = 'markdown-importer' extends keyof InternalPluginsById ? true : false;
+type HasMarkdownImporterInstance = 'markdown-importer' extends keyof InternalPluginInstancesById ? true : false;
 const _noPlugin: HasMarkdownImporterPlugin = false;
 const _noInstance: HasMarkdownImporterInstance = false;
 void _noPlugin;
