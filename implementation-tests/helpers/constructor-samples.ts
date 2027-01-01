@@ -297,6 +297,14 @@ export async function createConstructorSamples(params: CreateConstructorSamplesP
       predicate: () => workspace.floatingSplit?.children.includes(workspaceWindow) ?? false
     });
 
+    // The harness can take an open popout window for the window of the vault, and then every later test file fails.
+    const popoutWindow = workspaceWindow.win;
+    popoutLeaf.detach();
+    await lib.waitUntil({
+      message: 'the popout window did not close',
+      predicate: () => popoutWindow.closed
+    });
+
     const leaf = workspace.getLeaf('tab');
     return {
       WorkspaceFloating: workspace.floatingSplit,
