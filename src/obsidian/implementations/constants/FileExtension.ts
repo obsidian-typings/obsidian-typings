@@ -7,6 +7,7 @@
 export const FileExtension = {
   _3gp: '3gp',
   avif: 'avif',
+  base: 'base',
   bmp: 'bmp',
   canvas: 'canvas',
   flac: 'flac',

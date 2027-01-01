@@ -258,6 +258,7 @@ export async function createConstructorSamples(params: CreateConstructorSamplesP
       { className: 'BookmarksView', type: ViewType.Bookmarks },
       { className: 'FileExplorerView', type: ViewType.FileExplorer },
       { className: 'FilePropertiesView', type: ViewType.FileProperties },
+      { className: 'FootnotesView', type: ViewType.Footnotes },
       { className: 'GraphView', type: ViewType.Graph },
       { className: 'LocalGraphView', type: ViewType.LocalGraph },
       { className: 'OutgoingLinkView', type: ViewType.OutgoingLink },

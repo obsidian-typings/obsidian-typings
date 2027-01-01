@@ -4,7 +4,7 @@ import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { FootnotesPlugin } from './FootnotesPlugin.d.ts';
 
 /**
- * Plugin instance for footnotes, providing footnote creation and navigation.
+ * Plugin instance for footnotes, providing the view that lists the footnotes of the current file.
  *
  * @public
  * @unofficial
@@ -26,7 +26,7 @@ export interface FootnotesPluginInstance extends InternalPluginInstance<Footnote
   plugin: FootnotesPlugin;
 
   /**
-   * Initialize the footnotes view leaf.
+   * Opens the footnotes view in the right sidebar if it is not there, without revealing it.
    */
   initLeaf(): void;
 }

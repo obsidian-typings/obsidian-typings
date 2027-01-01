@@ -6,6 +6,7 @@ import type { BasesView } from '../internal-plugins/bases/BasesView.d.ts';
 import type { BookmarksView } from '../internal-plugins/bookmarks/BookmarksView/BookmarksView.d.ts';
 import type { CanvasView } from '../internal-plugins/canvas/CanvasView.d.ts';
 import type { FileExplorerView } from '../internal-plugins/file-explorer/FileExplorerView.d.ts';
+import type { FootnotesView } from '../internal-plugins/footnotes/FootnotesView/FootnotesView.d.ts';
 import type { SearchView } from '../internal-plugins/global-search/SearchView.d.ts';
 import type { GraphView } from '../internal-plugins/graph/GraphView.d.ts';
 import type { LocalGraphView } from '../internal-plugins/graph/LocalGraphView.d.ts';
@@ -42,6 +43,7 @@ export type BuiltInViewsByType = {
   [ViewType.Empty]: EmptyView;
   [ViewType.FileExplorer]: FileExplorerView;
   [ViewType.FileProperties]: FilePropertiesView;
+  [ViewType.Footnotes]: FootnotesView;
   [ViewType.Graph]: GraphView;
   [ViewType.Image]: ImageView;
   [ViewType.LocalGraph]: LocalGraphView;
