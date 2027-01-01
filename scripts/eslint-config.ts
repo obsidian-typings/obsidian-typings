@@ -1,5 +1,3 @@
-import type { Linter } from 'eslint';
-
 import { defineEslintConfigs } from '@mnaoumov/typescript-dev-toolkit/linters/eslint-config';
 // eslint-disable-next-line import-x/no-rename-default -- The default export name `plugin` is too confusing.
 import astro from 'eslint-plugin-astro';
@@ -27,7 +25,7 @@ import { defineConfig } from 'eslint/config';
  * Revisit if `src/` ever lands on `main`, which is the condition that makes the ordinary scope meaningful.
  */
 
-export const config: Linter.Config[] = defineEslintConfigs({
+export const config = defineEslintConfigs({
   customConfigs: (context) =>
     defineConfig(
       // eslint-disable-next-line import-x/no-named-as-default-member -- `configs` is the plugin's configuration namespace.
