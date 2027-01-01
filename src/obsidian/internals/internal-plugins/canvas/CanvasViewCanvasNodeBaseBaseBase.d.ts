@@ -1,3 +1,5 @@
+import type { CanvasNodeRect } from './CanvasNodeRect.d.ts';
+
 /**
  * Lowest-level base interface for canvas nodes, providing core properties and interaction methods.
  *
@@ -16,9 +18,9 @@ export interface CanvasViewCanvasNodeBaseBaseBase {
   isFocused?: unknown;
 
   /**
-   * Bounding rectangle of the node.
+   * Position and size of the node. A new object on every read.
    */
-  rect: CanvasRect;
+  readonly rect: CanvasNodeRect;
 
   /**
    * Attach the node to the canvas DOM.
