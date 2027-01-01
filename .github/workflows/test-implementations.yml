@@ -1,0 +1,52 @@
+# Runs the code of `obsidian-typings/implementations` in the Obsidian version this branch is for.
+#
+# GitHub starts a push workflow from the pushed branch itself, so this file is on the release branches, and a new
+# release branch inherits it. A push made by another workflow starts nothing: for those, `publish-release.ts` on
+# `main` runs the same tests before it publishes.
+name: Test implementations
+
+on:
+  push:
+    branches: ['release/**']
+  pull_request:
+    branches: ['release/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-implementations-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-implementations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # The `npm ci` runs a `prepare` that installs husky. A runner has no commits to hook.
+      HUSKY: '0'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Not the whole `npm run build`: these two steps make the one file the tests load.
+      - name: Build the implementations
+        run: |
+          npm run build:generate-index
+          npm run build:implementations
+
+      # Electron needs a display even though the window is off-screen.
+      - name: Test in Obsidian
+        run: xvfb-run -a npm run test:integration
+        env:
+          # The download of Obsidian asks GitHub's API, which limits anonymous calls from a shared runner.
+          GITHUB_TOKEN: ${{ github.token }}
