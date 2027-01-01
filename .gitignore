@@ -28,5 +28,8 @@ index.ts
 # Bundle compat tests
 tests
 
+# What the integration tests save of each failed test
+/integration-test-failures/
+
 # Claude Code
 .claude/settings.local.json
