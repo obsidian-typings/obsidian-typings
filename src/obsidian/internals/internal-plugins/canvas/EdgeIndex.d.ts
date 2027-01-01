@@ -2,7 +2,7 @@ import type { EdgeIndexBase } from './EdgeIndexBase.d.ts';
 import type { EdgeIndexData } from './EdgeIndexData.d.ts';
 
 /**
- * Spatial index (R-tree) for efficient hit-testing and spatial queries on canvas edges and nodes.
+ * Spatial index (R-tree) for efficient hit-testing and spatial queries on canvas edges.
  *
  * @public
  * @unofficial

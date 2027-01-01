@@ -1,11 +1,11 @@
 import type {
   App,
+  Editor,
   EditorSuggest,
   TFile
 } from 'obsidian';
 
 import type { getEditorSuggestsConstructor } from '../implementations/constructors/internals/getEditorSuggestsConstructor.d.ts';
-import type { MarkdownBaseView } from './MarkdownBaseView.d.ts';
 
 /**
  * Manager for editor suggestion popups providing autocompletion in the editor.
@@ -70,18 +70,18 @@ export interface EditorSuggests {
   reposition(): void;
 
   /**
-   * Set the currently active editor suggestion popup to specified suggester.
+   * Set the active suggestion provider and close the previous one.
    *
-   * @param suggest - Suggestion provider to activate.
+   * @param suggest - Suggestion provider to activate, or `null` to clear.
    */
-  setCurrentSuggest(suggest: EditorSuggest<unknown>): void;
+  setCurrentSuggest(suggest: EditorSuggest<unknown> | null): void;
 
   /**
    * Run check on focused editor to see whether a suggestion should be triggered and rendered.
    *
-   * @param editor - The editor view.
-   * @param t - The file being edited.
-   * @param n - Whether to force trigger.
+   * @param editor - The editor.
+   * @param file - The file being edited, or `null` for an editor with no file.
+   * @param force - Whether to force the suggestion popup open.
    */
-  trigger(editor: MarkdownBaseView, t: TFile, n: boolean): void;
+  trigger(editor: Editor, file: null | TFile, force: boolean): void;
 }

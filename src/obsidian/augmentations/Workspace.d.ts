@@ -2,14 +2,14 @@ import type { Extension } from '@codemirror/state';
 import type { Constructor } from 'obsidian';
 
 import type { getWorkspaceConstructor } from '../implementations/constructors/augmentations/getWorkspaceConstructor.d.ts';
-import type { CanvasConnection } from '../internals/CanvasConnection.d.ts';
-import type { CanvasNode } from '../internals/CanvasNode.d.ts';
-import type { EditorSuggestEx } from '../internals/EditorSuggestEx.d.ts';
+import type { EditorSuggests } from '../internals/EditorSuggests.d.ts';
 import type { EnsureSideLeafOptions } from '../internals/EnsureSideLeafOptions.d.ts';
 import type { GetRecentFilesOptions } from '../internals/GetRecentFilesOptions.d.ts';
 import type { HoverLinkEvent } from '../internals/HoverLinkEvent.d.ts';
 import type { BookmarkItem } from '../internals/internal-plugins/bookmarks/bookmark-items/BookmarkItem.d.ts';
 import type { CanvasView } from '../internals/internal-plugins/canvas/CanvasView.d.ts';
+import type { CanvasViewCanvasEdge } from '../internals/internal-plugins/canvas/CanvasViewCanvasEdge.d.ts';
+import type { CanvasViewCanvasNode } from '../internals/internal-plugins/canvas/CanvasViewCanvasNode.d.ts';
 import type { SearchView } from '../internals/internal-plugins/global-search/SearchView.d.ts';
 import type { LeafEntry } from '../internals/LeafEntry.d.ts';
 import type { LinkTarget } from '../internals/LinkTarget.d.ts';
@@ -107,7 +107,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    editorSuggest: EditorSuggestEx;
+    editorSuggest: EditorSuggests;
 
     /**
      * The workspace container that holds the popout (floating) windows.
@@ -940,7 +940,7 @@ declare module 'obsidian' {
      */
     on(
       name: 'canvas:edge-menu',
-      callback: (menu: Menu, connection: CanvasConnection) => void,
+      callback: (menu: Menu, connection: CanvasViewCanvasEdge) => void,
       ctx?: unknown
     ): EventRef;
 
@@ -951,7 +951,7 @@ declare module 'obsidian' {
      */
     on(
       name: 'canvas:node-connection-drop-menu',
-      callback: (menu: Menu, originalNode: CanvasNode, connection: CanvasConnection) => void,
+      callback: (menu: Menu, originalNode: CanvasViewCanvasNode, connection: CanvasViewCanvasEdge) => void,
       ctx?: unknown
     ): EventRef;
 
@@ -960,7 +960,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    on(name: 'canvas:node-menu', callback: (menu: Menu, node: CanvasNode) => void, ctx?: unknown): EventRef;
+    on(name: 'canvas:node-menu', callback: (menu: Menu, node: CanvasViewCanvasNode) => void, ctx?: unknown): EventRef;
 
     /**
      * Triggers when the user opens a context menu on a selection of multiple nodes in the canvas.

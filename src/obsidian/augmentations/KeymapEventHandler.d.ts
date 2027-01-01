@@ -6,6 +6,13 @@ declare module 'obsidian' {
    */
   interface KeymapEventHandler extends KeymapInfo {
     /**
+     * The callback passed to {@link Scope.register}. Obsidian always sets it.
+     *
+     * @unofficial
+     */
+    func?: KeymapEventListener;
+
+    /**
      * The scope that the handler is registered in.
      *
      * @official
