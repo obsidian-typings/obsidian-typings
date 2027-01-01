@@ -30,6 +30,8 @@ export const config = defineConfig({
           environment: 'node',
           environmentOptions: {
             obsidianTransport: {
+              // The default is in `dist/`, which is published whole, and a release runs these tests before it publishes.
+              failureArtifactsDirectory: 'integration-test-failures',
               isObsidianAppVisible: false,
               // A CI runner has no Obsidian installed, so its shell is downloaded there. A catalyst build has no shell.
               ...(isCi && { obsidianInstallerVersion: 'public-latest' }),
