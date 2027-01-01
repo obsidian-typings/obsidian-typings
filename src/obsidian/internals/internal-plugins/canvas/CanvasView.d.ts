@@ -5,8 +5,8 @@ import type {
 } from 'obsidian';
 
 import type { ViewType } from '../../../implementations/constants/ViewType.d.ts';
+import type { Canvas } from './Canvas.d.ts';
 import type { CanvasPluginInstance } from './CanvasPluginInstance.d.ts';
-import type { CanvasViewCanvas } from './CanvasViewCanvas.d.ts';
 
 /**
  * View for displaying and editing canvas files, extending {@link obsidian#TextFileView}.
@@ -18,7 +18,7 @@ export interface CanvasView extends TextFileView {
   /**
    * The canvas controller instance managing nodes, edges, and rendering.
    */
-  canvas: CanvasViewCanvas;
+  canvas: Canvas;
 
   /**
    * Hover popover associated with this view, or `null` if none is active.

@@ -1,4 +1,4 @@
-import type { FocusMode } from '../FocusMode.d.ts';
+import type { FocusSelection } from '../FocusSelection.d.ts';
 
 /**
  * Base class for property widget components.
@@ -22,5 +22,5 @@ export interface PropertyWidgetComponentBase {
    *
    * @param mode - The focus mode.
    */
-  focus(mode?: FocusMode): void;
+  focus(mode?: FocusSelection): void;
 }

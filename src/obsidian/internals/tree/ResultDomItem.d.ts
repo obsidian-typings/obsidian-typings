@@ -7,9 +7,9 @@ import type { SearchRelevance } from '../search-query/SearchRelevance.d.ts';
 import type { ResultDom } from './ResultDom.d.ts';
 import type { ResultDomItemChild } from './ResultDomItemChild.d.ts';
 import type { ResultDomItemPropertyChild } from './ResultDomItemPropertyChild.d.ts';
-import type { ResultDomResult } from './ResultDomResult.d.ts';
+import type { ResultDomMatches } from './ResultDomMatches.d.ts';
 import type { TreeNode } from './TreeNode.d.ts';
-import type { TreeNodeInfo } from './TreeNodeInfo.d.ts';
+import type { TreeNodeLayout } from './TreeNodeLayout.d.ts';
 import type { TreeNodeVChildren } from './TreeNodeVChildren.d.ts';
 
 /**
@@ -67,7 +67,7 @@ export interface ResultDomItem extends TreeNode {
   /**
    * Layout information used by virtual scrolling.
    */
-  info: TreeNodeInfo;
+  info: TreeNodeLayout;
 
   /**
    * Callback for custom match rendering, or `null` if not set.
@@ -92,7 +92,7 @@ export interface ResultDomItem extends TreeNode {
   /**
    * Search result data containing match positions.
    */
-  result: ResultDomResult;
+  result: ResultDomMatches;
 
   /**
    * The relevance score cached for {@link ResultDomItem.scoreQuery}.

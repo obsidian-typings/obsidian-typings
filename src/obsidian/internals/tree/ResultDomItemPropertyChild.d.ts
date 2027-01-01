@@ -3,7 +3,7 @@ import type { CachedMetadata } from 'obsidian';
 import type { ResultDomItem } from './ResultDomItem.d.ts';
 import type { ResultProperty } from './ResultProperty.d.ts';
 import type { TreeNode } from './TreeNode.d.ts';
-import type { TreeNodeInfo } from './TreeNodeInfo.d.ts';
+import type { TreeNodeLayout } from './TreeNodeLayout.d.ts';
 
 /**
  * The search result row that shows one matched frontmatter property as `key: value`.
@@ -28,7 +28,7 @@ export interface ResultDomItemPropertyChild extends TreeNode {
   /**
    * Layout information used by virtual scrolling.
    */
-  info: TreeNodeInfo;
+  info: TreeNodeLayout;
 
   /**
    * The matches of this row's property, all with the same {@link ResultProperty.key}.

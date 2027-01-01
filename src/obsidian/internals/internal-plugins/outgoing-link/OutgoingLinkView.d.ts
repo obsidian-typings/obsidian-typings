@@ -1,5 +1,5 @@
 import type { ViewType } from '../../../implementations/constants/ViewType.d.ts';
-import type { InfoFileView } from '../../views/InfoFileView.d.ts';
+import type { FileDetailsView } from '../../views/FileDetailsView.d.ts';
 import type { OutgoingLinkComponent } from './OutgoingLinkComponent.d.ts';
 
 /**
@@ -8,7 +8,7 @@ import type { OutgoingLinkComponent } from './OutgoingLinkComponent.d.ts';
  * @public
  * @unofficial
  */
-export interface OutgoingLinkView extends InfoFileView {
+export interface OutgoingLinkView extends FileDetailsView {
   /**
    * The outgoing link component rendering outgoing links and unlinked mentions.
    */

@@ -1,8 +1,8 @@
 import type { App } from 'obsidian';
 
 import type { ExtractConstructor } from '../../../../internals/constructors/ExtractConstructor.d.ts';
-import type { ViewTypeType } from '../../../../internals/views/ViewTypeType.d.ts';
-import type { ViewTypeViewMapping } from '../../../../internals/views/ViewTypeViewMapping.d.ts';
+import type { BuiltInViewsByType } from '../../../../internals/views/BuiltInViewsByType.d.ts';
+import type { BuiltInViewType } from '../../../../internals/views/BuiltInViewType.d.ts';
 
 /**
  * Get the view constructor by view type.
@@ -14,10 +14,10 @@ import type { ViewTypeViewMapping } from '../../../../internals/views/ViewTypeVi
  * @public
  * @unofficial
  */
-export function getViewConstructorByViewType<TViewType extends ViewTypeType>(
+export function getViewConstructorByViewType<TViewType extends BuiltInViewType>(
   app: App,
   viewType: TViewType
-): ExtractConstructor<ViewTypeViewMapping[TViewType]> {
+): ExtractConstructor<BuiltInViewsByType[TViewType]> {
   const leaf = app.workspace.createLeafInTabGroup();
   try {
     const viewCreator = app.viewRegistry.getViewCreatorByType(viewType);
@@ -25,7 +25,7 @@ export function getViewConstructorByViewType<TViewType extends ViewTypeType>(
       throw new Error('View creator not found');
     }
     const view = viewCreator(leaf);
-    return view.constructor as ExtractConstructor<ViewTypeViewMapping[TViewType]>;
+    return view.constructor as ExtractConstructor<BuiltInViewsByType[TViewType]>;
   } finally {
     leaf.detach();
   }

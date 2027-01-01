@@ -4,8 +4,8 @@ import type { Coords } from '../../../../@codemirror__view/internals/Coords.d.ts
 import type { InteropApplication as Application } from '../../../../pixi.js/interop/InteropApplication.d.ts';
 import type { InteropContainer as Container } from '../../../../pixi.js/interop/InteropContainer.d.ts';
 import type { InteropICanvas as ICanvas } from '../../../../pixi.js/interop/InteropICanvas.d.ts';
-import type { GraphColor } from './GraphColor.d.ts';
 import type { GraphColorAttributes } from './GraphColorAttributes.d.ts';
+import type { GraphColorName } from './GraphColorName.d.ts';
 import type { GraphData } from './GraphData.d.ts';
 import type { GraphForces } from './GraphForces.d.ts';
 import type { GraphLink } from './GraphLink.d.ts';
@@ -30,7 +30,7 @@ export interface GraphRenderer {
   /**
    * General colors of the elements in the graph view, computed from the app CSS.
    */
-  colors: Record<GraphColor, GraphColorAttributes>;
+  colors: Record<GraphColorName, GraphColorAttributes>;
 
   /**
    * `<div>` element containing the graph, with class `.view-content`.

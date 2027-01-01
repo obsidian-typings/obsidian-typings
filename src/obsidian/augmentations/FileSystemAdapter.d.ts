@@ -6,8 +6,8 @@ import * as path from 'node:path';
 
 import type { getFileSystemAdapterConstructor } from '../implementations/constructors/augmentations/getFileSystemAdapterConstructor.d.ts';
 import type { Btime } from '../internals/Btime.d.ts';
-import type { DataAdapterWatchersRecord } from '../internals/data-adapter-records/DataAdapterWatchersRecord.d.ts';
 import type { DataAdapterEx } from '../internals/DataAdapterEx.d.ts';
+import type { FileSystemWatcherEntry } from '../internals/FileSystemWatcherEntry.d.ts';
 
 export {};
 
@@ -80,7 +80,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    watchers: DataAdapterWatchersRecord;
+    watchers: Record<string, FileSystemWatcherEntry>;
 
     /**
      * Appends data to a file.

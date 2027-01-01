@@ -1,4 +1,4 @@
-import type { PropertyPropertyWidgetComponentComboBox } from './PropertyPropertyWidgetComponentComboBox.d.ts';
+import type { PropertyComboBox } from './PropertyComboBox.d.ts';
 import type { PropertyWidgetComponentBase } from './PropertyWidgetComponentBase.d.ts';
 
 /**
@@ -11,7 +11,7 @@ export interface PropertyPropertyWidgetComponent extends PropertyWidgetComponent
   /**
    * The combobox component for the property widget.
    */
-  combobox: PropertyPropertyWidgetComponentComboBox;
+  combobox: PropertyComboBox;
 
   /**
    * The input element for the property widget.

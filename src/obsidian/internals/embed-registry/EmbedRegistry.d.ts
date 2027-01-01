@@ -5,7 +5,7 @@ import type {
 
 import type { getEmbedRegistryConstructor } from '../../implementations/constructors/internals/getEmbedRegistryConstructor.d.ts';
 import type { EmbedCreator } from './EmbedCreator.d.ts';
-import type { EmbedRegistryEmbedByExtensionRecord } from './EmbedRegistryEmbedByExtensionRecord.d.ts';
+import type { EmbedCreatorsByExtension } from './EmbedCreatorsByExtension.d.ts';
 
 /**
  * A registry for embeddable files components.
@@ -17,7 +17,7 @@ export interface EmbedRegistry extends Events {
   /**
    * Mapping of file extensions to constructors for embeddable widgets.
    */
-  embedByExtension: EmbedRegistryEmbedByExtensionRecord;
+  embedByExtension: EmbedCreatorsByExtension;
 
   /**
    * Constructor.

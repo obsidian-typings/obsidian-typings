@@ -10,11 +10,10 @@ import type {
 import type { ViewType } from '../../../implementations/constants/ViewType.d.ts';
 import type { NavigationSearch } from '../../components/NavigationSearch.d.ts';
 import type { InlineRename } from '../../InlineRename.d.ts';
-import type { PromisedQueue } from '../../PromisedQueue.d.ts';
+import type { PromiseQueue } from '../../PromiseQueue.d.ts';
 import type { ObsidianSearchQuery } from '../../search-query/ObsidianSearchQuery.d.ts';
 import type { Tree } from '../../tree/Tree.d.ts';
 import type { HeaderDom } from '../backlink/HeaderDom.d.ts';
-import type { FileExplorerViewFileItemsRecord } from './FileExplorerViewFileItemsRecord.d.ts';
 import type { FileExplorerViewSortOrder } from './FileExplorerViewSortOrder.d.ts';
 import type { FileTreeItem } from './FileTreeItem.d.ts';
 import type { FolderTreeItem } from './FolderTreeItem.d.ts';
@@ -44,7 +43,7 @@ export interface FileExplorerView extends ItemView {
   /**
    * Mapping of file path to tree item.
    */
-  fileItems: FileExplorerViewFileItemsRecord;
+  fileItems: Record<string, FileTreeItem | FolderTreeItem>;
 
   /**
    * Mapping of tree self element to abstract file.
@@ -105,7 +104,7 @@ export interface FileExplorerView extends ItemView {
   tree: Tree<FileTreeItem | FolderTreeItem>;
 
   /** Queue serializing file tree updates. */
-  workQueue: PromisedQueue;
+  workQueue: PromiseQueue;
 
   /**
    * Is Executed after creating the file or folder and opens the view and/or starts the rename.

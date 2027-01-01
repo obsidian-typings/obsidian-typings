@@ -8,7 +8,7 @@ import type {
   WorkspaceLeaf
 } from 'obsidian';
 
-import type { PromisedQueue } from '../../PromisedQueue.d.ts';
+import type { PromiseQueue } from '../../PromiseQueue.d.ts';
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
 import type { CanvasDataManager } from './CanvasDataManager.d.ts';
 import type { CanvasIndex } from './CanvasIndex.d.ts';
@@ -55,7 +55,7 @@ export interface CanvasPluginInstance extends InternalPluginInstance<CanvasPlugi
   /**
    * Queue for processing file rename operations sequentially.
    */
-  renameQueue: PromisedQueue;
+  renameQueue: PromiseQueue;
 
   /**
    * Pending rename operations to be processed.

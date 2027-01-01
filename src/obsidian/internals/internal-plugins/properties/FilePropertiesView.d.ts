@@ -5,7 +5,7 @@ import type {
 
 import type { ViewType } from '../../../implementations/constants/ViewType.d.ts';
 import type { MetadataEditor } from '../../MetadataEditor.d.ts';
-import type { InfoFileView } from '../../views/InfoFileView.d.ts';
+import type { FileDetailsView } from '../../views/FileDetailsView.d.ts';
 import type { PropertiesPluginInstance } from './PropertiesPluginInstance.d.ts';
 
 /**
@@ -14,7 +14,7 @@ import type { PropertiesPluginInstance } from './PropertiesPluginInstance.d.ts';
  * @public
  * @unofficial
  */
-export interface FilePropertiesView extends InfoFileView {
+export interface FilePropertiesView extends FileDetailsView {
   /** Message displayed when the file cannot have properties. */
   emptyStateEl: HTMLDivElement;
 

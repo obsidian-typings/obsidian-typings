@@ -5,8 +5,6 @@ import type {
 } from 'obsidian';
 
 import type { getCommandsConstructor } from '../../implementations/constructors/internals/getCommandsConstructor.d.ts';
-import type { CommandsCommandsRecord } from './CommandsCommandsRecord.d.ts';
-import type { CommandsEditorCommandsRecord } from './CommandsEditorCommandsRecord.d.ts';
 
 /**
  * Manager for registering, finding, and executing commands.
@@ -21,19 +19,19 @@ export interface Commands extends Events {
   app: App;
 
   /**
-   * Commands *without* editor callback, will always be available in the command palette.
+   * Commands *without* editor callback, will always be available in the command palette. Keyed by command id.
    *
    * @example `app:open-vault` or `app:reload`.
    */
-  commands: CommandsCommandsRecord;
+  commands: Record<string, Command>;
 
   /**
    * Commands *with* editor callback, will only be available when editor is active and callback returns
-   * `true`.
+   * `true`. Keyed by command id.
    *
    * @example `editor:fold-all` or `command-palette:open`.
    */
-  editorCommands: CommandsEditorCommandsRecord;
+  editorCommands: Record<string, Command>;
 
   /**
    * Add a command to the command registry.

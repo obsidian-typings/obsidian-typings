@@ -1,5 +1,5 @@
+import type { Canvas } from './Canvas.d.ts';
 import type { CanvasSelection } from './CanvasSelection.d.ts';
-import type { CanvasViewCanvas } from './CanvasViewCanvas.d.ts';
 
 /**
  * Context menu and toolbar displayed on the canvas for node/edge actions.
@@ -11,7 +11,7 @@ export interface CanvasMenu {
   /**
    * Reference to the parent canvas instance.
    */
-  canvas: CanvasViewCanvas;
+  canvas: Canvas;
 
   /**
    * Outer container element for the menu.

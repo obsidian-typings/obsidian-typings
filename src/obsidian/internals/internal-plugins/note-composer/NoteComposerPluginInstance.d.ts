@@ -11,7 +11,7 @@ import type {
 
 import type { LinkUpdate } from '../../link-update/LinkUpdate.d.ts';
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
-import type { HeadingInfo } from './HeadingInfo.d.ts';
+import type { HeadingSection } from './HeadingSection.d.ts';
 import type { NoteComposerPlugin } from './NoteComposerPlugin.d.ts';
 import type { NoteComposerPluginOptions } from './NoteComposerPluginOptions.d.ts';
 
@@ -100,7 +100,7 @@ export interface NoteComposerPluginInstance extends InternalPluginInstance<NoteC
    * @param content - The content of the note.
    * @returns The range, or `null`.
    */
-  getHeadingRange(file: TFile, line: number, content: string): HeadingInfo | null;
+  getHeadingRange(file: TFile, line: number, content: string): HeadingSection | null;
 
   /**
    * Get the updates for links of a note to a part that moves to another note.

@@ -7,8 +7,8 @@ import type {
 import type { SearchRelevance } from '../search-query/SearchRelevance.d.ts';
 import type { InfinityScroll } from './InfinityScroll.d.ts';
 import type { ResultDomItem } from './ResultDomItem.d.ts';
-import type { ResultDomResult } from './ResultDomResult.d.ts';
-import type { TreeNodeInfo } from './TreeNodeInfo.d.ts';
+import type { ResultDomMatches } from './ResultDomMatches.d.ts';
+import type { TreeNodeLayout } from './TreeNodeLayout.d.ts';
 import type { TreeNodeVChildren } from './TreeNodeVChildren.d.ts';
 
 /**
@@ -72,7 +72,7 @@ export interface ResultDom {
   /**
    * Layout information used by virtual scrolling.
    */
-  info: TreeNodeInfo;
+  info: TreeNodeLayout;
 
   /**
    * Spacer element used to maintain correct scroll height.
@@ -119,7 +119,7 @@ export interface ResultDom {
    * @param shouldShowTitle - Whether to show the file title.
    * @returns The created result DOM item.
    */
-  addResult(file: TFile, result: ResultDomResult, content: string, shouldShowTitle?: boolean): ResultDomItem;
+  addResult(file: TFile, result: ResultDomMatches, content: string, shouldShowTitle?: boolean): ResultDomItem;
 
   /**
    * Change which result item has focus.
