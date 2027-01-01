@@ -92,8 +92,22 @@ describe('evaluateBaseHeadless', () => {
     expect(after).toEqual(before);
   });
 
-  // It unloads a component it never loaded, which does nothing, so its render stays.
-  it.fails('should leave no element in the page', async () => {
+  it('should return entries whose values can be read after the render is gone', async () => {
+    const values = await evalInObsidian({
+      async callback({ app, lib }) {
+        const entries = await lib.implementations.evaluateBaseHeadless(
+          app,
+          'filters: file.path == this.file.path\nformulas:\n  double: 21 * 2\n',
+          'tasks/two.md'
+        );
+        return entries.map((entry) => [entry.getValue('file.name')?.toString(), entry.getValue('formula.double')?.toString()]);
+      }
+    });
+
+    expect(values).toEqual([['two', '42']]);
+  });
+
+  it('should leave no element in the page', async () => {
     const addedElementCount = await evalInObsidian({
       async callback({ app, lib }) {
         const elementsBefore = new Set(Array.from(document.body.children));
