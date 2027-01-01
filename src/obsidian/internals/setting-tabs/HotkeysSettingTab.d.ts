@@ -7,7 +7,7 @@ import type {
   SettingTab
 } from 'obsidian';
 
-import type { CustomArrayDict } from '../collections/CustomArrayDict.d.ts';
+import type { UniqueArrayMultimap } from '../collections/UniqueArrayMultimap.d.ts';
 import type { NativeSearch } from '../native-chrome/NativeSearch.d.ts';
 import type { HotkeysStatusFilter } from './HotkeysStatusFilter.d.ts';
 
@@ -59,7 +59,7 @@ export interface HotkeysSettingTab extends SettingTab {
   /**
    * Display names of the commands bound to each hotkey, keyed by the printed hotkey (e.g. `Ctrl + P`), rebuilt by {@link HotkeysSettingTab.recomputeConflicts}.
    */
-  hotkeyToCommands: CustomArrayDict<string>;
+  hotkeyToCommands: UniqueArrayMultimap<string>;
 
   /** The search field, as the native interface shows it. */
   nativeSearch: NativeSearch;

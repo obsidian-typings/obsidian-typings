@@ -5,11 +5,11 @@ import type {
 } from 'obsidian';
 
 import type { InternalPluginInstance } from '../InternalPluginInstance.d.ts';
-import type { WebviewerDBStore } from './WebviewerDBStore.d.ts';
 import type { WebviewerLocalOptions } from './WebviewerLocalOptions.d.ts';
 import type { WebviewerOpenUrlEventDetail } from './WebviewerOpenUrlEventDetail.d.ts';
 import type { WebviewerOptions } from './WebviewerOptions.d.ts';
 import type { WebviewerPlugin } from './WebviewerPlugin.d.ts';
+import type { WebviewerStore } from './WebviewerStore.d.ts';
 
 /**
  * Plugin instance for the web viewer, providing an embedded web browser within Obsidian.
@@ -24,7 +24,7 @@ export interface WebviewerPluginInstance extends InternalPluginInstance<Webviewe
   /**
    * Stored history items and cached fav icons.
    */
-  db: WebviewerDBStore;
+  db: WebviewerStore;
 
   /**
    * Whether this plugin is enabled by default.

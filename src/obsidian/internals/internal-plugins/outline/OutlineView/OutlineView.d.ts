@@ -12,7 +12,7 @@ import type { ViewType } from '../../../../implementations/constants/ViewType.d.
 import type { NavigationSearch } from '../../../components/NavigationSearch.d.ts';
 import type { ObsidianSearchQuery } from '../../../search-query/ObsidianSearchQuery.d.ts';
 import type { Tree } from '../../../tree/Tree.d.ts';
-import type { InfoFileView } from '../../../views/InfoFileView.d.ts';
+import type { FileDetailsView } from '../../../views/FileDetailsView.d.ts';
 import type { OutlinePluginInstance } from '../OutlinePluginInstance.d.ts';
 import type { OutlineTreeItem } from './OutlineTreeItem.d.ts';
 
@@ -22,7 +22,7 @@ import type { OutlineTreeItem } from './OutlineTreeItem.d.ts';
  * @public
  * @unofficial
  */
-export interface OutlineView extends InfoFileView {
+export interface OutlineView extends FileDetailsView {
   /** Highlighted heading element, or `null`. */
   activeEl: HTMLElement | null;
 

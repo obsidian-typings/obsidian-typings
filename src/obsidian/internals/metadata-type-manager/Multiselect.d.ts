@@ -1,4 +1,4 @@
-import type { MultiselectOptionContextMenuContext } from './MultiselectOptionContextMenuContext.d.ts';
+import type { MultiselectOptionElements } from './MultiselectOptionElements.d.ts';
 
 /**
  * {@link Multiselect} component.
@@ -111,7 +111,7 @@ export interface Multiselect {
   /**
    * The renderer for the options of the multiselect.
    */
-  optionRenderer?(value: string, ctx: MultiselectOptionContextMenuContext): void;
+  optionRenderer?(value: string, ctx: MultiselectOptionElements): void;
 
   /**
    * Prevent duplicates in the multiselect.
@@ -147,7 +147,7 @@ export interface Multiselect {
    * @param optionRenderer - the function to render the options.
    * @returns the multiselect.
    */
-  setOptionRenderer(optionRenderer: (value: string, ctx: MultiselectOptionContextMenuContext) => void): this;
+  setOptionRenderer(optionRenderer: (value: string, ctx: MultiselectOptionElements) => void): this;
 
   /**
    * The setup function for the input element of the multiselect.

@@ -1,7 +1,7 @@
 import type { Tree } from '../../tree/Tree.d.ts';
 import type { TreeCollapsibleItem } from '../../tree/TreeCollapsibleItem.d.ts';
 import type { TreeItem } from '../../tree/TreeItem.d.ts';
-import type { TreeNodeInfo } from '../../tree/TreeNodeInfo.d.ts';
+import type { TreeNodeLayout } from '../../tree/TreeNodeLayout.d.ts';
 import type { TreeNodeVChildren } from '../../tree/TreeNodeVChildren.d.ts';
 
 /**
@@ -18,7 +18,7 @@ export interface SyncGroupTreeItem extends TreeCollapsibleItem {
   id: 'older' | 'today' | 'week' | 'yesterday';
 
   /** Layout information used by the virtual scrolling system. */
-  info: TreeNodeInfo;
+  info: TreeNodeLayout;
 
   /** Virtual scrolling spacer. */
   pusherEl: HTMLElement;

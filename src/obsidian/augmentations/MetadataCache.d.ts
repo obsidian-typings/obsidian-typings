@@ -1,15 +1,15 @@
+import type { CachedMetadata } from 'obsidian';
+
 import type { getMetadataCacheConstructor } from '../implementations/constructors/augmentations/getMetadataCacheConstructor.d.ts';
-import type { CustomArrayDict } from '../internals/collections/CustomArrayDict.d.ts';
 import type { ItemQueue } from '../internals/collections/ItemQueue.d.ts';
+import type { UniqueArrayMultimap } from '../internals/collections/UniqueArrayMultimap.d.ts';
 import type { FileCacheEntry } from '../internals/FileCacheEntry.d.ts';
 import type { LinkChangeUpdate } from '../internals/link-update/LinkChangeUpdate.d.ts';
 import type { LinkUpdaters } from '../internals/link-update/LinkUpdaters.d.ts';
 import type { LinkSuggestion } from '../internals/LinkSuggestion.d.ts';
-import type { MetadataCacheBlockCache } from '../internals/metadata-cache-block-cache/MetadataCacheBlockCache.d.ts';
-import type { MetadataCacheFileCacheRecord } from '../internals/metadata-cache-records/MetadataCacheFileCacheRecord.d.ts';
-import type { MetadataCacheMetadataCacheRecord } from '../internals/metadata-cache-records/MetadataCacheMetadataCacheRecord.d.ts';
 import type { MetadataCacheWorkerMessage } from '../internals/MetadataCacheWorkerMessage.d.ts';
-import type { PromisedQueue } from '../internals/PromisedQueue.d.ts';
+import type { NoteBlocksCache } from '../internals/note-blocks-cache/NoteBlocksCache.d.ts';
+import type { PromiseQueue } from '../internals/PromiseQueue.d.ts';
 import type { PropertyInfo } from '../internals/PropertyInfo.d.ts';
 
 export {};
@@ -35,7 +35,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    blockCache: MetadataCacheBlockCache;
+    blockCache: NoteBlocksCache;
 
     /**
      * IndexedDB database
@@ -53,11 +53,11 @@ declare module 'obsidian' {
     didFinish: Debouncer<[], void>;
 
     /**
-     * File contents cache
+     * Mapping of file paths to their cache entry (hash, mtime, size).
      *
      * @unofficial
      */
-    fileCache: MetadataCacheFileCacheRecord;
+    fileCache: Record<string, FileCacheEntry>;
 
     /**
      * Whether the cache is fully loaded
@@ -92,7 +92,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    metadataCache: MetadataCacheMetadataCacheRecord;
+    metadataCache: Record<string, CachedMetadata>;
 
     /**
      * Callbacks to execute on cache clean
@@ -121,7 +121,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    uniqueFileLookup: CustomArrayDict<TFile>;
+    uniqueFileLookup: UniqueArrayMultimap<TFile>;
 
     /**
      * Contains all unresolved links. This object maps each source file to an object of unknown destinations with count.
@@ -178,7 +178,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    workQueue: PromisedQueue;
+    workQueue: PromiseQueue;
 
     /**
      * Called by preload() which is in turn called by initialize()
@@ -292,7 +292,7 @@ declare module 'obsidian' {
      * @returns The backlinks for the file.
      * @unofficial
      */
-    getBacklinksForFile(file: TFile): CustomArrayDict<Reference>;
+    getBacklinksForFile(file: TFile): UniqueArrayMultimap<Reference>;
 
     /**
      * Get the cached metadata for a path.
@@ -713,7 +713,7 @@ declare module 'obsidian' {
      * @returns A promise that resolves when all updates have been applied.
      * @unofficial
      */
-    updateInternalLinks(updates: CustomArrayDict<LinkChangeUpdate>): Promise<void>;
+    updateInternalLinks(updates: UniqueArrayMultimap<LinkChangeUpdate>): Promise<void>;
 
     /**
      * Re-queue for link resolution every file that links to any of the changed names.

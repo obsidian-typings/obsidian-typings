@@ -1,5 +1,5 @@
 import type { ViewType } from '../../../implementations/constants/ViewType.d.ts';
-import type { InfoFileView } from '../../views/InfoFileView.d.ts';
+import type { FileDetailsView } from '../../views/FileDetailsView.d.ts';
 import type { BacklinkComponent } from './BacklinkComponent.d.ts';
 
 /**
@@ -8,7 +8,7 @@ import type { BacklinkComponent } from './BacklinkComponent.d.ts';
  * @public
  * @unofficial
  */
-export interface BacklinkView extends InfoFileView {
+export interface BacklinkView extends FileDetailsView {
   /**
    * The backlink component rendering linked and unlinked mentions.
    */

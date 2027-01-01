@@ -3,7 +3,7 @@ import type {
   TFile
 } from 'obsidian';
 
-import type { ResultDomResult } from '../tree/ResultDomResult.d.ts';
+import type { ResultDomMatches } from '../tree/ResultDomMatches.d.ts';
 import type { SearchMatcher } from './SearchMatcher.d.ts';
 
 /**
@@ -41,5 +41,5 @@ export interface SearchRelevance {
    * @param content - The file's content.
    * @returns The relevance score.
    */
-  score(file: TFile, result: ResultDomResult, content: string): number;
+  score(file: TFile, result: ResultDomMatches, content: string): number;
 }

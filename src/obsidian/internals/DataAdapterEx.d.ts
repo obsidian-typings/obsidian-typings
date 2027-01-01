@@ -1,8 +1,8 @@
 import type { DataAdapter } from 'obsidian';
 
-import type { DataAdapterFilesRecord } from './data-adapter-records/DataAdapterFilesRecord.d.ts';
+import type { FileEntry } from './FileEntry.d.ts';
 import type { FileSystemWatchHandler } from './FileSystemWatchHandler.d.ts';
-import type { PromisedQueue } from './PromisedQueue.d.ts';
+import type { PromiseQueue } from './PromiseQueue.d.ts';
 
 /**
  * Common members for {@link obsidian#CapacitorAdapter} and {@link obsidian#FileSystemAdapter}.
@@ -10,7 +10,7 @@ import type { PromisedQueue } from './PromisedQueue.d.ts';
  * @public
  * @unofficial
  */
-export interface DataAdapterEx extends DataAdapter, PromisedQueue {
+export interface DataAdapterEx extends DataAdapter, PromiseQueue {
   /**
    * Base OS path for the vault (e.g. `/home/user/vault`, or `C:\Users\user\documents\vault`).
    */
@@ -19,7 +19,7 @@ export interface DataAdapterEx extends DataAdapter, PromisedQueue {
   /**
    * Mapping of file/folder path to vault entry, includes non-MD files.
    */
-  files: DataAdapterFilesRecord;
+  files: Record<string, FileEntry>;
 
   /**
    * Handles vault events.

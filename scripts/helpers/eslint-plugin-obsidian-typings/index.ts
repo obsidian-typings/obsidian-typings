@@ -2,6 +2,7 @@ import { augmentationMemberTags } from './augmentation-member-tags.ts';
 import { constructorGetterPlacement } from './constructor-getter-placement.ts';
 import { fileExtension } from './file-extension.ts';
 import { importExtensions } from './import-extensions.ts';
+import { internalTypeName } from './internal-type-name.ts';
 import { internalsInterfaceTags } from './internals-interface-tags.ts';
 import { jsdocBalancedCodeFences } from './jsdoc-balanced-code-fences.ts';
 import { jsdocEmptyLineBeforeTags } from './jsdoc-empty-line-before-tags.ts';
@@ -29,6 +30,7 @@ export const obsidianTypingsPlugin = {
     'import-extensions': toEslintRule(importExtensions),
     'jsdoc-balanced-code-fences': toEslintRule(jsdocBalancedCodeFences),
     'jsdoc-empty-line-before-tags': toEslintRule(jsdocEmptyLineBeforeTags),
+    'internal-type-name': toEslintRule(internalTypeName),
     'internals-interface-tags': toEslintRule(internalsInterfaceTags),
     'no-declare-module-in-internals': toEslintRule(noDeclareModuleInInternals),
     'no-inherit-doc-tag': toEslintRule(noInheritDocTag),

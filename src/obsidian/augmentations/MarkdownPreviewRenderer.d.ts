@@ -1,7 +1,7 @@
 import type { getMarkdownPreviewRendererConstructor } from '../implementations/constructors/augmentations/getMarkdownPreviewRendererConstructor.d.ts';
 import type { CodeBlockPostProcessorHandler } from '../internals/CodeBlockPostProcessorHandler.d.ts';
-import type { DomEventsHandlers } from '../internals/DomEventsHandlers.d.ts';
 import type { FoldInfo } from '../internals/FoldInfo.d.ts';
+import type { LinkEventHandlers } from '../internals/LinkEventHandlers.d.ts';
 import type { MarkdownPreviewParseResult } from '../internals/markdown-preview/MarkdownPreviewParseResult.d.ts';
 import type { MarkdownPreviewRendererOwner } from '../internals/markdown-preview/MarkdownPreviewRendererOwner.d.ts';
 import type { RendererSectionHighlightRange } from '../internals/markdown-preview/RendererSectionHighlightRange.d.ts';
@@ -310,7 +310,7 @@ declare module 'obsidian' {
      */
     constructor__?(
       owner: MarkdownPreviewRendererOwner,
-      domEventsHandlers: DomEventsHandlers,
+      domEventsHandlers: LinkEventHandlers,
       containerEl: HTMLElement,
       workerPath: string,
       observeInsertion?: boolean
@@ -732,7 +732,7 @@ declare module 'obsidian' {
      */
     function registerDomEvents(
       el: HTMLElement,
-      handlers: DomEventsHandlers,
+      handlers: LinkEventHandlers,
       childElFn?: (childEl: HTMLElement) => boolean
     ): void;
 

@@ -19,6 +19,48 @@ import tseslint from 'typescript-eslint';
 
 import { obsidianTypingsPlugin } from './helpers/eslint-plugin-obsidian-typings/index.ts';
 
+/*
+ * The names of internal types that the rule `internal-type-name` lets through although they hold a word that says
+ * nothing or say a word twice. Each was reviewed: Obsidian itself uses the word, or the word tells the type from
+ * another one. `PluginsPluginsRecord` is the documented extension point for the types of other plugins. Before a name
+ * joins them, read `.agents/docs/type-names.md` on `main`.
+ */
+const reviewedInternalTypeNames = [
+  'BasesTableColumnInfo',
+  'BasesTableResizeInfo',
+  'BuiltInViewType',
+  'CanvasDataManager',
+  'CanvasNodeUnknownData',
+  'ComponentHostWidgetType',
+  'CustomCSS',
+  'DataAdapterEx',
+  'EditorFormattingInfo',
+  'EditorFormattingType',
+  'FileSuggestModalFileSuggestion',
+  'FoldInfo',
+  'GraphColorGroupOptionsGroup',
+  'GraphData',
+  'GraphNodeData',
+  'MarkdownViewSetViewOptions',
+  'MobileCustomKeyboard',
+  'MobileFileInfo',
+  'MobileFileInfoRenderer',
+  'ObsidianDOM',
+  'ObsidianSearchQuery',
+  'ObsidianTouchEvent',
+  'ObsidianTouchEventRegisterCallback',
+  'ObsidianWidgetType',
+  'PlatformEx',
+  'PluginsPluginsRecord',
+  'PropertyInfo',
+  'PropertyPropertyWidgetComponent',
+  'PropertyWidgetType',
+  'PublishCustomUrl',
+  'TypeInfo',
+  'UnknownPropertyWidgetComponent',
+  'UnknownView'
+];
+
 const gitignorePath = resolve(import.meta.dirname, '..', '.gitignore');
 
 const sourceFiles = ['src/**/*.ts', 'src/**/*.d.ts', 'integrations/**/*.d.ts'];
@@ -464,6 +506,7 @@ function getObsidianTypingsConfigs(): Linter.Config[] {
         'obsidian-typings/constructor-getter-placement': 'error',
         'obsidian-typings/file-extension': 'error',
         'obsidian-typings/import-extensions': 'error',
+        'obsidian-typings/internal-type-name': ['error', { allow: reviewedInternalTypeNames }],
         'obsidian-typings/internals-interface-tags': 'error',
         'obsidian-typings/jsdoc-balanced-code-fences': 'error',
         'obsidian-typings/jsdoc-empty-line-before-tags': 'error',

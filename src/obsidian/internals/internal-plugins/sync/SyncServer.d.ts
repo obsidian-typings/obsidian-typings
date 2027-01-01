@@ -1,5 +1,5 @@
 import type { PromiseWithResolvers } from '../../collections/PromiseWithResolvers.d.ts';
-import type { PromisedQueue } from '../../PromisedQueue.d.ts';
+import type { PromiseQueue } from '../../PromiseQueue.d.ts';
 import type { SyncEncryptionProvider } from './SyncEncryptionProvider.d.ts';
 import type { SyncHistory } from './SyncHistory.d.ts';
 import type { SyncHistoryItem } from './SyncHistoryItem.d.ts';
@@ -36,7 +36,7 @@ export interface SyncServer {
   lastNetworkRequestTs: number;
 
   /** Runs the handling of server announcements one at a time. */
-  notifyQueue: PromisedQueue;
+  notifyQueue: PromiseQueue;
 
   /** Called when an open connection closes. */
   onDisconnect: (() => void) | null;
@@ -45,7 +45,7 @@ export interface SyncServer {
   perFileMax: number;
 
   /** Runs the requests one at a time. */
-  queue: PromisedQueue;
+  queue: PromiseQueue;
 
   /** The pending wait for a response. */
   responsePromise?: null | PromiseWithResolvers<unknown>;

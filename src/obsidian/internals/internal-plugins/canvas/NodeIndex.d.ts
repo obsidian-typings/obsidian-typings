@@ -1,6 +1,6 @@
-import type { CanvasViewCanvasNode } from './CanvasViewCanvasNode.d.ts';
-import type { EdgeIndexBase } from './EdgeIndexBase.d.ts';
-import type { NodeIndexData } from './NodeIndexData.d.ts';
+import type { CanvasItemIndex } from './CanvasItemIndex.d.ts';
+import type { CanvasNode } from './CanvasNode.d.ts';
+import type { RBushNode } from './RBushNode.d.ts';
 
 /**
  * Spatial index (R-tree) for efficient hit-testing and spatial queries on canvas nodes.
@@ -8,7 +8,7 @@ import type { NodeIndexData } from './NodeIndexData.d.ts';
  * @public
  * @unofficial
  */
-export interface NodeIndex extends EdgeIndexBase {
+export interface NodeIndex extends CanvasItemIndex {
   /**
    * Maximum number of entries per R-tree node before splitting.
    */
@@ -22,7 +22,7 @@ export interface NodeIndex extends EdgeIndexBase {
   /**
    * Root data node of the R-tree.
    */
-  data: NodeIndexData;
+  data: RBushNode<CanvasNode>;
 
   /**
    * Compare two nodes by their X coordinate for sorting.
@@ -31,7 +31,7 @@ export interface NodeIndex extends EdgeIndexBase {
    * @param b - The second node.
    * @returns The difference of the two coordinates.
    */
-  compareMinX(a: CanvasViewCanvasNode, b: CanvasViewCanvasNode): number;
+  compareMinX(a: CanvasNode, b: CanvasNode): number;
 
   /**
    * Compare two nodes by their Y coordinate for sorting.
@@ -40,5 +40,5 @@ export interface NodeIndex extends EdgeIndexBase {
    * @param b - The second node.
    * @returns The difference of the two coordinates.
    */
-  compareMinY(a: CanvasViewCanvasNode, b: CanvasViewCanvasNode): number;
+  compareMinY(a: CanvasNode, b: CanvasNode): number;
 }

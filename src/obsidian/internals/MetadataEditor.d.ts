@@ -5,9 +5,9 @@ import type {
   MarkdownView
 } from 'obsidian';
 
-import type { FocusMode } from './FocusMode.d.ts';
+import type { FocusSelection } from './FocusSelection.d.ts';
 import type { MetadataEditorProperty } from './MetadataEditorProperty.d.ts';
-import type { PropertyEntryData } from './PropertyEntryData.d.ts';
+import type { PropertyEntry } from './PropertyEntry.d.ts';
 
 /**
  * Editor component for managing frontmatter property fields in a markdown view.
@@ -69,7 +69,7 @@ export interface MetadataEditor extends Component {
   /**
    * All properties existing in the metadata editor.
    */
-  properties: PropertyEntryData<unknown>[];
+  properties: PropertyEntry<unknown>[];
 
   /**
    * Element containing all property elements.
@@ -136,7 +136,7 @@ export interface MetadataEditor extends Component {
    * @param value - Value to focus.
    * @param mode - Focus mode.
    */
-  focusValue(value: string, mode: FocusMode): void;
+  focusValue(value: string, mode: FocusSelection): void;
 
   /**
    * Handle copy event on selection and serialize properties.
@@ -224,7 +224,7 @@ export interface MetadataEditor extends Component {
    * @param index - Target index position.
    * @returns The result of the reorder operation.
    */
-  reorderKey(entry: PropertyEntryData<unknown>, index: number): unknown;
+  reorderKey(entry: PropertyEntry<unknown>, index: number): unknown;
 
   /**
    * Serialize the properties and save frontmatter.
