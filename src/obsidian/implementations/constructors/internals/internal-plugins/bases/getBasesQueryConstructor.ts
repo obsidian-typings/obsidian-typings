@@ -21,6 +21,7 @@ import { getBasesControllerFromRender } from '../../../../functions/getBasesCont
  */
 export async function getBasesQueryConstructor(app: App): Promise<BasesQueryConstructor> {
   const component = new Component();
+  component.load();
   try {
     const controller = await getBasesControllerFromRender(app, 'views: []\n', 'getBasesQueryConstructor.base', component);
     const query = controller.query;

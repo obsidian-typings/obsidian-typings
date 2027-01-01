@@ -89,6 +89,7 @@ export async function evaluateBaseHeadless(app: App, baseOrContent: string | TFi
   }
 
   const component = new Component();
+  component.load();
   try {
     const controller = await getBasesControllerFromRender(app, content, querySourcePath, component);
 
