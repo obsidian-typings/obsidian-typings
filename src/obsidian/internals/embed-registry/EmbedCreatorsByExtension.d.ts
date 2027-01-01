@@ -2,6 +2,7 @@ import type { TFile } from 'obsidian';
 
 import type { FileExtension } from '../../implementations/constants/FileExtension.d.ts';
 import type { EmbedAudioComponent } from './EmbedAudioComponent.d.ts';
+import type { EmbedBaseComponent } from './EmbedBaseComponent.d.ts';
 import type { EmbedCanvasComponent } from './EmbedCanvasComponent.d.ts';
 import type { EmbedContext } from './EmbedContext.d.ts';
 import type { EmbedCreator } from './EmbedCreator.d.ts';
@@ -26,6 +27,11 @@ export interface EmbedCreatorsByExtension extends Record<string, EmbedCreator> {
    * Creates an embed component for an AVIF file.
    */
   [FileExtension.avif](context: EmbedContext, file: TFile): EmbedImageComponent;
+
+  /**
+   * Creates an embed component for a base file. The subpath is the name of the view to show.
+   */
+  [FileExtension.base](context: EmbedContext, file: TFile, subpath?: string): EmbedBaseComponent;
 
   /**
    * Creates an embed component for a BMP file.
