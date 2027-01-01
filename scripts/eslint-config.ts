@@ -25,10 +25,11 @@ const sourceFiles = ['src/**/*.ts', 'src/**/*.d.ts', 'integrations/**/*.d.ts'];
 const declarationFiles = ['src/**/*.d.ts', 'integrations/**/*.d.ts'];
 
 /*
- * The repo's own tooling: the build scripts and the configuration files at the root. This is the scope the shared
- * configuration is applied to, and nothing else.
+ * The repo's own tooling: the build scripts, the tests of the implementations and the configuration files at the root.
+ * This is the scope the shared configuration is applied to, and nothing else.
  */
-const toolingFiles = ['*.mts', '*.ts', 'scripts/**/*.ts'];
+const implementationTestFiles = 'implementation-tests/**/*.ts';
+const toolingFiles = ['*.mts', '*.ts', implementationTestFiles, 'scripts/**/*.ts'];
 
 // The oldest Obsidian installer that still receives app updates is the update manifest's `minimumVersion`, 1.1.9
 // (https://github.com/obsidianmd/obsidian-releases/blob/master/desktop-releases.json, checked 2026-11-12).
@@ -82,7 +83,10 @@ export const config: Linter.Config[] = defineConfig([
                 'no-magic-numbers': 'off'
               }
             }
-          ])
+          ]),
+        editContext(context) {
+          context.testFiles.push(implementationTestFiles);
+        }
       })
     ],
     files: toolingFiles

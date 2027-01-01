@@ -27,6 +27,7 @@
   "include": [
     "./*.mts",
     "./*.ts",
+    "./implementation-tests/**/*.ts",
     "./scripts/**/*.ts",
     "./src/**/*.ts"
   ]
