@@ -1,5 +1,5 @@
 import type { BBox } from './BBox.d.ts';
-import type { CanvasViewCanvas } from './CanvasViewCanvas.d.ts';
+import type { Canvas } from './Canvas.d.ts';
 
 /**
  * Manages the visual selection state on the canvas, including selection bounds and resize handles.
@@ -16,7 +16,7 @@ export interface CanvasSelection {
   /**
    * Reference to the parent canvas instance.
    */
-  canvas: CanvasViewCanvas;
+  canvas: Canvas;
 
   /**
    * Array of resize handle elements around the selection.

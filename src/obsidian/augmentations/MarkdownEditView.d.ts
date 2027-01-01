@@ -5,7 +5,7 @@ import type { ExtractConstructor } from '../internals/constructors/ExtractConstr
 import type { FoldInfo } from '../internals/FoldInfo.d.ts';
 import type { MarkdownEditViewEphemeralState } from '../internals/MarkdownEditViewEphemeralState.d.ts';
 import type { MarkdownScrollableEditView } from '../internals/MarkdownScrollableEditView.d.ts';
-import type { SetHighlightMatch } from '../internals/SetHighlightMatch.d.ts';
+import type { SetHighlightOptions } from '../internals/SetHighlightOptions.d.ts';
 
 export {};
 
@@ -236,7 +236,7 @@ declare module 'obsidian' {
      * @param match - The match to highlight.
      * @unofficial
      */
-    setHighlight(match: SetHighlightMatch): void;
+    setHighlight(match: SetHighlightOptions): void;
 
     /**
      * Set the state of the editor (applies selections, scrolls, ...).

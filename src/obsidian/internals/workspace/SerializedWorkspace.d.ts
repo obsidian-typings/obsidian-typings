@@ -1,4 +1,4 @@
-import type { LeafEntry } from '../LeafEntry.d.ts';
+import type { SerializedWorkspaceNode } from '../SerializedWorkspaceNode.d.ts';
 import type { SerializedWorkspaceLeftRibbon } from './SerializedWorkspaceLeftRibbon.d.ts';
 
 /**
@@ -21,7 +21,7 @@ export interface SerializedWorkspace {
   /**
    * Left opened leaf.
    */
-  left: LeafEntry;
+  left: SerializedWorkspaceNode;
 
   /**
    * Left ribbon.
@@ -31,10 +31,10 @@ export interface SerializedWorkspace {
   /**
    * Main (center) workspace leaf.
    */
-  main: LeafEntry;
+  main: SerializedWorkspaceNode;
 
   /**
    * Right opened leaf.
    */
-  right: LeafEntry;
+  right: SerializedWorkspaceNode;
 }

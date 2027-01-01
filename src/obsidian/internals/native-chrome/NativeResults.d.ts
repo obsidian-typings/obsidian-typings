@@ -1,7 +1,7 @@
 import type { Menu } from 'obsidian';
 
+import type { SuggestionChooser } from '../SuggestionChooser.d.ts';
 import type { SuggestionRow } from '../SuggestionRow.d.ts';
-import type { SuggestModalChooser } from '../SuggestModalChooser.d.ts';
 import type { NativePromptAction } from './NativePromptAction.d.ts';
 import type { NativeResultsPrompt } from './NativeResultsPrompt.d.ts';
 import type { NativeRowsFollower } from './NativeRowsFollower.d.ts';
@@ -14,7 +14,7 @@ import type { NativeRowsFollower } from './NativeRowsFollower.d.ts';
  */
 export interface NativeResults {
   /** The chooser of the prompt, whose rows are shown. */
-  chooser: SuggestModalChooser<unknown, unknown>;
+  chooser: SuggestionChooser<unknown, unknown>;
 
   /** Receives the changes while the results are shown natively. */
   follower: NativeRowsFollower | null;

@@ -5,11 +5,11 @@ import type {
 } from 'obsidian';
 
 import type { getViewRegistryConstructor } from '../../implementations/constructors/internals/getViewRegistryConstructor.d.ts';
+import type { BuiltInViewsByType } from '../views/BuiltInViewsByType.d.ts';
+import type { BuiltInViewType } from '../views/BuiltInViewType.d.ts';
 import type { TypedViewCreator } from '../views/TypedViewCreator.d.ts';
-import type { ViewTypeType } from '../views/ViewTypeType.d.ts';
-import type { ViewTypeViewMapping } from '../views/ViewTypeViewMapping.d.ts';
-import type { ViewRegistryTypeByExtensionRecord } from './ViewRegistryTypeByExtensionRecord.d.ts';
-import type { ViewRegistryViewByTypeRecord } from './ViewRegistryViewByTypeRecord.d.ts';
+import type { ViewCreatorsByType } from './ViewCreatorsByType.d.ts';
+import type { ViewTypesByExtension } from './ViewTypesByExtension.d.ts';
 
 /**
  * Registry that maps view types to their constructors and file extensions to view types.
@@ -21,12 +21,12 @@ export interface ViewRegistry extends Events {
   /**
    * Mapping of file extensions to view type.
    */
-  typeByExtension: ViewRegistryTypeByExtensionRecord;
+  typeByExtension: ViewTypesByExtension;
 
   /**
    * Mapping of view type to view constructor.
    */
-  viewByType: ViewRegistryViewByTypeRecord;
+  viewByType: ViewCreatorsByType;
 
   /**
    * Constructor.
@@ -59,9 +59,9 @@ export interface ViewRegistry extends Events {
    * @param type - The view type identifier.
    * @returns The typed view creator function, or `undefined` if not registered.
    */
-  getViewCreatorByType<TViewType extends ViewTypeType>(
+  getViewCreatorByType<TViewType extends BuiltInViewType>(
     type: TViewType
-  ): TypedViewCreator<ViewTypeViewMapping[TViewType]> | undefined;
+  ): TypedViewCreator<BuiltInViewsByType[TViewType]> | undefined;
 
   /**
    * Check whether a view type is registered.

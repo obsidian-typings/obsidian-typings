@@ -11,9 +11,7 @@ import type { PropertyInfo } from '../PropertyInfo.d.ts';
 import type { PropertyWidget } from '../PropertyWidget.d.ts';
 import type { PropertyWidgetEntry } from '../PropertyWidgetEntry.d.ts';
 import type { PropertyWidgetType } from '../PropertyWidgetType.d.ts';
-import type { MetadataTypeManagerPropertiesRecord } from './MetadataTypeManagerPropertiesRecord.d.ts';
-import type { MetadataTypeManagerRegisteredTypeWidgetsRecord } from './MetadataTypeManagerRegisteredTypeWidgetsRecord.d.ts';
-import type { MetadataTypeManagerTypesRecord } from './MetadataTypeManagerTypesRecord.d.ts';
+import type { PropertyWidgetsByType } from './PropertyWidgetsByType.d.ts';
 import type { TypeInfo } from './TypeInfo.d.ts';
 
 /**
@@ -34,9 +32,9 @@ export interface MetadataTypeManager extends Events {
   app: App;
 
   /**
-   * Associated widget types for each property.
+   * Mapping of property names to their assigned widget.
    */
-  assignedWidgets: MetadataTypeManagerTypesRecord;
+  assignedWidgets: Record<string, PropertyWidgetEntry>;
 
   /**
    * Unix timestamp of the last save
@@ -52,14 +50,14 @@ export interface MetadataTypeManager extends Events {
   pluginTypes: Map<string, Map<string, PropertyWidgetEntry>>;
 
   /**
-   * Registered properties of the vault.
+   * Registered properties of the vault, keyed by property name.
    */
-  properties: MetadataTypeManagerPropertiesRecord;
+  properties: Record<string, PropertyInfo>;
 
   /**
    * Registered type widgets.
    */
-  registeredTypeWidgets: MetadataTypeManagerRegisteredTypeWidgetsRecord;
+  registeredTypeWidgets: PropertyWidgetsByType;
 
   /** Debounced {@link MetadataTypeManager.rebuildProperties}. */
   requestRebuildProperties: Debouncer<[], void>;

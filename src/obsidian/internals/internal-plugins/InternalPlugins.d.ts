@@ -7,11 +7,10 @@ import type {
 
 import type { getInternalPluginsConstructor } from '../../implementations/constructors/internals/internal-plugins/getInternalPluginsConstructor.d.ts';
 import type { InternalPlugin } from './InternalPlugin.d.ts';
+import type { InternalPluginId } from './InternalPluginId.d.ts';
 import type { InternalPluginInstance } from './InternalPluginInstance.d.ts';
-import type { InternalPluginNameInstancesMapping } from './InternalPluginNameInstancesMapping.d.ts';
-import type { InternalPluginNamePluginsMapping } from './InternalPluginNamePluginsMapping.d.ts';
-import type { InternalPluginNameType } from './InternalPluginNameType.d.ts';
-import type { InternalPluginsConfigRecord } from './InternalPluginsConfigRecord.d.ts';
+import type { InternalPluginInstancesById } from './InternalPluginInstancesById.d.ts';
+import type { InternalPluginsById } from './InternalPluginsById.d.ts';
 
 /**
  * Manager for all internal (core) plugins, handling registration, enabling, and configuration.
@@ -26,16 +25,16 @@ export interface InternalPlugins extends Events {
   app: App;
 
   /**
-   * Mapping of whether an internal plugin is enabled.
+   * Mapping of internal plugin ids to whether the plugin is enabled.
    */
-  config: InternalPluginsConfigRecord;
+  config: Record<InternalPluginId, boolean>;
 
   /**
    * {@link obsidian#Plugin} configs for internal plugins.
    *
    * @remark Prefer usage of getPluginById to access a plugin.
    */
-  plugins: InternalPluginNamePluginsMapping;
+  plugins: InternalPluginsById;
 
   /**
    * Request save of plugin configs.
@@ -66,7 +65,7 @@ export interface InternalPlugins extends Events {
    * @param id - ID of the plugin to get.
    * @returns The plugin instance, or `null` if not enabled.
    */
-  getEnabledPluginById<ID extends InternalPluginNameType>(id: ID): InternalPluginNameInstancesMapping[ID] | null;
+  getEnabledPluginById<ID extends InternalPluginId>(id: ID): InternalPluginInstancesById[ID] | null;
 
   /**
    * Get all enabled internal plugins.
@@ -81,7 +80,7 @@ export interface InternalPlugins extends Events {
    * @param id - ID of the plugin to get.
    * @returns The internal plugin, or `null` if not found.
    */
-  getPluginById<ID extends InternalPluginNameType>(id: ID): InternalPluginNamePluginsMapping[ID] | null;
+  getPluginById<ID extends InternalPluginId>(id: ID): InternalPluginsById[ID] | null;
 
   /**
    * Load and register an internal plugin instance.

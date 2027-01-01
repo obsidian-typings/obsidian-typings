@@ -1,4 +1,4 @@
-import type { CanvasViewCanvas } from './CanvasViewCanvas.d.ts';
+import type { Canvas } from './Canvas.d.ts';
 
 /**
  * Layer that handles user interactions with canvas nodes, such as resizing and connecting.
@@ -10,7 +10,7 @@ export interface NodeInteractionLayer {
   /**
    * Reference to the parent canvas instance.
    */
-  canvas: CanvasViewCanvas;
+  canvas: Canvas;
 
   /**
    * HTML element used for rendering interaction handles.

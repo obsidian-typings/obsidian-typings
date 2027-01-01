@@ -1,4 +1,3 @@
-import type { AppVaultConfigHotkeysRecord } from './AppVaultConfigHotkeysRecord.d.ts';
 import type { PdfExportSettings } from './PdfExportSettings.d.ts';
 
 /**
@@ -106,11 +105,11 @@ export interface AppVaultConfig {
   foldIndent?: boolean | true;
 
   /**
-   * Hotkeys.
+   * Hotkeys, keyed by hotkey id.
    *
    * @deprecated Likely not used anymore.
    */
-  hotkeys?: AppVaultConfigHotkeysRecord;
+  hotkeys?: Record<string, string>;
 
   /**
    * Appearance &gt; Interface font.

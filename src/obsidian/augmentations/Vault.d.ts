@@ -1,11 +1,12 @@
+import type { TAbstractFile } from 'obsidian';
+
 import type { getVaultConstructor } from '../implementations/constructors/augmentations/getVaultConstructor.d.ts';
 import type { AppVaultAppearanceConfig } from '../internals/app-vault-config/AppVaultAppearanceConfig.d.ts';
 import type { AppVaultConfig } from '../internals/app-vault-config/AppVaultConfig.d.ts';
-import type { ConfigItem } from '../internals/ConfigItem.d.ts';
+import type { AppVaultConfigKey } from '../internals/AppVaultConfigKey.d.ts';
 import type { ExternalFileManager } from '../internals/external-files/ExternalFileManager.d.ts';
 import type { FileSystemWatchHandler } from '../internals/FileSystemWatchHandler.d.ts';
-import type { PromisedQueue } from '../internals/PromisedQueue.d.ts';
-import type { VaultFileMapRecord } from '../internals/VaultFileMapRecord.d.ts';
+import type { PromiseQueue } from '../internals/PromiseQueue.d.ts';
 
 export {};
 
@@ -54,7 +55,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    configQueue: PromisedQueue;
+    configQueue: PromiseQueue;
 
     /**
      * Manager for files outside the vault.
@@ -68,7 +69,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    fileMap: VaultFileMapRecord;
+    fileMap: Record<string, TAbstractFile>;
 
     /**
      * Listener for all events on the vault
@@ -378,7 +379,7 @@ declare module 'obsidian' {
      * @remark Default value will be selected if config value was not manually changed.
      * @unofficial
      */
-    getConfig($string: ConfigItem): unknown;
+    getConfig($string: AppVaultConfigKey): unknown;
 
     /**
      * Get path to config file (relative to vault root).
@@ -785,7 +786,7 @@ declare module 'obsidian' {
      * @param value Value to set.
      * @unofficial
      */
-    setConfig(key: ConfigItem, value: unknown): void;
+    setConfig(key: AppVaultConfigKey, value: unknown): void;
 
     /**
      * Set where the config files are stored (relative to vault root).

@@ -3,11 +3,11 @@ import type {
   Component
 } from 'obsidian';
 
-import type { FocusMode } from './FocusMode.d.ts';
+import type { FocusSelection } from './FocusSelection.d.ts';
 import type { PropertyWidgetComponentBase } from './metadata-type-manager/PropertyWidgetComponentBase.d.ts';
 import type { TypeInfo } from './metadata-type-manager/TypeInfo.d.ts';
 import type { MetadataEditor } from './MetadataEditor.d.ts';
-import type { PropertyEntryData } from './PropertyEntryData.d.ts';
+import type { PropertyEntry } from './PropertyEntry.d.ts';
 
 /**
  * Component representing a single property field in the metadata editor.
@@ -29,7 +29,7 @@ export interface MetadataEditorProperty extends Component {
   /**
    * Entry information for the property.
    */
-  entry: PropertyEntryData<unknown>;
+  entry: PropertyEntry<unknown>;
 
   /**
    * Icon element of the property.
@@ -86,7 +86,7 @@ export interface MetadataEditorProperty extends Component {
    *
    * @param mode - Focus mode.
    */
-  focusValue(mode?: FocusMode): void;
+  focusValue(mode?: FocusSelection): void;
 
   /**
    * Reveal the property menu on click event.
@@ -127,7 +127,7 @@ export interface MetadataEditorProperty extends Component {
    * @param checkErrors - Whether to check for errors.
    * @param useExpectedType - Whether to use the expected type.
    */
-  renderProperty(entry: PropertyEntryData<unknown>, checkErrors?: boolean, useExpectedType?: boolean): void;
+  renderProperty(entry: PropertyEntry<unknown>, checkErrors?: boolean, useExpectedType?: boolean): void;
 
   /**
    * Set the selected class of property.

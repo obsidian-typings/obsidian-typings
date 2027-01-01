@@ -1,5 +1,6 @@
-import type { EdgeIndexBase } from './EdgeIndexBase.d.ts';
-import type { EdgeIndexData } from './EdgeIndexData.d.ts';
+import type { CanvasEdge } from './CanvasEdge.d.ts';
+import type { CanvasItemIndex } from './CanvasItemIndex.d.ts';
+import type { RBushNode } from './RBushNode.d.ts';
 
 /**
  * Spatial index (R-tree) for efficient hit-testing and spatial queries on canvas edges.
@@ -7,7 +8,7 @@ import type { EdgeIndexData } from './EdgeIndexData.d.ts';
  * @public
  * @unofficial
  */
-export interface EdgeIndex extends EdgeIndexBase {
+export interface EdgeIndex extends CanvasItemIndex {
   /**
    * Maximum number of entries per R-tree node before splitting.
    */
@@ -21,7 +22,7 @@ export interface EdgeIndex extends EdgeIndexBase {
   /**
    * Root data node of the R-tree.
    */
-  data: EdgeIndexData;
+  data: RBushNode<CanvasEdge>;
 
   /**
    * Compare two items by their minimum X coordinate for sorting.

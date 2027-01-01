@@ -14,7 +14,7 @@ import type { ControlButtonGroup } from './controls/ControlButtonGroup.d.ts';
 import type { ControlButtonMenu } from './controls/ControlButtonMenu.d.ts';
 import type { ControlButtonOptions } from './controls/ControlButtonOptions.d.ts';
 import type { MobileCustomKeyboard } from './mobile-toolbar/MobileCustomKeyboard.d.ts';
-import type { MobileToolbarBar } from './mobile-toolbar/MobileToolbarBar.d.ts';
+import type { MobileToolbarButtons } from './mobile-toolbar/MobileToolbarButtons.d.ts';
 import type { MobileToolbarCommandButtonOptions } from './mobile-toolbar/MobileToolbarCommandButtonOptions.d.ts';
 import type { MobileToolbarEditorContext } from './mobile-toolbar/MobileToolbarEditorContext.d.ts';
 import type { MobileToolbarLayout } from './mobile-toolbar/MobileToolbarLayout.d.ts';
@@ -36,7 +36,7 @@ export interface MobileToolbar {
   attachMenu: ControlButtonMenu;
 
   /** The buttons of {@link MobileToolbar.barEl}, or `null` until the toolbar is compiled. */
-  bar: MobileToolbarBar | null;
+  bar: MobileToolbarButtons | null;
 
   /** The element that holds the buttons in the mobile app. It is `null` when the desktop app emulates a mobile device. */
   barEl: HTMLDivElement | null;
@@ -156,7 +156,7 @@ export interface MobileToolbar {
    *
    * @returns The buttons, or `null` outside the mobile app.
    */
-  createBar(): MobileToolbarBar | null;
+  createBar(): MobileToolbarButtons | null;
 
   /**
    * Create a button.

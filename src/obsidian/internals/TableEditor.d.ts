@@ -11,16 +11,16 @@ import type {
   Menu
 } from 'obsidian';
 
-import type { CellDirection } from './CellDirection.d.ts';
-import type { CellPosition } from './CellPosition.d.ts';
-import type { ChildWidgetType } from './ChildWidgetType.d.ts';
-import type { CursorPlacement } from './CursorPlacement.d.ts';
+import type { ComponentHostWidgetType } from './ComponentHostWidgetType.d.ts';
 import type { MarkdownBaseView } from './MarkdownBaseView.d.ts';
 import type { PastedTable } from './table-paste/PastedTable.d.ts';
 import type { TableAlignment } from './TableAlignment.d.ts';
 import type { TableCell } from './TableCell.d.ts';
 import type { TableCellChange } from './TableCellChange.d.ts';
+import type { TableCellCursorPosition } from './TableCellCursorPosition.d.ts';
 import type { TableCellEditor } from './TableCellEditor.d.ts';
+import type { TableCursorPlacement } from './TableCursorPlacement.d.ts';
+import type { TableNavigationDirection } from './TableNavigationDirection.d.ts';
 import type { TableRow } from './TableRow.d.ts';
 import type { TableSelectionBounds } from './TableSelectionBounds.d.ts';
 
@@ -33,7 +33,7 @@ import type { TableSelectionBounds } from './TableSelectionBounds.d.ts';
  * @public
  * @unofficial
  */
-export interface TableEditor extends ChildWidgetType {
+export interface TableEditor extends ComponentHostWidgetType {
   /**
    * Column alignment settings for the table.
    */
@@ -118,7 +118,7 @@ export interface TableEditor extends ChildWidgetType {
    *
    * @param placement - Whether to add the line before or after.
    */
-  addNewLine(placement: CursorPlacement): void;
+  addNewLine(placement: TableCursorPlacement): void;
 
   /**
    * Apply pending cell content updates to the document.
@@ -270,7 +270,7 @@ export interface TableEditor extends ChildWidgetType {
    * @param direction - Direction to navigate.
    * @returns The next cell, or `null` if at the boundary.
    */
-  getNextCell(cell: TableCell, direction: CellDirection): null | TableCell;
+  getNextCell(cell: TableCell, direction: TableNavigationDirection): null | TableCell;
 
   /**
    * Get the single cell that fully contains every range of the selection.
@@ -420,7 +420,7 @@ export interface TableEditor extends ChildWidgetType {
    *
    * @param placement - Whether to place the cursor before or after.
    */
-  placeCursorAround(placement: CursorPlacement): void;
+  placeCursorAround(placement: TableCursorPlacement): void;
 
   /**
    * Focus a cell and place the cursor inside it.
@@ -428,7 +428,7 @@ export interface TableEditor extends ChildWidgetType {
    * @param cell - The target cell.
    * @param position - Where to place the cursor within the cell.
    */
-  placeCursorInCell(cell: TableCell, position: CellPosition): void;
+  placeCursorInCell(cell: TableCell, position: TableCellCursorPosition): void;
 
   /**
    * Run the markdown post-processors over a rendered cell.

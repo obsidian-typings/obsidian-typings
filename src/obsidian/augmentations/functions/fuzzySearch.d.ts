@@ -1,4 +1,4 @@
-import type { QueryForFuzzySearch } from '../../internals/QueryForFuzzySearch.d.ts';
+import type { PreparedQuery } from '../../internals/PreparedQuery.d.ts';
 
 export {};
 
@@ -13,5 +13,5 @@ declare module 'obsidian' {
    * @unofficial
    */
 
-  export function fuzzySearch(queryForFuzzySearch: QueryForFuzzySearch, text: string): null | SearchResult;
+  export function fuzzySearch(queryForFuzzySearch: PreparedQuery, text: string): null | SearchResult;
 }

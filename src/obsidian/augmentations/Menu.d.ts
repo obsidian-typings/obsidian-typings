@@ -1,7 +1,6 @@
 import type { getMenuConstructor } from '../implementations/constructors/augmentations/getMenuConstructor.d.ts';
 import type { MenuAction } from '../internals/MenuAction.d.ts';
 import type { MenuSheetState } from '../internals/MenuSheetState.d.ts';
-import type { MenuSubmenuConfigRecord } from '../internals/MenuSubmenuConfigRecord.d.ts';
 import type { NativeMenuHandle } from '../internals/native-chrome/NativeMenuHandle.d.ts';
 import type { SheetPresenter } from '../internals/SheetPresenter.d.ts';
 import type { Submenu } from '../internals/Submenu.d.ts';
@@ -131,7 +130,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    submenuConfigs: MenuSubmenuConfigRecord;
+    submenuConfigs: Record<string, Submenu>;
 
     /**
      * Whether the submenu is currently unloading.

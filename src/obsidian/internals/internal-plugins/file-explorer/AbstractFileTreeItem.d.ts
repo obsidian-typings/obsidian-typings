@@ -1,7 +1,7 @@
 import type { TAbstractFile } from 'obsidian';
 
 import type { TreeItem } from '../../tree/TreeItem.d.ts';
-import type { TreeNodeInfo } from '../../tree/TreeNodeInfo.d.ts';
+import type { TreeNodeLayout } from '../../tree/TreeNodeLayout.d.ts';
 import type { FileExplorerView } from './FileExplorerView.d.ts';
 import type { FileTreeItemParent } from './FileTreeItemParent.d.ts';
 
@@ -21,7 +21,7 @@ export interface AbstractFileTreeItem<T extends TAbstractFile> extends TreeItem 
   /**
    * {@link Tree} node metadata and layout information.
    */
-  info: TreeNodeInfo;
+  info: TreeNodeLayout;
 
   /**
    * Parent tree item (folder or tree root).

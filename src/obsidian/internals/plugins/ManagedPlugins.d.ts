@@ -1,4 +1,4 @@
-import type { PromisedQueue } from '../PromisedQueue.d.ts';
+import type { PromiseQueue } from '../PromiseQueue.d.ts';
 import type { ManagedPluginCheck } from './ManagedPluginCheck.d.ts';
 import type { ManagedPluginEntry } from './ManagedPluginEntry.d.ts';
 import type { PluginReleaseFiles } from './PluginReleaseFiles.d.ts';
@@ -27,7 +27,7 @@ export interface ManagedPlugins {
   plugins: Plugins;
 
   /** The queue that runs {@link ManagedPlugins.reconcile} one at a time. */
-  reconciling: PromisedQueue;
+  reconciling: PromiseQueue;
 
   /** The repairs in progress. */
   repairs: Map<string, Promise<void>>;
