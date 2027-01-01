@@ -13,7 +13,6 @@ import type { InlineRename } from '../../InlineRename.d.ts';
 import type { PromisedQueue } from '../../PromisedQueue.d.ts';
 import type { ObsidianSearchQuery } from '../../search-query/ObsidianSearchQuery.d.ts';
 import type { Tree } from '../../tree/Tree.d.ts';
-import type { WeakMapWrapper } from '../../WeakMapWrapper.d.ts';
 import type { HeaderDom } from '../backlink/HeaderDom.d.ts';
 import type { FileExplorerViewFileItemsRecord } from './FileExplorerViewFileItemsRecord.d.ts';
 import type { FileExplorerViewSortOrder } from './FileExplorerViewSortOrder.d.ts';
@@ -50,7 +49,7 @@ export interface FileExplorerView extends ItemView {
   /**
    * Mapping of tree self element to abstract file.
    */
-  files: WeakMapWrapper<HTMLElement, TAbstractFile>;
+  files: WeakMap<HTMLElement, TAbstractFile>;
 
   /** Navigation header containing the view controls. */
   headerDom: HeaderDom;

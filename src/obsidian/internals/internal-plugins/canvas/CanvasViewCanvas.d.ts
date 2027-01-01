@@ -17,6 +17,7 @@ import type { CanvasViewCanvasNode } from './CanvasViewCanvasNode.d.ts';
 import type { CanvasViewConfig } from './CanvasViewConfig.d.ts';
 import type { CanvasViewHistory } from './CanvasViewHistory.d.ts';
 import type { EdgeIndex } from './EdgeIndex.d.ts';
+import type { NodeIndex } from './NodeIndex.d.ts';
 import type { NodeInteractionLayer } from './NodeInteractionLayer.d.ts';
 
 /**
@@ -172,7 +173,7 @@ export interface CanvasViewCanvas {
   /**
    * Spatial index (R-tree) for efficient node hit-testing.
    */
-  nodeIndex: EdgeIndex;
+  nodeIndex: NodeIndex;
 
   /**
    * Layer handling user interactions with nodes (resize, connect, etc.).

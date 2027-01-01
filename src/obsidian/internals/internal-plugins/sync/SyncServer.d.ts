@@ -1,5 +1,5 @@
+import type { PromiseWithResolvers } from '../../collections/PromiseWithResolvers.d.ts';
 import type { PromisedQueue } from '../../PromisedQueue.d.ts';
-import type { SyncDeferred } from './SyncDeferred.d.ts';
 import type { SyncEncryptionProvider } from './SyncEncryptionProvider.d.ts';
 import type { SyncHistory } from './SyncHistory.d.ts';
 import type { SyncHistoryItem } from './SyncHistoryItem.d.ts';
@@ -15,7 +15,7 @@ import type { SyncUsage } from './SyncUsage.d.ts';
  */
 export interface SyncServer {
   /** The pending wait for a binary message. */
-  dataPromise?: null | SyncDeferred<ArrayBuffer>;
+  dataPromise?: null | PromiseWithResolvers<ArrayBuffer>;
 
   /** The binary messages that arrived before something waited for them. */
   dataQueue: ArrayBuffer[];
@@ -48,7 +48,7 @@ export interface SyncServer {
   queue: PromisedQueue;
 
   /** The pending wait for a response. */
-  responsePromise?: null | SyncDeferred<unknown>;
+  responsePromise?: null | PromiseWithResolvers<unknown>;
 
   /** The socket, `null` when there is no connection. */
   socket: null | WebSocket;

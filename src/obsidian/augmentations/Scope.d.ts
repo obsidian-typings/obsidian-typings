@@ -1,5 +1,4 @@
 import type { getScopeConstructor } from '../implementations/constructors/augmentations/getScopeConstructor.d.ts';
-import type { KeyScope } from '../internals/KeyScope.d.ts';
 
 export {};
 
@@ -10,11 +9,11 @@ declare module 'obsidian' {
    */
   interface Scope {
     /**
-     * Overridden keys that exist in this scope.
+     * The keymap event handlers registered in this scope.
      *
      * @unofficial
      */
-    keys: KeyScope[];
+    keys: KeymapEventHandler[];
 
     /**
      * {@link obsidian#Scope} that this scope is a child of

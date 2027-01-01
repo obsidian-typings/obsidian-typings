@@ -1,12 +1,12 @@
 import type {
   BasesConfigFileFilter,
-  BasesPropertyId
+  BasesPropertyId,
+  BasesViewConfig
 } from 'obsidian';
 
 import type { BasesFilter } from './BasesFilter.d.ts';
 import type { BasesFormula } from './BasesFormula.d.ts';
 import type { BasesProperty } from './BasesProperty.d.ts';
-import type { BasesSubView } from './BasesSubView.d.ts';
 
 /**
  * Bases query.
@@ -53,7 +53,7 @@ export interface BasesQuery {
   /**
    * The views.
    */
-  views: BasesSubView[];
+  views: BasesViewConfig[];
 
   /**
    * Clones the query.
@@ -107,7 +107,7 @@ export interface BasesQuery {
    * @param name - The view name. Defaults to the first view.
    * @returns The view configuration, or `null` if there is no such view.
    */
-  getViewConfig(name?: string): BasesSubView | null;
+  getViewConfig(name?: string): BasesViewConfig | null;
 
   /**
    * Removes a formula.
