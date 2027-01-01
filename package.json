@@ -124,18 +124,24 @@
     "release": "node scripts/release.ts",
     "release:beta": "node scripts/release-beta.ts",
     "spellcheck": "node scripts/spellcheck.ts",
-    "test": "node scripts/test.ts"
+    "test": "node scripts/test.ts",
+    "test:integration": "node scripts/test-integration.ts"
   },
   "overrides": {
     "@microsoft/api-extractor": {
       "semver": "$semver"
     },
+    "@puppeteer/browsers": "^3.3.3",
+    "css-what": "^8.1.0",
+    "deepmerge-ts": "^9.0.0",
+    "domutils": "^4.1.2",
     "eslint-plugin-import": "$eslint-plugin-import-x",
     "eslint-plugin-tsdoc": {
       "minimatch": "^11.0.5"
     },
     "glob": "^15.0.20",
     "katex": "0.18.2",
+    "parse5": "^8.1.1",
     "typescript": "$typescript"
   },
   "devEngines": {
@@ -185,6 +191,7 @@
     "markdownlint-rule-relative-links": "^5.1.4",
     "nano-staged": "^1.0.2",
     "obsidian": "1.16.0",
+    "obsidian-integration-testing": "^19.2.0",
     "semver": "^7.8.6",
     "ts-declaration-location": "^1.0.7",
     "ts-morph": "^29.1.0",
@@ -200,6 +207,8 @@
   },
   "allowScripts": {
     "dprint": false,
-    "esbuild": false
+    "edgedriver": false,
+    "esbuild": false,
+    "geckodriver": false
   }
 }
