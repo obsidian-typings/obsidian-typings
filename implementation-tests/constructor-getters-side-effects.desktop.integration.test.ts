@@ -86,8 +86,7 @@ describe('constructor getters', () => {
     expect(constructorTypes).toEqual(['function', 'function']);
   });
 
-  // `getBasesQueryConstructor` unloads a component it never loaded, which does nothing, so its render stays.
-  it.fails('should leave no element in the page', async () => {
+  it('should leave no element in the page', async () => {
     const addedElements = await evalInObsidian({
       callback: async ({ app, callGetters, lib }) => {
         const elementsBefore = new Set(Array.from(document.body.children));

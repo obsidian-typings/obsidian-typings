@@ -12,13 +12,27 @@ import { MarkdownRenderer } from 'obsidian';
  * via the public {@link obsidian#MarkdownRenderer.render}, then locates the controller in the render's
  * component tree.
  *
- * The caller owns `component`'s lifecycle and MUST call `component.unload()` once done with the controller
- * (which also detaches the rendered element).
+ * The caller owns `component`'s lifecycle. It MUST call `component.load()` before this function, and
+ * `component.unload()` once done with the controller, which also detaches the rendered element. `unload()` does
+ * nothing on a component that was never loaded, so without the `load()` the element and its live controller stay
+ * in the page.
+ *
+ * @example
+ * ```ts
+ * const component = new Component();
+ * component.load();
+ * try {
+ *   const controller = await getBasesControllerFromRender(app, 'views: []\n', 'Notes/Today.md', component);
+ *   console.log(controller.query);
+ * } finally {
+ *   component.unload();
+ * }
+ * ```
  *
  * @param app - The app instance.
  * @param content - The `.base` file content (the body of a `base` code block).
  * @param sourcePath - The path supplying the query's file context.
- * @param component - The component that owns the render; the caller unloads it.
+ * @param component - The component that owns the render; the caller loads it first and unloads it.
  * @returns The live {@link obsidian#QueryController} for the rendered base.
  *
  * @public
