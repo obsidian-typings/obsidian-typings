@@ -1,17 +1,20 @@
 import type { Extension } from '@codemirror/state';
-import type { Constructor } from 'obsidian';
+import type {
+  Constructor,
+  HoverLinkSource
+} from 'obsidian';
 
 import type { getWorkspaceConstructor } from '../implementations/constructors/augmentations/getWorkspaceConstructor.d.ts';
+import type { ClosedTab } from '../internals/ClosedTab.d.ts';
 import type { EditorSuggests } from '../internals/EditorSuggests.d.ts';
 import type { EnsureSideLeafOptions } from '../internals/EnsureSideLeafOptions.d.ts';
 import type { GetRecentFilesOptions } from '../internals/GetRecentFilesOptions.d.ts';
 import type { HoverLinkEvent } from '../internals/HoverLinkEvent.d.ts';
 import type { BookmarkItem } from '../internals/internal-plugins/bookmarks/bookmark-items/BookmarkItem.d.ts';
+import type { CanvasEdge } from '../internals/internal-plugins/canvas/CanvasEdge.d.ts';
+import type { CanvasNode } from '../internals/internal-plugins/canvas/CanvasNode.d.ts';
 import type { CanvasView } from '../internals/internal-plugins/canvas/CanvasView.d.ts';
-import type { CanvasViewCanvasEdge } from '../internals/internal-plugins/canvas/CanvasViewCanvasEdge.d.ts';
-import type { CanvasViewCanvasNode } from '../internals/internal-plugins/canvas/CanvasViewCanvasNode.d.ts';
 import type { SearchView } from '../internals/internal-plugins/global-search/SearchView.d.ts';
-import type { LeafEntry } from '../internals/LeafEntry.d.ts';
 import type { LinkTarget } from '../internals/LinkTarget.d.ts';
 import type { LiteralStringUnion } from '../internals/LiteralStringUnion.d.ts';
 import type { MarkdownScrollableEditView } from '../internals/MarkdownScrollableEditView.d.ts';
@@ -20,15 +23,14 @@ import type { MobileRightDrawer } from '../internals/mobile-drawer/MobileRightDr
 import type { ObsidianTouchEvent } from '../internals/ObsidianTouchEvent.d.ts';
 import type { PageSnapshots } from '../internals/page-snapshots/PageSnapshots.d.ts';
 import type { RecentFileTracker } from '../internals/RecentFileTracker.d.ts';
-import type { StateHistory } from '../internals/StateHistory.d.ts';
+import type { SerializedWorkspaceNode } from '../internals/SerializedWorkspaceNode.d.ts';
 import type { TypedWorkspaceLeaf } from '../internals/TypedWorkspaceLeaf.d.ts';
-import type { ViewTypeType } from '../internals/views/ViewTypeType.d.ts';
-import type { ViewTypeViewMapping } from '../internals/views/ViewTypeViewMapping.d.ts';
+import type { BuiltInViewsByType } from '../internals/views/BuiltInViewsByType.d.ts';
+import type { BuiltInViewType } from '../internals/views/BuiltInViewType.d.ts';
 import type { SavedViewStateCallback } from '../internals/workspace/SavedViewStateCallback.d.ts';
 import type { SavedViewStateVisitor } from '../internals/workspace/SavedViewStateVisitor.d.ts';
 import type { SerializedWorkspace } from '../internals/workspace/SerializedWorkspace.d.ts';
 import type { SetActiveLeafParams } from '../internals/workspace/SetActiveLeafParams.d.ts';
-import type { WorkspaceHoverLinkSourcesRecord } from '../internals/workspace/WorkspaceHoverLinkSourcesRecord.d.ts';
 import type { WorkspaceProtocolHandler } from '../internals/workspace/WorkspaceProtocolHandler.d.ts';
 import type { WorkspaceScope } from '../internals/workspace/WorkspaceScope.d.ts';
 
@@ -120,11 +122,11 @@ declare module 'obsidian' {
     floatingSplit: null | WorkspaceFloating;
 
     /**
-     * Registered sources for hover link previews.
+     * Registered sources for hover link previews, keyed by source id.
      *
      * @unofficial
      */
-    hoverLinkSources: WorkspaceHoverLinkSourcesRecord;
+    hoverLinkSources: Record<string, HoverLinkSource>;
 
     /**
      * Whether the workspace has finished its initial layout load.
@@ -295,7 +297,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    undoHistory: StateHistory[];
+    undoHistory: ClosedTab[];
 
     /**
      * Change active leaf and trigger leaf change event
@@ -422,7 +424,7 @@ declare module 'obsidian' {
      * @returns A promise that resolves to the deserialized leaf.
      * @unofficial
      */
-    deserializeLayout(leaf: LeafEntry, ribbon?: 'left' | 'right'): Promise<WorkspaceLeaf>;
+    deserializeLayout(leaf: SerializedWorkspaceNode, ribbon?: 'left' | 'right'): Promise<WorkspaceLeaf>;
 
     /**
      * Remove all leaves of the given type.
@@ -643,9 +645,9 @@ declare module 'obsidian' {
      * @returns The leaves matching the given view type.
      * @unofficial
      */
-    getLeavesOfType<TViewType extends ViewTypeType>(
+    getLeavesOfType<TViewType extends BuiltInViewType>(
       viewType: TViewType
-    ): TypedWorkspaceLeaf<ViewTypeViewMapping[TViewType]>[];
+    ): TypedWorkspaceLeaf<BuiltInViewsByType[TViewType]>[];
 
     /**
      * Get all leaves of a given type.
@@ -940,7 +942,7 @@ declare module 'obsidian' {
      */
     on(
       name: 'canvas:edge-menu',
-      callback: (menu: Menu, connection: CanvasViewCanvasEdge) => void,
+      callback: (menu: Menu, connection: CanvasEdge) => void,
       ctx?: unknown
     ): EventRef;
 
@@ -951,7 +953,7 @@ declare module 'obsidian' {
      */
     on(
       name: 'canvas:node-connection-drop-menu',
-      callback: (menu: Menu, originalNode: CanvasViewCanvasNode, connection: CanvasViewCanvasEdge) => void,
+      callback: (menu: Menu, originalNode: CanvasNode, connection: CanvasEdge) => void,
       ctx?: unknown
     ): EventRef;
 
@@ -960,7 +962,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    on(name: 'canvas:node-menu', callback: (menu: Menu, node: CanvasViewCanvasNode) => void, ctx?: unknown): EventRef;
+    on(name: 'canvas:node-menu', callback: (menu: Menu, node: CanvasNode) => void, ctx?: unknown): EventRef;
 
     /**
      * Triggers when the user opens a context menu on a selection of multiple nodes in the canvas.

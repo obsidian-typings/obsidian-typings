@@ -3,7 +3,7 @@ import type { CachedMetadata } from 'obsidian';
 import type { ContentPosition } from './ContentPosition.d.ts';
 import type { ResultDomItem } from './ResultDomItem.d.ts';
 import type { TreeNode } from './TreeNode.d.ts';
-import type { TreeNodeInfo } from './TreeNodeInfo.d.ts';
+import type { TreeNodeLayout } from './TreeNodeLayout.d.ts';
 
 /**
  * Represents an individual match segment within a search result item.
@@ -30,7 +30,7 @@ export interface ResultDomItemChild extends TreeNode {
   /**
    * Layout information used by virtual scrolling.
    */
-  info: TreeNodeInfo;
+  info: TreeNodeLayout;
 
   /**
    * Array of match positions within the content.

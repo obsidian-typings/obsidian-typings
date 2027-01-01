@@ -1,5 +1,5 @@
 import type { Runnable } from '../Runnable.d.ts';
-import type { ItemQueueItems } from './ItemQueueItems.d.ts';
+import type { ArrayQueue } from './ArrayQueue.d.ts';
 import type { PromiseWithResolvers } from './PromiseWithResolvers.d.ts';
 
 /**
@@ -13,7 +13,7 @@ export interface ItemQueue<T> {
   /**
    * Backing storage for the queue items.
    */
-  items: ItemQueueItems<T>;
+  items: ArrayQueue<T>;
 
   /**
    * Promise resolvers for awaiting the next item.

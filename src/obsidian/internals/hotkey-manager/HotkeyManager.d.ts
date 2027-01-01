@@ -6,8 +6,6 @@ import type {
 } from 'obsidian';
 
 import type { getHotkeyManagerConstructor } from '../../implementations/constructors/internals/getHotkeyManagerConstructor.d.ts';
-import type { HotkeyManagerCustomKeysRecord } from './HotkeyManagerCustomKeysRecord.d.ts';
-import type { HotkeyManagerDefaultKeysRecord } from './HotkeyManagerDefaultKeysRecord.d.ts';
 
 /**
  * Manager for keyboard shortcut registration, storage, and triggering.
@@ -44,12 +42,12 @@ export interface HotkeyManager {
    * A getter returning a shallow copy of the stored record, so a key written on it is not persisted. Use
    * {@link HotkeyManager.setHotkeys} and {@link HotkeyManager.removeHotkeys} instead.
    */
-  readonly customKeys: HotkeyManagerCustomKeysRecord;
+  readonly customKeys: Record<string, Hotkey[]>;
 
   /**
    * Default hotkeys, one to many mapping of command ID to assigned hotkey.
    */
-  defaultKeys: HotkeyManagerDefaultKeysRecord;
+  defaultKeys: Record<string, Hotkey[]>;
 
   /**
    * Debounced handler for hotkey config file changes on disk.

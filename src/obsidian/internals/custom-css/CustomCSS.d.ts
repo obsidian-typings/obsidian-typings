@@ -6,10 +6,8 @@ import type {
 } from 'obsidian';
 
 import type { getCustomCSSConstructor } from '../../implementations/constructors/internals/getCustomCSSConstructor.d.ts';
-import type { PromisedQueue } from '../PromisedQueue.d.ts';
+import type { PromiseQueue } from '../PromiseQueue.d.ts';
 import type { ThemeManifest } from '../ThemeManifest.d.ts';
-import type { CustomCSSThemesRecord } from './CustomCSSThemesRecord.d.ts';
-import type { CustomCSSUpdatesRecord } from './CustomCSSUpdatesRecord.d.ts';
 import type { DownloadLegacyThemeOptions } from './DownloadLegacyThemeOptions.d.ts';
 import type { InstallThemeOptions } from './InstallThemeOptions.d.ts';
 
@@ -62,7 +60,7 @@ export interface CustomCSS extends Component {
   /**
    * Queue for sequential CSS processing operations.
    */
-  queue: PromisedQueue;
+  queue: PromiseQueue;
 
   /**
    * Debounced function to reload CSS snippets.
@@ -99,12 +97,12 @@ export interface CustomCSS extends Component {
   /**
    * Mapping of theme names to their manifest.
    */
-  themes: CustomCSSThemesRecord;
+  themes: Record<string, ThemeManifest>;
 
   /**
-   * Record of available theme updates.
+   * Mapping of theme names to their available update.
    */
-  updates: CustomCSSUpdatesRecord;
+  updates: Record<string, unknown>;
 
   /**
    * Bound callback for handling raw file change events for a theme.

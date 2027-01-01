@@ -1,7 +1,7 @@
 import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
 import type { NativeResults } from '../internals/native-chrome/NativeResults.d.ts';
 import type { NativeSearch } from '../internals/native-chrome/NativeSearch.d.ts';
-import type { SuggestModalChooser } from '../internals/SuggestModalChooser.d.ts';
+import type { SuggestionChooser } from '../internals/SuggestionChooser.d.ts';
 import type { SuggestModalHeader } from '../internals/SuggestModalHeader.d.ts';
 import type { SuggestModalHeaderBackButton } from '../internals/SuggestModalHeaderBackButton.d.ts';
 
@@ -20,7 +20,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    chooser: SuggestModalChooser<T, this>;
+    chooser: SuggestionChooser<T, this>;
 
     /**
      * Button element to clear the input field.
@@ -209,7 +209,7 @@ declare module 'obsidian' {
 
     /**
      * Called after every selection change, including the programmatic one that follows
-     * {@link SuggestModalChooser.setSuggestions}.
+     * {@link SuggestionChooser.setSuggestions}.
      *
      * @param value - The newly selected value.
      * @param evt - The event that moved the selection, or `null` / omitted when it moved programmatically.

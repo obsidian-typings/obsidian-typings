@@ -8,11 +8,10 @@ import type {
 } from 'obsidian';
 
 import type { getPluginsConstructor } from '../../implementations/constructors/internals/getPluginsConstructor.d.ts';
-import type { PluginUpdateManifest } from '../PluginUpdateManifest.d.ts';
-import type { PromisedQueue } from '../PromisedQueue.d.ts';
+import type { PluginUpdate } from '../PluginUpdate.d.ts';
+import type { PromiseQueue } from '../PromiseQueue.d.ts';
 import type { ManagedPlugins } from './ManagedPlugins.d.ts';
 import type { PluginReleaseFiles } from './PluginReleaseFiles.d.ts';
-import type { PluginsManifestsRecord } from './PluginsManifestsRecord.d.ts';
 import type { PluginsPluginsRecord } from './PluginsPluginsRecord.d.ts';
 
 /**
@@ -38,7 +37,7 @@ export interface Plugins extends Events {
   didChange: Debouncer<[], void>;
 
   /** The queue that runs the downloads of managed plugins one at a time. */
-  downloadQueue: PromisedQueue;
+  downloadQueue: PromiseQueue;
 
   /** Whether the list of enabled plugins could not be read. It is not saved then, so that the file is not overwritten. */
   enabledListUnreadable: boolean;
@@ -73,12 +72,12 @@ export interface Plugins extends Events {
   managed: ManagedPlugins;
 
   /** The queue that runs the changes of {@link Plugins.manifests} one at a time. */
-  manifestQueue: PromisedQueue;
+  manifestQueue: PromiseQueue;
 
   /**
-   * Manifests of all the plugins that are installed.
+   * Manifests of all the plugins that are installed, keyed by plugin id.
    */
-  manifests: PluginsManifestsRecord;
+  manifests: Record<string, PluginManifest>;
 
   /**
    * Mapping of plugin ID to active plugin instance.
@@ -95,7 +94,7 @@ export interface Plugins extends Events {
   /**
    * Mapping of plugin ID to available updates.
    */
-  updates: Map<string, PluginUpdateManifest>;
+  updates: Map<string, PluginUpdate>;
 
   /**
    * Check online list for deprecated plugins to automatically disable.
@@ -310,7 +309,7 @@ export interface Plugins extends Events {
    *
    * @returns A promise that resolves to the manifests.
    */
-  readManifests(): Promise<PluginsManifestsRecord>;
+  readManifests(): Promise<Record<string, PluginManifest>>;
 
   /**
    * Read the manifests again, and enable the enabled managed plugins that are not running.

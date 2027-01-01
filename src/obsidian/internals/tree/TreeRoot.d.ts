@@ -1,6 +1,6 @@
 import type { TreeItem } from './TreeItem.d.ts';
 import type { TreeNode } from './TreeNode.d.ts';
-import type { TreeNodeInfo } from './TreeNodeInfo.d.ts';
+import type { TreeNodeLayout } from './TreeNodeLayout.d.ts';
 import type { TreeNodeVChildren } from './TreeNodeVChildren.d.ts';
 
 /**
@@ -19,7 +19,7 @@ export interface TreeRoot<Item extends TreeItem> extends TreeNode {
   /**
    * Layout information for the root node used by virtual scrolling.
    */
-  info: TreeNodeInfo;
+  info: TreeNodeLayout;
 
   /**
    * Spacer element used to maintain correct scroll height for virtual scrolling.

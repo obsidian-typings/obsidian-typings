@@ -9,7 +9,7 @@
 
 import type { App } from 'obsidian';
 
-import type { CustomArrayDictImpl } from '../../src/obsidian/implementations/classes/CustomArrayDictImpl.ts';
+import type { UniqueArrayMultimapImpl } from '../../src/obsidian/implementations/classes/UniqueArrayMultimapImpl.ts';
 import type { FileExtension } from '../../src/obsidian/implementations/constants/FileExtension.ts';
 import type { InternalPluginName } from '../../src/obsidian/implementations/constants/InternalPluginName.ts';
 import type { ViewType } from '../../src/obsidian/implementations/constants/ViewType.ts';
@@ -43,7 +43,6 @@ export type ConstructorGetter = (app: App) => unknown;
 export interface Implementations {
   readonly createTFileInstance: typeof createTFileInstance;
   readonly createTFolderInstance: typeof createTFolderInstance;
-  readonly CustomArrayDictImpl: typeof CustomArrayDictImpl;
   readonly evaluateBaseHeadless: typeof evaluateBaseHeadless;
   readonly FileExtension: typeof FileExtension;
   readonly getBasesControllerFromRender: typeof getBasesControllerFromRender;
@@ -62,6 +61,7 @@ export interface Implementations {
   readonly loadPrism: typeof loadPrism;
   readonly onLayoutReadyEx: typeof onLayoutReadyEx;
   readonly parentFolderPath: typeof parentFolderPath;
+  readonly UniqueArrayMultimapImpl: typeof UniqueArrayMultimapImpl;
   readonly ViewType: typeof ViewType;
 }
 

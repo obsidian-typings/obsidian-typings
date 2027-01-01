@@ -1,7 +1,7 @@
 import type { TFile } from 'obsidian';
 
 import type { ViewType } from '../../../implementations/constants/ViewType.d.ts';
-import type { InfoFileView } from '../../views/InfoFileView.d.ts';
+import type { FileDetailsView } from '../../views/FileDetailsView.d.ts';
 import type { GraphEngine } from './GraphEngine.d.ts';
 import type { GraphRenderer } from './GraphRenderer.d.ts';
 
@@ -11,7 +11,7 @@ import type { GraphRenderer } from './GraphRenderer.d.ts';
  * @public
  * @unofficial
  */
-export interface LocalGraphView extends InfoFileView {
+export interface LocalGraphView extends FileDetailsView {
   /**
    * Graph engine powering the local graph simulation.
    */

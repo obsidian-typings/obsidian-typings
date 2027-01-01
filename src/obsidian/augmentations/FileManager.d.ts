@@ -2,7 +2,7 @@ import type { getFileManagerConstructor } from '../implementations/constructors/
 import type { LinkUpdate } from '../internals/link-update/LinkUpdate.d.ts';
 import type { LinkUpdatesHandler } from '../internals/link-update/LinkUpdatesHandler.d.ts';
 import type { NoteParts } from '../internals/NoteParts.d.ts';
-import type { PromisedQueue } from '../internals/PromisedQueue.d.ts';
+import type { PromiseQueue } from '../internals/PromiseQueue.d.ts';
 import type { SystemTrashFailure } from '../internals/SystemTrashFailure.d.ts';
 import type { TagRename } from '../internals/tag-rename/TagRename.d.ts';
 import type { TagRenameResult } from '../internals/tag-rename/TagRenameResult.d.ts';
@@ -28,7 +28,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    availablePathQueue: PromisedQueue;
+    availablePathQueue: PromiseQueue;
 
     /**
      * Mapping of file extensions to functions that determine the parent folder for new files.
@@ -56,14 +56,14 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    tagRenameQueue: PromisedQueue;
+    tagRenameQueue: PromiseQueue;
 
     /**
      * Queue for processing link update operations sequentially.
      *
      * @unofficial
      */
-    updateQueue: PromisedQueue;
+    updateQueue: PromiseQueue;
 
     /**
      * Reference to the {@link obsidian#Vault}.
