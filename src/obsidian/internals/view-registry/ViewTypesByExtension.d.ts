@@ -19,6 +19,11 @@ export interface ViewTypesByExtension extends Record<string, string> {
   [FileExtension.avif]: typeof ViewType.Image;
 
   /**
+   * Maps .base files to the bases view.
+   */
+  [FileExtension.base]: typeof ViewType.Bases;
+
+  /**
    * Maps .bmp files to the image view.
    */
   [FileExtension.bmp]: typeof ViewType.Image;

@@ -16,6 +16,7 @@ export const ViewType = {
   Empty: 'empty',
   FileExplorer: InternalPluginName.FileExplorer,
   FileProperties: 'file-properties',
+  Footnotes: InternalPluginName.Footnotes,
   Graph: InternalPluginName.Graph,
   Image: 'image',
   LocalGraph: 'localgraph',
