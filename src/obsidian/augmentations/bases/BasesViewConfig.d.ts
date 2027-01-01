@@ -1,4 +1,7 @@
 import type { getBasesViewConfigConstructor } from '../../implementations/constructors/augmentations/bases/getBasesViewConfigConstructor.d.ts';
+import type { BasesFilter } from '../../internals/internal-plugins/bases/BasesFilter.d.ts';
+import type { BasesProperty as InternalBasesProperty } from '../../internals/internal-plugins/bases/BasesProperty.d.ts';
+import type { BasesQuery } from '../../internals/internal-plugins/bases/BasesQuery.d.ts';
 
 export {};
 
@@ -16,6 +19,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     data?: Record<string, unknown>;
+
+    /**
+     * The filter that applies only to this view.
+     *
+     * @unofficial
+     */
+    filters?: BasesFilter;
 
     /**
      * The property the results are grouped by, and its direction.
@@ -58,7 +68,7 @@ declare module 'obsidian' {
      *
      * @unofficial
      */
-    query: unknown;
+    query: BasesQuery;
 
     /**
      * The properties the results are sorted by.
@@ -102,7 +112,7 @@ declare module 'obsidian' {
      * @unofficial
      * @deprecated - Added only for typing purposes.
      */
-    constructor__?(query: string, type: string, name: string): this;
+    constructor__?(query: BasesQuery, type: string, name: string): this;
 
     /**
      * Retrieve the user-configured value of options exposed in {@link obsidian#BasesViewRegistration.options}.
@@ -186,7 +196,7 @@ declare module 'obsidian' {
      * @returns The property config.
      * @unofficial
      */
-    getPropertyConfig(property: BasesPropertyId): unknown;
+    getPropertyConfig(property: BasesPropertyId): InternalBasesProperty;
 
     /**
      * Gets how many of the results the view shows: the result count capped by {@link BasesViewConfig.getLimit} when a limit is set.
@@ -228,12 +238,12 @@ declare module 'obsidian' {
     getViewName(): string;
 
     /**
-     * Serializes the view config to a plain object.
+     * Serializes the view config to its entry in the `views` section of the Bases file. The options of {@link BasesViewConfig.data} are keys of that entry too.
      *
      * @returns The serialized config.
      * @unofficial
      */
-    serialize(): Record<string, unknown>;
+    serialize(): BasesConfigFileView & Record<string, unknown>;
 
     /**
      * Store configuration data for the view. Views should prefer {@link obsidian#BasesViewRegistration.options}

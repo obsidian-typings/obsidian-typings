@@ -9,9 +9,9 @@ import type { CanvasViewCanvasEdge } from './CanvasViewCanvasEdge.d.ts';
  */
 export interface EdgeIndexData extends BBox {
   /**
-   * Child edges contained in this index node.
+   * The edges of a leaf node, or the child nodes of any other node.
    */
-  children: CanvasViewCanvasEdge[];
+  children: (CanvasViewCanvasEdge | EdgeIndexData)[];
 
   /**
    * Height of the subtree rooted at this node.

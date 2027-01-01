@@ -4,9 +4,9 @@ import type {
 } from 'obsidian';
 
 import type { FocusMode } from './FocusMode.d.ts';
+import type { PropertyWidgetComponentBase } from './metadata-type-manager/PropertyWidgetComponentBase.d.ts';
 import type { TypeInfo } from './metadata-type-manager/TypeInfo.d.ts';
 import type { MetadataEditor } from './MetadataEditor.d.ts';
-import type { MetadataWidget } from './MetadataWidget.d.ts';
 import type { PropertyEntryData } from './PropertyEntryData.d.ts';
 
 /**
@@ -54,7 +54,7 @@ export interface MetadataEditorProperty extends Component {
   /**
    * Widget that handles user input for this property widget type.
    */
-  rendered: MetadataWidget | null;
+  rendered: null | PropertyWidgetComponentBase;
 
   /**
    * Info about the inferred and expected property widget given key-value pair.
