@@ -68,7 +68,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.2",
     "@commitlint/types": "^21.2.0",
-    "@mnaoumov/typescript-dev-toolkit": "^16.1.1",
+    "@mnaoumov/typescript-dev-toolkit": "^19.0.1",
     "@mnaoumov/typescript-lib": "^4.2.1",
     "@tsconfig/strictest": "^2.0.8",
     "@types/markdown-it": "^14.2.0",

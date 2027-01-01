@@ -1,5 +1,3 @@
-import type { Linter } from 'eslint';
-
 import { defineEslintConfigs } from '@mnaoumov/typescript-dev-toolkit/linters/eslint-config';
 import { defineConfig } from 'eslint/config';
 
@@ -13,7 +11,7 @@ const typeScriptFiles = [
   '**/*.mts'
 ];
 
-export const config: Linter.Config[] = defineEslintConfigs({
+export const config = defineEslintConfigs({
   customConfigs: (context) =>
     defineConfig({
       /*

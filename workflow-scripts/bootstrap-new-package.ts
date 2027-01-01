@@ -59,10 +59,7 @@ import { join } from 'node:path';
 import process from 'node:process';
 
 import type { BranchSpec } from './helpers/branch-spec.ts';
-import type {
-  PlaceholderPublishRefusal,
-  TrustedPublisherState
-} from './helpers/npm.ts';
+import type { PlaceholderPublishRefusal } from './helpers/npm.ts';
 
 import { withStartingBranchRestored } from './helpers/git.ts';
 import { offerRelease } from './helpers/hand-back.ts';
@@ -183,7 +180,7 @@ async function main(): Promise<void> {
   // script's -- notably the `E409` the registry answers an overlapping second POST with, which is a failure of
   // the POST and an `attached` package. It cannot happen here for the same reason `none` is safe, and reading
   // the answer out of the shared helper is what keeps that from being a claim this file has to make.
-  const publisherState: TrustedPublisherState = getTrustedPublisherStateAfterAttach(attachResult.outcome, 'none');
+  const publisherState = getTrustedPublisherStateAfterAttach(attachResult.outcome, 'none');
 
   if (publisherState === 'attached') {
     console.log('Both halves of this step are done.');
