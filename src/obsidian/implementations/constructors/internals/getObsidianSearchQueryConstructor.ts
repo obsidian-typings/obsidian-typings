@@ -5,13 +5,14 @@ import type { FileExplorerView } from '../../../internals/internal-plugins/file-
 import type { ObsidianSearchQuery } from '../../../internals/search-query/ObsidianSearchQuery.d.ts';
 
 import { ViewType } from '../../constants/ViewType.ts';
+import { getWorkspaceLeafConstructor } from '../augmentations/getWorkspaceLeafConstructor.ts';
 
 /**
  * Get the {@link ObsidianSearchQuery} constructor.
  *
  * The class has no reachable instance until a query is compiled, so a throwaway file explorer view is created
  * on a temporary leaf, a probe filter query is compiled through it, and the constructor is read off the result.
- * The leaf is detached before returning.
+ * The leaf is never put in the workspace, so the open tabs stay as they are and none has to be open.
  *
  * @param app - The app instance.
  * @returns The {@link ObsidianSearchQuery} constructor.
@@ -20,7 +21,8 @@ import { ViewType } from '../../constants/ViewType.ts';
  * @unofficial
  */
 export function getObsidianSearchQueryConstructor(app: App): ExtractConstructor<ObsidianSearchQuery> {
-  const leaf = app.workspace.createLeafInTabGroup();
+  const WorkspaceLeaf = getWorkspaceLeafConstructor();
+  const leaf = new WorkspaceLeaf(app);
   try {
     const viewCreator = app.viewRegistry.getViewCreatorByType(ViewType.FileExplorer);
     if (!viewCreator) {
@@ -33,6 +35,7 @@ export function getObsidianSearchQueryConstructor(app: App): ExtractConstructor<
     }
     return view.searchQuery.constructor as ExtractConstructor<ObsidianSearchQuery>;
   } finally {
+    // Closes the empty view each new leaf opens.
     leaf.detach();
   }
 }

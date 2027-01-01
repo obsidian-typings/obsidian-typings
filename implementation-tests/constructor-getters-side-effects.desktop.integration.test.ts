@@ -1,4 +1,7 @@
-import type { App } from 'obsidian';
+import type {
+  App,
+  WorkspaceLeaf
+} from 'obsidian';
 
 import { evalInObsidian } from 'obsidian-integration-testing';
 import {
@@ -44,8 +47,8 @@ describe('constructor getters', () => {
     expect(after).toEqual(before);
   });
 
-  // `createLeafInTabGroup()` returns the most recent tab itself when that tab is empty, and the getters then detach it.
-  it.fails('should not close an empty tab the user has open', async () => {
+  // `createLeafInTabGroup()` returns the most recent tab itself when that tab is empty, so a getter must not take its leaf from there.
+  it('should not close an empty tab the user has open', async () => {
     const isTabOpen = await evalInObsidian({
       callback: async ({ app, callGetters, lib }) => {
         const leaf = app.workspace.getLeaf('tab');
@@ -56,6 +59,31 @@ describe('constructor getters', () => {
     });
 
     expect(isTabOpen).toBe(true);
+  });
+
+  it('should create a view when no tab is open', async () => {
+    const { constructorTypes, isTabOpen } = await evalInObsidian({
+      callback({ app, lib }) {
+        const leaves: WorkspaceLeaf[] = [];
+        app.workspace.iterateRootLeaves((leaf) => {
+          leaves.push(leaf);
+        });
+        for (const leaf of leaves) {
+          leaf.detach();
+        }
+        // All in one go: the app soon opens an empty tab in place of the last one.
+        return {
+          constructorTypes: [
+            typeof lib.implementations.getViewConstructorByViewType(app, lib.implementations.ViewType.FileExplorer),
+            typeof lib.implementations.getObsidianSearchQueryConstructor(app)
+          ],
+          isTabOpen: app.workspace.getMostRecentLeaf() !== null
+        };
+      }
+    });
+
+    expect(isTabOpen).toBe(false);
+    expect(constructorTypes).toEqual(['function', 'function']);
   });
 
   // `getBasesQueryConstructor` unloads a component it never loaded, which does nothing, so its render stays.
