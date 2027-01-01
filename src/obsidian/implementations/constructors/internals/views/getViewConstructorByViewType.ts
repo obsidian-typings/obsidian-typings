@@ -4,8 +4,13 @@ import type { ExtractConstructor } from '../../../../internals/constructors/Extr
 import type { BuiltInViewsByType } from '../../../../internals/views/BuiltInViewsByType.d.ts';
 import type { BuiltInViewType } from '../../../../internals/views/BuiltInViewType.d.ts';
 
+import { getWorkspaceLeafConstructor } from '../../augmentations/getWorkspaceLeafConstructor.ts';
+
 /**
  * Get the view constructor by view type.
+ *
+ * The view is created on a temporary leaf that is never put in the workspace, so the open tabs stay as they are and
+ * none has to be open.
  *
  * @param app - The app.
  * @param viewType - The view type.
@@ -18,7 +23,8 @@ export function getViewConstructorByViewType<TViewType extends BuiltInViewType>(
   app: App,
   viewType: TViewType
 ): ExtractConstructor<BuiltInViewsByType[TViewType]> {
-  const leaf = app.workspace.createLeafInTabGroup();
+  const WorkspaceLeaf = getWorkspaceLeafConstructor();
+  const leaf = new WorkspaceLeaf(app);
   try {
     const viewCreator = app.viewRegistry.getViewCreatorByType(viewType);
     if (!viewCreator) {
@@ -27,6 +33,7 @@ export function getViewConstructorByViewType<TViewType extends BuiltInViewType>(
     const view = viewCreator(leaf);
     return view.constructor as ExtractConstructor<BuiltInViewsByType[TViewType]>;
   } finally {
+    // Closes the empty view each new leaf opens.
     leaf.detach();
   }
 }
