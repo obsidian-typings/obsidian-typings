@@ -402,6 +402,14 @@ async function main(): Promise<void> {
   await execFromRoot('npm run --if-present check:dependencies');
   await execFromRoot('npm run build');
 
+  /*
+   * Runs the built implementations, the only code the package ships, in a real Obsidian of this version. It is also
+   * the first such run on a branch CI cut, because GitHub starts no push workflow for a push another workflow made.
+   * Electron needs a display, which `xvfb-run` gives it. `--if-present`, because the older release branches do not
+   * have the script.
+   */
+  await execFromRoot('xvfb-run -a npm run --if-present test:integration');
+
   const {
     breakingChangeSubjects,
     nextVersion

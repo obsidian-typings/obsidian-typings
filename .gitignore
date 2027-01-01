@@ -34,3 +34,6 @@ tests/bundle-compat/*/package-lock.json
 !tests/bundle-compat/*/index.ts
 
 /.env
+
+# What a release branch's integration tests save of each failed test, left behind by a branch switch
+/integration-test-failures/

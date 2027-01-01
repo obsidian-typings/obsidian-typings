@@ -18,6 +18,7 @@ This file holds only what every edit here needs. The rest is in `.agents/docs/`.
 10. **Running or changing `bootstrap-new-package`, or a publish fails with `E403`, `E404`, `E409` or `EOTP`:** [bootstrap-new-package.md](.agents/docs/bootstrap-new-package.md)
 11. **Changing the typings of core search, the protocol handler or members that are unset before the layout is ready, or running `npm run probe`:** [runtime-models.md](.agents/docs/runtime-models.md)
 12. **Adding or renaming a type under `src/obsidian/internals/`:** [type-names.md](.agents/docs/type-names.md)
+13. **Changing `src/obsidian/implementations` or its tests, or `test:integration` fails on a release branch or in a release:** [implementation-tests.md](.agents/docs/implementation-tests.md)
 
 **New text goes into a topic file, not here.** A new topic gets a line above in the same commit. Every agent session loads this whole file, so it stays under 40,000 characters. The folder is `.agents/docs/` and not one under `docs/`, because a push that touches `docs/` rebuilds the site and `lint:md` skips that folder.
 
