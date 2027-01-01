@@ -14,12 +14,13 @@ describe('constructor getters', () => {
   beforeEach(async () => {
     await evalInObsidian({
       async callback({ app }) {
-        app.workspace.detachLeavesOfType('empty');
         const file = app.vault.getFileByPath('links.md');
         if (!file) {
           throw new Error('The test vault has no links.md.');
         }
         await app.workspace.getLeaf().openFile(file);
+        // Only now: the app replaces the last tab it closes with another empty one.
+        app.workspace.detachLeavesOfType('empty');
       }
     });
   });
