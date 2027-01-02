@@ -11,7 +11,8 @@ Run them with `npm run test:integration`. They load the built `dist/cjs/implemen
 3. **Each function and guard with logic** has a test for everything its documentation promises.
 4. **`getPlatformEx` and `getDataAdapterEx` have none.** Each only casts a value, so a test would repeat the line it tests.
 5. **There is no unit test with mocks.** The danger is that Obsidian changes, and a mock repeats our own belief about it. `CustomArrayDictImpl` is compared with the class of the app, step by step.
-6. **Nothing needs Android.** The classes only a mobile vault uses, such as `CapacitorAdapter`, are in the desktop bundle too.
+6. **Nothing needs Android.** The classes only a mobile vault uses, such as `CapacitorAdapter`, are in the desktop bundle too. A class that only the mobile layout has an instance of, such as `WorkspaceMobileDrawer`, is tested through `withMobileLayout` of `obsidian-integration-testing`, which reloads the window into that layout and back. Such a test has a file of its own, and the class is listed in `MOBILE_LAYOUT_CLASS_NAMES`.
+7. **A class the app does not export needs a live instance.** `obsidian.d.ts` declares classes that are `undefined` at run time, so an import compiles and returns nothing. Read the class off an object the getter makes, or off one the app holds. When the app makes one only for a moment, as it makes `Tasks` while it quits, there is no getter.
 
 ## When they run
 
