@@ -31,6 +31,7 @@ export type AppVaultConfigKey =
   | 'mobileQuickRibbonItem'
   | 'mobileToolbarButtons'
   | 'mobileToolbarCommands'
+  | 'mobileToolbarContextualOptions'
   | 'monospaceFontFamily'
   | 'nativeMenus'
   | 'newFileFolderPath'

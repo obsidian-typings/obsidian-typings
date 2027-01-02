@@ -1,3 +1,4 @@
+import type { MobileToolbarContextualKind } from '../mobile-toolbar/MobileToolbarContextualKind.d.ts';
 import type { PdfExportSettings } from './PdfExportSettings.d.ts';
 
 /**
@@ -148,6 +149,11 @@ export interface AppVaultConfig {
    * Mobile &gt; Manage toolbar options.
    */
   mobileToolbarCommands?: string[];
+
+  /**
+   * The ids of the contextual buttons on the native mobile editor toolbar, in order, by the place the cursor is in. A place that is left out has the default buttons.
+   */
+  mobileToolbarContextualOptions?: Partial<Record<MobileToolbarContextualKind, string[]>>;
 
   /**
    * Appearance &gt; Monospace font.

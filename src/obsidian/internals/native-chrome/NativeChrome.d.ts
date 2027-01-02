@@ -3,6 +3,7 @@ import type {
   Command,
   Debouncer,
   ItemView,
+  MenuPositionDef,
   Side,
   WorkspaceMobileDrawer,
   WorkspaceTabs
@@ -96,8 +97,8 @@ export interface NativeChrome {
   /** Whether the native command list is open. */
   isCommandListOpen: boolean;
 
-  /** Whether an overlay other than a menu covers the page. */
-  isPageCovered: boolean;
+  /** Whether the tab switcher or an overlay other than a menu covers the page. A menu shown as a sheet counts. */
+  readonly isPageCovered: boolean;
 
   /** Whether closing the keyboard confirms a title that is being edited. */
   keyboardConfirms: boolean;
@@ -176,6 +177,9 @@ export interface NativeChrome {
 
   /** The native animation of the tab switcher, or `null` outside the Android app. */
   tabZoom: NativeTabZoom | null;
+
+  /** Whether {@link NativeChrome.isPageCovered} held when the state was last sent to the Android app. */
+  wasPageCovered: boolean;
 
   /** Go back in the open sheet. */
   backInSheet(this: void): void;
@@ -358,6 +362,14 @@ export interface NativeChrome {
   getHostedSides(): Side[];
 
   /**
+   * Get where to show the menu of a native button.
+   *
+   * @param rect - The rectangle of the button. Without it the menu is in the middle of the window.
+   * @returns The position: below the button, or at its top in the lower half of the Android app.
+   */
+  getMenuPosition(rect?: DOMRect): MenuPositionDef;
+
+  /**
    * Get the native button for a button in the page, and remember where it comes from.
    *
    * @param id - The id of the native button.
@@ -416,6 +428,13 @@ export interface NativeChrome {
    * @returns The options.
    */
   getOptions(button: ControlButton): NativeButtonOption[];
+
+  /**
+   * Get the elements of the overlays that cover the page.
+   *
+   * @returns The elements of the modals, the menus and the other overlays.
+   */
+  getOverlayEls(): HTMLElement[];
 
   /**
    * Get the overlays that cover the page.

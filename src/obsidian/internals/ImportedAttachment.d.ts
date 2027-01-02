@@ -6,9 +6,11 @@
  */
 export interface ImportedAttachment {
   /**
-   * Promise that resolves to the attachment file content, or to `null` when the file cannot be read. `null` itself for a folder, and when the content was not requested.
+   * Reads the content of the attachment. `null` for a folder.
+   *
+   * @returns A promise that resolves to the content, or to `null` when the file cannot be read. Each call reads the file again.
    */
-  data: null | Promise<ArrayBuffer | null>;
+  data: (() => Promise<ArrayBuffer | null>) | null;
 
   /**
    * An attachment file extension. Empty for a folder.
@@ -29,4 +31,9 @@ export interface ImportedAttachment {
    * An attachment file name.
    */
   name: string;
+
+  /**
+   * A subpath to add to the link to the attachment, such as `#invert` for a drawing.
+   */
+  subpath?: string;
 }

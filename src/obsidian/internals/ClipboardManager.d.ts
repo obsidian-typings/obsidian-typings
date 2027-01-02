@@ -91,10 +91,8 @@ export interface ClipboardManager {
 
   /**
    * Let the user pick files to insert.
-   *
-   * @param accept - The file types.
    */
-  insertFromFilePicker(accept: string): void;
+  insertFromFilePicker(): void;
 
   /**
    * Insert the file on the native clipboard.

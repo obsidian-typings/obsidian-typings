@@ -17,9 +17,6 @@ export interface MobileToolbarButtons {
   /** The buttons in the order they are shown, without {@link MobileToolbarButtons.header}. */
   all: ControlButton[];
 
-  /** The button that attaches a file. */
-  attach: ControlButton;
-
   /** The button that toggles the keyboard with the block commands. */
   block: ControlButton;
 
@@ -29,14 +26,11 @@ export interface MobileToolbarButtons {
   /** The button that opens the list of commands. */
   commands: ControlButton;
 
-  /** The buttons that depend on where the cursor is: in a list, a table, a code block or a callout. */
+  /** The buttons that depend on where the cursor is: in a paragraph, a list, a table, a code block or a callout. */
   contextual: Map<ControlButton, MobileToolbarContextualButton>;
 
   /** The button that toggles the keyboard with the formatting commands. */
   format: ControlButton;
-
-  /** Whether the user has the contextual buttons turned on. */
-  hasContextual: boolean;
 
   /** The buttons shown while the inline title or the properties have the focus. */
   header: [button: ControlButton, command: Command][];
