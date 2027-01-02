@@ -41,11 +41,6 @@ export interface MobileNavbar {
   forwardButton: ControlButton;
 
   /**
-   * Whether the navigation bar is hidden because the soft keyboard is open in landscape.
-   */
-  hiddenForKeyboard: boolean;
-
-  /**
    * Whether hiding the navigation bar on scroll is suspended until the next touch, key or wheel input.
    */
   isHeld: boolean;

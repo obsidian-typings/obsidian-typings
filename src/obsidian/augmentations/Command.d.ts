@@ -228,5 +228,13 @@ declare module 'obsidian' {
      * @unofficial
      */
     editorIsActive?(editor: Editor, ctx: MarkdownFileInfo | MarkdownView): boolean;
+
+    /**
+     * Get the icon for the current state. The mobile navigation bar and the quick action show it instead of {@link icon}.
+     *
+     * @returns The icon.
+     * @unofficial
+     */
+    getIcon?(): IconName;
   }
 }

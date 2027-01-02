@@ -1,6 +1,7 @@
 import type { App } from 'obsidian';
 
 import type { getShareReceiverConstructor } from '../implementations/constructors/internals/getShareReceiverConstructor.d.ts';
+import type { ImportableSharedFile } from './ImportableSharedFile.d.ts';
 import type { SharedFile } from './SharedFile.d.ts';
 
 /**
@@ -45,10 +46,10 @@ export interface ShareReceiver {
   /**
    * Imports shared files.
    *
-   * @param files - Shared files.
+   * @param files - Shared files, with the URLs to read them from.
    * @returns A promise that resolves when the files are imported.
    */
-  importFiles(files: SharedFile[]): Promise<void>;
+  importFiles(files: ImportableSharedFile[]): Promise<void>;
 
   /**
    * Configures mobile native events to handle file and text sharing.

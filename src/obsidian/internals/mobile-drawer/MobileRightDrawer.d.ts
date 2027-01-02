@@ -13,11 +13,17 @@ import type { MobileFileInfoRenderer } from './MobileFileInfoRenderer.d.ts';
  * @unofficial
  */
 export interface MobileRightDrawer extends WorkspaceMobileDrawer {
+  /** The active file, or `null`. */
+  file: null | TFile;
+
   /** The pieces of file information in the header, one per entry of {@link obsidian#Workspace.mobileFileInfos}. */
   fileInfoElToRenderer: MobileFileInfoRenderer[];
 
   /** The element that shows the name of the active file. */
   fileNameEl: HTMLDivElement;
+
+  /** The part of the header that shows the name and the information of the active file. A click on it opens a modal with more of them. */
+  headerLeftEl: HTMLDivElement;
 
   /**
    * Constructor.
@@ -44,6 +50,9 @@ export interface MobileRightDrawer extends WorkspaceMobileDrawer {
    * @param file - The edited file.
    */
   onQuickPreview(file: TFile): void;
+
+  /** Update the class of the drawer that says whether any file information is shown. */
+  updateHasFileInfo(): void;
 
   /** Draw the file information again. */
   updateInfo(): void;

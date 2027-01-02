@@ -206,11 +206,12 @@ export interface MobileCustomKeyboard {
   pickCodeLanguage(language: string): void;
 
   /**
-   * Pick photos on the native side and insert them.
+   * Pick files on the native side, or take a photo, and insert them. The iOS app shows a sheet or a picker of its own instead.
    *
-   * @returns A promise that resolves when the photos have been inserted.
+   * @param source - Where the files come from.
+   * @returns A promise that resolves when the files have been inserted.
    */
-  pickPhotos(): Promise<void>;
+  pickNativeFiles(source: 'camera' | 'files' | 'photos'): Promise<void>;
 
   /** Load Prism, so that the languages are there when the menu opens. */
   preloadCodeLanguages(): void;

@@ -16,6 +16,8 @@ import type { ControlButtonOptions } from './controls/ControlButtonOptions.d.ts'
 import type { MobileCustomKeyboard } from './mobile-toolbar/MobileCustomKeyboard.d.ts';
 import type { MobileToolbarButtons } from './mobile-toolbar/MobileToolbarButtons.d.ts';
 import type { MobileToolbarCommandButtonOptions } from './mobile-toolbar/MobileToolbarCommandButtonOptions.d.ts';
+import type { MobileToolbarContextualKind } from './mobile-toolbar/MobileToolbarContextualKind.d.ts';
+import type { MobileToolbarContextualOptions } from './mobile-toolbar/MobileToolbarContextualOptions.d.ts';
 import type { MobileToolbarEditorContext } from './mobile-toolbar/MobileToolbarEditorContext.d.ts';
 import type { MobileToolbarLayout } from './mobile-toolbar/MobileToolbarLayout.d.ts';
 import type { MobileToolbarMenu } from './mobile-toolbar/MobileToolbarMenu.d.ts';
@@ -31,9 +33,6 @@ import type { MobileToolbarNoteScroller } from './mobile-toolbar/MobileToolbarNo
 export interface MobileToolbar {
   /** Reference to the app. */
   app: App;
-
-  /** The menu of the attach button. */
-  attachMenu: ControlButtonMenu;
 
   /** The buttons of {@link MobileToolbar.barEl}, or `null` until the toolbar is compiled. */
   bar: MobileToolbarButtons | null;
@@ -55,6 +54,9 @@ export interface MobileToolbar {
 
   /** The element that holds the options. */
   containerEl: HTMLDivElement;
+
+  /** The buttons that the user chose for each place the cursor can be in. */
+  contextualOptions: MobileToolbarContextualOptions;
 
   /** Whether the toolbar is over the note. */
   readonly coversNote: boolean;
@@ -152,6 +154,14 @@ export interface MobileToolbar {
   compileToolbar(): void;
 
   /**
+   * Create the menu of a button that attaches a file.
+   *
+   * @param button - The button.
+   * @returns The menu.
+   */
+  createAttachMenu(button: ControlButton): ControlButtonMenu;
+
+  /**
    * Create the buttons of {@link MobileToolbar.barEl}.
    *
    * @returns The buttons, or `null` outside the mobile app.
@@ -221,9 +231,9 @@ export interface MobileToolbar {
    *
    * @param isInHeader - Whether the inline title or the properties have the focus.
    * @param isInTitle - Whether the inline title has the focus.
-   * @param contextualIds - The ids of the contextual buttons to show.
+   * @param contextualKind - Where the cursor is. Only the contextual buttons for that place are shown. Defaults to `null`, which shows none.
    */
-  layOutBar(isInHeader: boolean, isInTitle: boolean, contextualIds?: string[]): void;
+  layOutBar(isInHeader: boolean, isInTitle: boolean, contextualKind?: MobileToolbarContextualKind | null): void;
 
   /**
    * Put the buttons the user chose in the toolbar.

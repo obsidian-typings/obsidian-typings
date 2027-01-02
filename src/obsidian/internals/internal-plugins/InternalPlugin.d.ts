@@ -9,7 +9,6 @@ import type {
 } from 'obsidian';
 
 import type { getInternalPluginConstructor } from '../../implementations/constructors/internals/internal-plugins/getInternalPluginConstructor.d.ts';
-import type { MobileFileInfo } from '../MobileFileInfo.d.ts';
 import type { InternalPluginSettingTab } from '../setting-tabs/InternalPluginSettingTab.d.ts';
 import type { InternalPlugins } from './InternalPlugins.d.ts';
 import type { RibbonItem } from './RibbonItem.d.ts';
@@ -61,11 +60,6 @@ export interface InternalPlugin<InternalPluginInstance> extends Component {
    * Reference to the internal plugins manager.
    */
   manager: InternalPlugins;
-
-  /**
-   * Mobile file info renderers registered by this plugin.
-   */
-  mobileFileInfo: MobileFileInfo[];
 
   /**
    * Debounced handler for config file changes.
@@ -168,7 +162,7 @@ export interface InternalPlugin<InternalPluginInstance> extends Component {
   registerGlobalCommand(command: Command): void;
 
   /**
-   * Register a mobile file info renderer callback.
+   * Register a mobile file info renderer callback. It is added to {@link obsidian#Workspace.mobileFileInfos}, and does nothing on desktop.
    *
    * @param renderCallback - The callback to render file info into an element.
    */
