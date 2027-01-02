@@ -29,4 +29,9 @@ export interface ImportedAttachment {
    * An attachment file name.
    */
   name: string;
+
+  /**
+   * A subpath to add to the link to the attachment, such as `#invert` for a drawing.
+   */
+  subpath?: string;
 }
