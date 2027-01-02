@@ -29,12 +29,13 @@ const GETTER_FILE_REG_EXP = /^get(?<ClassName>\w+)Constructor\.ts$/;
  * The getters that are wrong today, with what is wrong. Each is expected to fail, so the test of a getter goes red
  * once the getter is corrected, and its entry here has to go.
  */
-const KNOWN_DEFECTS: Readonly<Partial<Record<string, string>>> = {
-  DisplayValueComponent: 'returns undefined, because the app does not export the class its typings declare',
-  EmptyView: 'throws, because the app registers no view creator for the empty view',
-  Tasks: 'returns undefined, because the app does not export the class its typings declare',
-  WorkspaceMobileDrawer: 'returns undefined, because the app does not export the class its typings declare'
-};
+const KNOWN_DEFECTS: Readonly<Partial<Record<string, string>>> = {};
+
+/**
+ * The classes only the mobile layout has an instance of. Their getters throw here, and are tested in
+ * `mobile-constructor-getters.desktop.integration.test.ts`.
+ */
+const MOBILE_LAYOUT_CLASS_NAMES: ReadonlySet<string> = new Set(['WorkspaceMobileDrawer']);
 
 const classNames = readdirSync(CONSTRUCTORS_DIRECTORY, { recursive: true, withFileTypes: true })
   .map((entry) => GETTER_FILE_REG_EXP.exec(basename(entry.name))?.groups?.['ClassName'])
@@ -69,6 +70,9 @@ describe('constructor getters', () => {
   });
 
   for (const className of classNames) {
+    if (MOBILE_LAYOUT_CLASS_NAMES.has(className)) {
+      continue;
+    }
     const defect = KNOWN_DEFECTS[className];
     const test = defect === undefined ? it : it.fails;
 

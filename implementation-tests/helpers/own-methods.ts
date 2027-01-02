@@ -9,7 +9,6 @@
 
 import type {
   CapacitorAdapter,
-  Tasks,
   WorkspaceMobileDrawer
 } from 'obsidian';
 
@@ -56,7 +55,6 @@ interface SingleInstanceClasses {
   readonly RecentFileTracker: RecentFileTracker;
   readonly ShareReceiver: ShareReceiver;
   readonly StatusBar: StatusBar;
-  readonly Tasks: Tasks;
   readonly ViewRegistry: ViewRegistry;
   readonly WorkspaceMobileDrawer: WorkspaceMobileDrawer;
   readonly WorkspaceProtocolHandler: WorkspaceProtocolHandler;
@@ -86,10 +84,8 @@ export const OWN_METHODS: OwnMethods = {
   // The desktop app creates it too, and only mobile gives it work.
   ShareReceiver: 'handleShareText',
   StatusBar: 'registerStatusBarItem',
-  // The app makes one only while it quits.
-  Tasks: 'addPromise',
   ViewRegistry: 'getViewCreatorByType',
-  // Only the mobile layout has an instance.
+  // Only the mobile layout has an instance, so its getter is tested there.
   WorkspaceMobileDrawer: 'openDocked',
   WorkspaceProtocolHandler: 'dispatch'
 };
