@@ -20,6 +20,7 @@ import type { LiteralStringUnion } from '../internals/LiteralStringUnion.d.ts';
 import type { MarkdownScrollableEditView } from '../internals/MarkdownScrollableEditView.d.ts';
 import type { MobileLeftDrawer } from '../internals/mobile-drawer/MobileLeftDrawer.d.ts';
 import type { MobileRightDrawer } from '../internals/mobile-drawer/MobileRightDrawer.d.ts';
+import type { MobileFileInfo } from '../internals/MobileFileInfo.d.ts';
 import type { ObsidianTouchEvent } from '../internals/ObsidianTouchEvent.d.ts';
 import type { PageSnapshots } from '../internals/page-snapshots/PageSnapshots.d.ts';
 import type { RecentFileTracker } from '../internals/RecentFileTracker.d.ts';
@@ -200,11 +201,11 @@ declare module 'obsidian' {
     leftSplit: WorkspaceMobileDrawer | WorkspaceSidedock;
 
     /**
-     * Array of renderCallbacks
+     * The pieces of file information in the header of the right mobile drawer.
      *
      * @unofficial
      */
-    mobileFileInfos: unknown[];
+    mobileFileInfos: MobileFileInfo[];
 
     /**
      * Callbacks queued to run when the layout is ready.
@@ -307,12 +308,12 @@ declare module 'obsidian' {
     activeLeafEvents(): void;
 
     /**
-     * Add file to mobile file info
+     * Add a piece of file information to the header of the right mobile drawer.
      *
      * @param file - The file info to add.
      * @unofficial
      */
-    addMobileFileInfo(file: unknown): void;
+    addMobileFileInfo(file: MobileFileInfo): void;
 
     /**
      * Add the items that open a file: in a new tab, to the right and in a new window, and on phones a title and an open item.

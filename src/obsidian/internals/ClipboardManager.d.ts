@@ -92,9 +92,9 @@ export interface ClipboardManager {
   /**
    * Let the user pick files to insert.
    *
-   * @param accept - The file types.
+   * @param shouldUseCamera - Whether to take a picture with the camera instead. Only a mobile device does.
    */
-  insertFromFilePicker(accept: string): void;
+  insertFromFilePicker(shouldUseCamera: boolean): void;
 
   /**
    * Insert the file on the native clipboard.
