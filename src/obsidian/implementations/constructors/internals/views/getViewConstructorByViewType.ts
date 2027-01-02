@@ -4,13 +4,14 @@ import type { ExtractConstructor } from '../../../../internals/constructors/Extr
 import type { BuiltInViewsByType } from '../../../../internals/views/BuiltInViewsByType.d.ts';
 import type { BuiltInViewType } from '../../../../internals/views/BuiltInViewType.d.ts';
 
+import { ViewType } from '../../../constants/ViewType.ts';
 import { getWorkspaceLeafConstructor } from '../../augmentations/getWorkspaceLeafConstructor.ts';
 
 /**
  * Get the view constructor by view type.
  *
  * The view is created on a temporary leaf that is never put in the workspace, so the open tabs stay as they are and
- * none has to be open.
+ * none has to be open. The empty view has no creator, and comes from the leaf itself, which opens one.
  *
  * @param app - The app.
  * @param viewType - The view type.
@@ -26,6 +27,9 @@ export function getViewConstructorByViewType<TViewType extends BuiltInViewType>(
   const WorkspaceLeaf = getWorkspaceLeafConstructor();
   const leaf = new WorkspaceLeaf(app);
   try {
+    if (viewType === ViewType.Empty) {
+      return leaf.view.constructor as ExtractConstructor<BuiltInViewsByType[TViewType]>;
+    }
     const viewCreator = app.viewRegistry.getViewCreatorByType(viewType);
     if (!viewCreator) {
       throw new Error('View creator not found');

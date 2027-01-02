@@ -1,4 +1,4 @@
-import type { getTasksConstructor } from '../implementations/constructors/augmentations/getTasksConstructor.d.ts';
+import type { ExtractConstructor } from '../internals/constructors/ExtractConstructor.d.ts';
 
 export {};
 
@@ -30,10 +30,10 @@ declare module 'obsidian' {
     /**
      * Constructor.
      *
-     * To get the constructor instance, use {@link getTasksConstructor} from `obsidian-typings/implementations`.
+     * To extract the constructor type, use {@link ExtractConstructor | ExtractConstructor\<Tasks\>}.
      *
      * @returns The new instance.
-     * @remark Constructor is `null`. See {@link https://forum.obsidian.md/t/api-bug-tasks-class/98993}.
+     * @remark The class cannot be reached: the app does not export it, and creates an instance only while it quits. See {@link https://forum.obsidian.md/t/api-bug-tasks-class/98993}.
      * @unofficial
      * @deprecated - Added only for typing purposes.
      */
