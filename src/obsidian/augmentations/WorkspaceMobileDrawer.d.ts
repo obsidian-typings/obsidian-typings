@@ -316,12 +316,15 @@ declare module 'obsidian' {
      *
      * To get the constructor instance, use {@link getWorkspaceMobileDrawerConstructor} from `obsidian-typings/implementations`.
      *
+     * @param workspace - The workspace.
+     * @param side - The side of the drawer.
+     * @param id - The id of the drawer. A new one is generated when it is left out.
      * @returns The new instance.
-     * @remark Constructor is `null`. See {@link https://forum.obsidian.md/t/api-bug-tasks-class/98993}.
+     * @remark The app does not export the class.
      * @unofficial
      * @deprecated - Added only for typing purposes.
      */
-    constructor3__?(): this;
+    constructor3__?(workspace: Workspace, side: 'left' | 'right', id?: string): this;
 
     /**
      * Check whether the drawer docks as on an iPad.
