@@ -481,7 +481,7 @@ function getNoRestrictedSyntaxRulesConfigs(): Linter.Config[] {
             selector: 'TSAsExpression TSTypeLiteral'
           },
           {
-            message: 'Avoid dynamic import(). Use static imports instead. Only use dynamic imports for lazy/conditional loading.',
+            message: 'Avoid dynamic import(). Use static imports instead. Only use dynamic imports for deferred or conditional loading.',
             selector: 'ImportExpression'
           },
           {
